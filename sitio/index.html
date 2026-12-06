@@ -133,7 +133,7 @@ html.scene-shift :is(body,body *:not(canvas,svg *)){transition:background-color 
 /* picture tiles: a small drawing of the instrument over its name (parts, starting versions, views) */
 .tile{font:inherit;font-size:13px;font-weight:500;line-height:1.2;color:var(--ink);border:none;background:var(--surface-2);border-radius:16px;padding:8px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;text-align:center;min-width:0;transition:background .15s,box-shadow .15s}
 .tile:hover{background:var(--surface-3)}
-.tile[aria-pressed="true"]{background:var(--surface);box-shadow:0 0 0 2px var(--ink)}
+.tile[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
 .tile svg{display:block;width:100%;height:auto;border-radius:10px}
 .tile span{max-width:100%;overflow-wrap:break-word;hyphens:auto}
 /* the part panel shows one group at a time, picked with these tabs */
