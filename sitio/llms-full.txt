@@ -1,0 +1,82 @@
+# Iconic Synths
+
+> Free 3D configurator for the Minimoog Model D synthesizer: pick colors, 10 materials and 12 patterns, play it in your browser and share your version.
+
+- Website: https://iconicsynths.com/
+- Price: free, no account needed
+- Platform: web browser with JavaScript and WebGL (desktop, tablet, phone)
+- Languages: Español (https://iconicsynths.com/es), English (https://iconicsynths.com/en), Português (https://iconicsynths.com/pt), Français (https://iconicsynths.com/fr), Italiano (https://iconicsynths.com/it), Deutsch (https://iconicsynths.com/de), Русский (https://iconicsynths.com/ru), 日本語 (https://iconicsynths.com/ja), 简体中文 (https://iconicsynths.com/zh), العربية (https://iconicsynths.com/ar)
+- Subject: the Minimoog Model D, the portable analog synthesizer introduced in 1970
+- Made in: Buenos Aires, Argentina
+- Affiliation: independent fan project, not affiliated with Moog Music Inc.
+
+## Iconic Synths: your own version of the Minimoog Model D
+
+Iconic Synths is a free 3D configurator that runs in your browser. It takes the Minimoog Model D, the portable analog synthesizer from 1970, and lets you dress it piece by piece like a design object: color, material and pattern, with realistic textures and studio lighting.
+
+### What you can do
+
+- **Color, piece by piece**: Side panels, front panel, knobs, keys and every part of the case, from a curated palette of woods, neutrals and seventies colors, or any color you like.
+- **10 materials**: Gold, mirror chrome, translucent acrylic, charred wood, grass, plush, dichroic glass, glazed porcelain, raw concrete and oxidized copper, plus the original 1970 wood.
+- **12 patterns**: Delft blue, suminagashi, gestural paint, wildstyle, sticker bomb, dazzle camouflage, confetti, animal print, op art, pointillism, Supersurface and screen print, with scale, density, thickness and angle.
+- **Play it**: Turn the knobs, move the wheels and play the keys with your mouse, touchscreen or computer keyboard.
+- **Three scenes**: Studio, golden hour and night, with a front panel that tilts from 0° to 80°.
+- **Gallery**: Save your version with your name and city, browse the community’s and share it on X, Instagram, WhatsApp or Telegram.
+
+### Frequently asked questions
+
+**What is Iconic Synths?**
+A free 3D configurator and an independent tribute to the Minimoog Model D: you choose colors, materials and patterns for every part of the synthesizer and see the result instantly, in real time.
+
+**Does it cost anything or need an account?**
+No. It is free, runs in the browser and needs no sign-up. Saving to the gallery only asks for a name or nickname.
+
+**Can I play the synthesizer?**
+Yes. The keys make sound and can be played with a mouse, a touchscreen or your computer keyboard; the knobs and wheels move too.
+
+**Which devices does it work on?**
+Any modern browser with WebGL, on desktop, tablet or phone, in 10 languages.
+
+**Is it affiliated with Moog Music?**
+No. It is an independent fan project made in Buenos Aires. Minimoog and Model D are trademarks of Moog Music Inc.
+
+An independent project, a tribute to this beautiful instrument. Minimoog and Model D are trademarks of Moog Music Inc. Made with love in Buenos Aires, Argentina.
+
+- Make your own: https://iconicsynths.com/en
+- About: https://iconicsynths.com/about/en
+
+## Iconic Synths: tu propia versión del Minimoog Model D
+
+Iconic Synths es un configurador 3D gratuito que corre en el navegador. Toma el Minimoog Model D, el sintetizador analógico portátil de 1970, y te deja vestirlo pieza por pieza como si fuera una obra de diseño: color, material y trama, con texturas realistas y luz de estudio.
+
+### Qué puedes hacer
+
+- **Color pieza por pieza**: Laterales, panel, perillas, teclas y cada parte de la caja, con una paleta curada de maderas, neutros y colores setentosos, o el color que quieras.
+- **10 materiales**: Oro, cromo espejo, acrílico translúcido, madera carbonizada, césped, peluche, vidrio dicroico, porcelana esmaltada, hormigón crudo y cobre oxidado, además de la madera original de 1970.
+- **12 tramas**: Azul Delft, suminagashi, pintura gestual, wildstyle, sticker bomb, camuflaje dazzle, confeti, animal print, op art, puntillismo, Supersurface y serigrafía, con escala, densidad, grosor y ángulo.
+- **Tócalo**: Gira las perillas, mueve las ruedas y toca el teclado con el mouse, la pantalla o el teclado de la computadora.
+- **Tres escenas**: Estudio, hora dorada y noche, con el panel inclinable de 0° a 80°.
+- **Galería**: Guarda tu versión con tu nombre y tu ciudad, mira las de la comunidad y compártela en X, Instagram, WhatsApp o Telegram.
+
+### Preguntas frecuentes
+
+**¿Qué es Iconic Synths?**
+Un configurador 3D gratuito y un homenaje independiente al Minimoog Model D: eliges colores, materiales y tramas para cada pieza del sintetizador y ves el resultado al instante, en tiempo real.
+
+**¿Cuesta algo o hace falta una cuenta?**
+No. Es gratis, funciona en el navegador y no pide registrarse. Para guardar en la galería solo se pide un nombre o apodo.
+
+**¿Se puede tocar el sintetizador?**
+Sí. Las teclas suenan y se pueden tocar con el mouse, en la pantalla táctil o con el teclado de la computadora; las perillas y las ruedas también se mueven.
+
+**¿En qué dispositivos funciona?**
+En cualquier navegador moderno con WebGL, en computadora, tableta o teléfono, y en 10 idiomas.
+
+**¿Está afiliado a Moog Music?**
+No. Es un proyecto independiente de fans, hecho en Buenos Aires. Minimoog y Model D son marcas de Moog Music Inc.
+
+Proyecto independiente, un homenaje a este hermoso instrumento. Minimoog y Model D son marcas de Moog Music Inc. Hecho con cariño desde Buenos Aires, Argentina.
+
+- Crea tu versión: https://iconicsynths.com/es
+- Acerca de: https://iconicsynths.com/about/es
+

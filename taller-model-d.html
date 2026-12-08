@@ -130,7 +130,7 @@ html.scene-shift :is(body,body *:not(canvas,svg *)){transition:background-color 
 /* picture tiles: a small drawing of the instrument over its name (parts, starting versions, views) */
 .tile{font:inherit;font-size:13px;font-weight:500;line-height:1.2;color:var(--ink);border:none;background:var(--surface-2);border-radius:16px;padding:8px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;text-align:center;min-width:0;transition:background .15s,box-shadow .15s}
 .tile:hover{background:var(--surface-3)}
-.tile[aria-pressed="true"]{background:var(--surface);box-shadow:0 0 0 2px var(--ink)}
+.tile[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
 .tile svg{display:block;width:100%;height:auto;border-radius:10px}
 .tile span{max-width:100%;overflow-wrap:break-word;hyphens:auto}
 /* the part panel shows one group at a time, picked with these tabs */
@@ -529,8 +529,9 @@ html.scene-shift :is(body,body *:not(canvas,svg *)){transition:background-color 
   .tex canvas{width:56px;height:56px}
   .tex{font-size:11px}
 }
-/* Música: five Minimoog-style songs synthesized in the page, pinned top left over both screens. Browsers hold sound
-   until the first touch or key, so it starts then (usually the tap that skips the title). The pill ("Así suena ❤️")
+/* Música: five Minimoog-style songs synthesized in the page, pinned top left over both screens. It tries to start
+   as the page opens; browsers that hold sound until the first touch or key start it then (usually the tap that
+   skips the title). The pill ("Así suena ❤️")
    mutes it; ⏭ skips to the next song. */
 .listen-btn{position:fixed;z-index:21;top:calc(env(safe-area-inset-top,0px) + (var(--nav) - 44px) / 2);left:max(16px,env(safe-area-inset-left,0px));height:44px;display:flex;align-items:center;gap:2px;padding:0 4px;border-radius:999px;color:var(--ink)}
 .listen-btn button{display:flex;align-items:center;height:36px;border:none;border-radius:999px;background:transparent;color:inherit;font:inherit;cursor:pointer;transition:background .15s,color .15s}
@@ -2189,6 +2190,14 @@ html[data-tipo="d"] .intro-sub{font-family:"Space Grotesk",var(--sans);font-styl
     else ctx.resume().then(() => { clearInterval(timer); tick(); timer = setInterval(tick, 50); runMeter(); });
   });
   show();
+  // Try right away: where the browser allows sound before any touch (Chrome once the visitor has come back a few
+  // times, a site given permission, Firefox or Safari set to allow it) the song plays from the first second. Elsewhere
+  // the audio stays suspended and the first touch or key starts it, as above. getAutoplayPolicy, where it exists,
+  // spares the attempt when the answer is already no.
+  if (!muted && !document.hidden){
+    const policy = navigator.getAutoplayPolicy ? navigator.getAutoplayPolicy('audiocontext') : '';
+    if (policy !== 'disallowed') start();
+  }
 })();
 </script>
 
@@ -7818,18 +7827,9 @@ if (fx.x > 0.0){
      Starting patch: a warm two-saw lead; oscillator 3 idles at LO as a slow vibrato that the mod wheel brings in. */
   const ctl = {k:{}, sw:{}, bend:0, mod:0};
   // the instrument greets the visitor switched off; once the opening camera flight lands, POWER flips on by itself,
-  // with its sound, and the pilot lamp warms up (a short flicker, then steady). lampGain: how bright a scene makes the
+  // silently (its sound is only for a hand on POWER), and the pilot lamp warms up (a short flicker, then steady). lampGain: how bright a scene makes the
   // lamp read while it is on (more at night); off is always dark
   let powerPart = null, poweredUp = false, landedAt = 0, lampLvl = 0, lampTo = 0, lampGain = 1;
-  // browsers keep sound locked until the first touch or key, so the instrument waits for it to switch on audibly
-  let touched = !!(navigator.userActivation && navigator.userActivation.hasBeenActive);
-  // only a touch on the instrument itself, or a key played outside the forms, counts: pressing Guardar or a panel of the
-  // bar must not set off the power-on sound
-  ['pointerdown', 'keydown'].forEach(t => addEventListener(t, e => {
-    if (touched) return;
-    const el = e.target;
-    if (e.type === 'pointerdown' ? el === renderer.domElement : !(el && el.closest && el.closest('input,textarea,select,[popover]'))) touched = true;
-  }, {capture: true}));
   let voice = null;
   const ensureVoice = () => voice || (voice = createSynth(ctl));
   const touchSound = () => { if (voice) voice.refresh(); };
@@ -8593,7 +8593,6 @@ diffuseColor.rgb *= mix(1.0, 0.4, 1.0 - smoothstep(-0.02, 0.07, vSp.y));`)
     poweredUp = true;
     const p = powerPart; if (!p || ctl.sw.power) return;
     p.target = p.target ? 0 : 1; nudge(p); p.onToggle();
-    SwitchSound.powerOn();
   }
   let lastNow = performance.now();
   function loop(now){
@@ -8602,9 +8601,8 @@ diffuseColor.rgb *= mix(1.0, 0.4, 1.0 - smoothstep(-0.02, 0.07, vSp.y));`)
     if (intro) stepIntro(now);
     stepParts(now);
     stepMood(now, dt);
-    // switch on once the presentation is over (the flight landed, or was cut short by a touch) and the page has been
-    // touched, so the power-on is heard
-    if (!poweredUp && touched && !intro && now > Math.max(INTRO.at + 350, landedAt + 300)) powerUp();
+    // switch on, without a sound, once the presentation is over (the flight landed, or was cut short by a touch)
+    if (!poweredUp && !intro && now > Math.max(INTRO.at + 350, landedAt + 300)) powerUp();
     if (lampLvl !== lampTo){   // the pilot lamp warms up with a slight flicker and goes out quickly
       lampLvl += (lampTo - lampLvl) * (lampTo > lampLvl ? Math.min(1, dt*5) : Math.min(1, dt*14));
       if (Math.abs(lampTo - lampLvl) < .02) lampLvl = lampTo;
@@ -9640,7 +9638,7 @@ for (const foot of tips){
 // one version (name, who made it, its config, a thumbnail) and shots/<same id> its large picture. Anywhere else
 // (GitHub Pages, Vercel), Supabase once SUPABASE is filled in: a builds table, and both pictures as JPEG files in the
 // public "gallery" bucket. supabase/galeria.sql sets the project up; supabase/LEEME.md has the steps.
-const SUPABASE = {url: '', key: ''};   // Project URL and publishable (anon) key: public by design, the database rules guard the data
+const SUPABASE = {url: 'https://xewmhcosltfdhdxzvfpg.supabase.co', key: 'sb_publishable_khX3l1GlY9LoJxzRVVEE0g_FHKlTg47'};   // Project URL and publishable (anon) key: public by design, the database rules guard the data
 let galleryDb = null, uid = null, isOwner = false, canWrite = null, docs = [], freshId = null;
 // a picture is an inline JPEG, or an asset of this artifact (the gallery examples' photos are uploaded as assets)
 const IMG_RE = /^(data:image\/jpeg;base64,[A-Za-z0-9+/=]+|\/_blob\/[A-Za-z0-9]+)$/;

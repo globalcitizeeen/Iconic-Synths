@@ -10,10 +10,12 @@ En claude.ai la página sigue guardando en la base del artifact. Publicada en cu
 4. **Project Settings → API Keys**: copiá la **Project URL** y la **publishable key** (en proyectos viejos se llama *anon*). Son públicas a propósito; las reglas de la base protegen los datos. La *secret* o *service_role* no va nunca en la página.
 5. En `taller-model-d.html`, completá la línea `const SUPABASE = {url: '', key: ''};` con esos dos valores.
 
-## 2. Pasar los 6 ejemplos (opcional)
+## 2. Pasar los 10 ejemplos (opcional)
 
-1. **Storage → gallery → Create folder** `examples` y subí ahí las 12 fotos de [ejemplos/examples](ejemplos/examples).
-2. **SQL Editor**: pegá [ejemplos/ejemplos.sql](ejemplos/ejemplos.sql) y tocá **Run**.
+Son los mismos 10 ejemplos que tiene la galería de claude.ai.
+
+1. **Storage → gallery**: arrastrá la carpeta entera [ejemplos/examples](ejemplos/examples) (20 fotos: la grande y la miniatura de cada ejemplo). Tiene que quedar como `gallery/examples/…`.
+2. **SQL Editor**: pegá [ejemplos/ejemplos.sql](ejemplos/ejemplos.sql) y tocá **Run**. Si ya habías cargado los 6 ejemplos anteriores, el script los saca de la galería; sus fotos viejas se borran a mano en **Storage → gallery → examples**.
 
 ## 3. Armar el sitio
 
