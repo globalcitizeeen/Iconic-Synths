@@ -526,11 +526,11 @@ html.scene-shift :is(body,body *:not(canvas,svg *)){transition:background-color 
 .v-close:hover{color:var(--ink)}
 .v-pos{margin:0;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
 .v-info h3{margin:-12px 0 0;padding-right:28px;font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere}
-.v-who{margin:0;display:grid;gap:10px}
-.v-who div{display:grid;grid-template-columns:76px 1fr;gap:8px;font-size:14px}
-.v-who dt{color:var(--faint)}
-.v-who dd{margin:0;overflow-wrap:anywhere}
-.v-actions{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.v-who{display:grid;gap:10px}
+.v-who>div{display:flex;align-items:center;gap:4px;font-size:15px;min-width:0;overflow-wrap:anywhere}
+.v-who>div>svg{flex:none;width:14px;height:14px}
+/* «Abrir en editor» stands on its own; the four networks sit a step below it */
+.v-actions{display:flex;flex-direction:column;gap:18px;margin-top:auto}
 @media (max-width:760px){
   .viewer[open]{grid-template-columns:1fr;overflow-y:auto}
   .v-info{overflow:visible}
@@ -890,7 +890,7 @@ html[data-tipo="d"] .intro-sub{font-family:"Space Grotesk",var(--sans);font-styl
       'opt': '· opcional', 'save.originPh': 'Buenos Aires', 'save.country': 'País', 'save.city': 'Ciudad', 'save.x': 'Cuenta de X',
       'save.xPh': 'usuario', 'save.btn': 'Guardar en la galería',
       'done.title': '¡Listo!', 'done.text': 'Mostrale a tus amigos tu versión de este increíble instrumento.',
-      'v.prev': 'Versión anterior', 'v.next': 'Versión siguiente', 'close': 'Cerrar', 'v.from': 'Desde', 'v.x': 'En X',
+      'v.prev': 'Versión anterior', 'v.next': 'Versión siguiente', 'close': 'Cerrar',
       'v.open': 'Abrir en editor', 'v.pos': '{i} de {n}',
       'shot.loading': 'El visor 3D todavía está cargando…', 'shot.fail': 'No se pudo generar la vista previa.',
       'err.unexpected': 'Error inesperado en el visor 3D.', 'err.viewer': 'No se pudo cargar el visor 3D. Revisá tu conexión y recargá la página.',
@@ -971,7 +971,7 @@ html[data-tipo="d"] .intro-sub{font-family:"Space Grotesk",var(--sans);font-styl
       'opt': '· optional', 'save.originPh': 'London', 'save.country': 'Country', 'save.city': 'City', 'save.x': 'X account',
       'save.xPh': 'username', 'save.btn': 'Save to gallery',
       'done.title': 'Done!', 'done.text': 'Show your friends your version of this amazing instrument.',
-      'v.prev': 'Previous version', 'v.next': 'Next version', 'close': 'Close', 'v.from': 'From', 'v.x': 'On X',
+      'v.prev': 'Previous version', 'v.next': 'Next version', 'close': 'Close',
       'v.open': 'Open in editor', 'v.pos': '{i} of {n}',
       'shot.loading': 'The 3D viewer is still loading…', 'shot.fail': 'Couldn’t generate the preview.',
       'err.unexpected': 'Unexpected error in the 3D viewer.', 'err.viewer': 'Couldn’t load the 3D viewer. Check your connection and reload the page.',
@@ -1052,7 +1052,7 @@ html[data-tipo="d"] .intro-sub{font-family:"Space Grotesk",var(--sans);font-styl
       'opt': '· opcional', 'save.originPh': 'São Paulo', 'save.country': 'País', 'save.city': 'Cidade', 'save.x': 'Conta no X',
       'save.xPh': 'usuário', 'save.btn': 'Salvar na galeria',
       'done.title': 'Pronto!', 'done.text': 'Mostre aos seus amigos a sua versão deste instrumento incrível.',
-      'v.prev': 'Versão anterior', 'v.next': 'Próxima versão', 'close': 'Fechar', 'v.from': 'De', 'v.x': 'No X',
+      'v.prev': 'Versão anterior', 'v.next': 'Próxima versão', 'close': 'Fechar',
       'v.open': 'Abrir no editor', 'v.pos': '{i} de {n}',
       'shot.loading': 'O visualizador 3D ainda está carregando…', 'shot.fail': 'Não foi possível gerar a prévia.',
       'err.unexpected': 'Erro inesperado no visualizador 3D.', 'err.viewer': 'Não foi possível carregar o visualizador 3D. Verifique sua conexão e recarregue a página.',
@@ -1133,7 +1133,7 @@ html[data-tipo="d"] .intro-sub{font-family:"Space Grotesk",var(--sans);font-styl
       'opt': '· необязательно', 'save.originPh': 'Москва', 'save.country': 'Страна', 'save.city': 'Город', 'save.x': 'Аккаунт в X',
       'save.xPh': 'имя_пользователя', 'save.btn': 'Сохранить в галерею',
       'done.title': 'Готово!', 'done.text': 'Покажите друзьям свою версию этого потрясающего инструмента.',
-      'v.prev': 'Предыдущая версия', 'v.next': 'Следующая версия', 'close': 'Закрыть', 'v.from': 'Откуда', 'v.x': 'В X',
+      'v.prev': 'Предыдущая версия', 'v.next': 'Следующая версия', 'close': 'Закрыть',
       'v.open': 'Открыть в редакторе', 'v.pos': '{i} из {n}',
       'shot.loading': '3D-просмотр ещё загружается…', 'shot.fail': 'Не удалось создать превью.',
       'err.unexpected': 'Непредвиденная ошибка 3D-просмотра.', 'err.viewer': 'Не удалось загрузить 3D-просмотр. Проверьте подключение и перезагрузите страницу.',
@@ -1214,7 +1214,7 @@ html[data-tipo="d"] .intro-sub{font-family:"Space Grotesk",var(--sans);font-styl
       'opt': '· 任意', 'save.originPh': '東京', 'save.country': '国・地域', 'save.city': '都市', 'save.x': 'Xアカウント',
       'save.xPh': 'ユーザー名', 'save.btn': 'ギャラリーに保存',
       'done.title': '完了！', 'done.text': 'この素晴らしい楽器のあなたのバージョンを友だちに見せよう。',
-      'v.prev': '前のバージョン', 'v.next': '次のバージョン', 'close': '閉じる', 'v.from': '出身', 'v.x': 'X',
+      'v.prev': '前のバージョン', 'v.next': '次のバージョン', 'close': '閉じる',
       'v.open': 'エディターで開く', 'v.pos': '{i} / {n}',
       'shot.loading': '3Dビューアーを読み込み中…', 'shot.fail': 'プレビューを生成できませんでした。',
       'err.unexpected': '3Dビューアーで予期しないエラーが発生しました。', 'err.viewer': '3Dビューアーを読み込めませんでした。接続を確認して、ページを再読み込みしてください。',
@@ -1295,7 +1295,7 @@ html[data-tipo="d"] .intro-sub{font-family:"Space Grotesk",var(--sans);font-styl
       'opt': '· optional', 'save.originPh': 'Berlin', 'save.country': 'Land', 'save.city': 'Stadt', 'save.x': 'X-Konto',
       'save.xPh': 'benutzername', 'save.btn': 'In der Galerie speichern',
       'done.title': 'Fertig!', 'done.text': 'Zeig deinen Freunden deine Version dieses großartigen Instruments.',
-      'v.prev': 'Vorherige Version', 'v.next': 'Nächste Version', 'close': 'Schließen', 'v.from': 'Aus', 'v.x': 'Auf X',
+      'v.prev': 'Vorherige Version', 'v.next': 'Nächste Version', 'close': 'Schließen',
       'v.open': 'Im Editor öffnen', 'v.pos': '{i} von {n}',
       'shot.loading': 'Die 3D-Ansicht lädt noch…', 'shot.fail': 'Die Vorschau konnte nicht erstellt werden.',
       'err.unexpected': 'Unerwarteter Fehler in der 3D-Ansicht.', 'err.viewer': 'Die 3D-Ansicht konnte nicht geladen werden. Prüfe deine Verbindung und lade die Seite neu.',
@@ -1376,7 +1376,7 @@ html[data-tipo="d"] .intro-sub{font-family:"Space Grotesk",var(--sans);font-styl
       'opt': '· facultatif', 'save.originPh': 'Paris', 'save.country': 'Pays', 'save.city': 'Ville', 'save.x': 'Compte X',
       'save.xPh': 'utilisateur', 'save.btn': 'Enregistrer dans la galerie',
       'done.title': 'C’est fait !', 'done.text': 'Montre à tes amis ta version de cet instrument incroyable.',
-      'v.prev': 'Version précédente', 'v.next': 'Version suivante', 'close': 'Fermer', 'v.from': 'Depuis', 'v.x': 'Sur X',
+      'v.prev': 'Version précédente', 'v.next': 'Version suivante', 'close': 'Fermer',
       'v.open': 'Ouvrir dans l’éditeur', 'v.pos': '{i} sur {n}',
       'shot.loading': 'La vue 3D est encore en chargement…', 'shot.fail': 'Impossible de générer l’aperçu.',
       'err.unexpected': 'Erreur inattendue dans la vue 3D.', 'err.viewer': 'Impossible de charger la vue 3D. Vérifie ta connexion et recharge la page.',
@@ -1457,7 +1457,7 @@ html[data-tipo="d"] .intro-sub{font-family:"Space Grotesk",var(--sans);font-styl
       'opt': '· facoltativo', 'save.originPh': 'Milano', 'save.country': 'Paese', 'save.city': 'Città', 'save.x': 'Account X',
       'save.xPh': 'utente', 'save.btn': 'Salva nella galleria',
       'done.title': 'Fatto!', 'done.text': 'Mostra ai tuoi amici la tua versione di questo strumento incredibile.',
-      'v.prev': 'Versione precedente', 'v.next': 'Versione successiva', 'close': 'Chiudi', 'v.from': 'Da', 'v.x': 'Su X',
+      'v.prev': 'Versione precedente', 'v.next': 'Versione successiva', 'close': 'Chiudi',
       'v.open': 'Apri nell’editor', 'v.pos': '{i} di {n}',
       'shot.loading': 'La vista 3D si sta ancora caricando…', 'shot.fail': 'Impossibile generare l’anteprima.',
       'err.unexpected': 'Errore imprevisto nella vista 3D.', 'err.viewer': 'Impossibile caricare la vista 3D. Controlla la connessione e ricarica la pagina.',
@@ -1538,7 +1538,7 @@ html[data-tipo="d"] .intro-sub{font-family:"Space Grotesk",var(--sans);font-styl
       'opt': '· 可选', 'save.originPh': '上海', 'save.country': '国家/地区', 'save.city': '城市', 'save.x': 'X 账号',
       'save.xPh': '用户名', 'save.btn': '保存到画廊',
       'done.title': '完成！', 'done.text': '把你的这台神奇乐器版本展示给朋友们吧。',
-      'v.prev': '上一个版本', 'v.next': '下一个版本', 'close': '关闭', 'v.from': '来自', 'v.x': 'X',
+      'v.prev': '上一个版本', 'v.next': '下一个版本', 'close': '关闭',
       'v.open': '在编辑器中打开', 'v.pos': '{i} / {n}',
       'shot.loading': '3D 视图仍在加载…', 'shot.fail': '无法生成预览。',
       'err.unexpected': '3D 视图发生意外错误。', 'err.viewer': '无法加载 3D 视图。请检查网络连接并刷新页面。',
@@ -1619,7 +1619,7 @@ html[data-tipo="d"] .intro-sub{font-family:"Space Grotesk",var(--sans);font-styl
       'opt': '· اختياري', 'save.originPh': 'القاهرة', 'save.country': 'البلد', 'save.city': 'المدينة', 'save.x': 'حساب X',
       'save.xPh': 'اسم المستخدم', 'save.btn': 'حفظ في المعرض',
       'done.title': 'تم!', 'done.text': 'أرِ أصدقاءك نسختك من هذه الآلة المذهلة.',
-      'v.prev': 'النسخة السابقة', 'v.next': 'النسخة التالية', 'close': 'إغلاق', 'v.from': 'من', 'v.x': 'على X',
+      'v.prev': 'النسخة السابقة', 'v.next': 'النسخة التالية', 'close': 'إغلاق',
       'v.open': 'فتح في المحرر', 'v.pos': '{i} من {n}',
       'shot.loading': 'العارض ثلاثي الأبعاد ما زال قيد التحميل…', 'shot.fail': 'تعذّر إنشاء المعاينة.',
       'err.unexpected': 'خطأ غير متوقع في العارض ثلاثي الأبعاد.', 'err.viewer': 'تعذّر تحميل العارض ثلاثي الأبعاد. تحقق من اتصالك وأعد تحميل الصفحة.',
@@ -2447,10 +2447,10 @@ html[data-tipo="d"] .intro-sub{font-family:"Space Grotesk",var(--sans);font-styl
     <button type="button" class="v-close" id="vClose" aria-label="閉じる" data-i18n-attr="aria-label:close">×</button>
     <p class="v-pos" id="vPos"></p>
     <h3 id="vTitle"></h3>
-    <dl class="v-who">
-      <div id="vOriginRow"><dt data-i18n="v.from">出身</dt><dd id="vOrigin"></dd></div>
-      <div id="vXRow"><dt data-i18n="v.x">X</dt><dd><a class="xlink" id="vX" target="_blank" rel="noopener noreferrer nofollow ugc"></a></dd></div>
-    </dl>
+    <div class="v-who">
+      <div id="vOriginRow"><span id="vOrigin"></span></div>
+      <div id="vXRow"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3zm-1.08 16.2h1.7L7.4 4.73H5.58L16.67 19.2z"/></svg><a class="xlink" id="vX" target="_blank" rel="noopener noreferrer nofollow ugc"></a></div>
+    </div>
     <div class="v-actions">
       <button type="button" class="btn primary" data-vact="open" data-i18n="v.open">エディターで開く</button>
       <div class="share mini" id="vShare"></div>
