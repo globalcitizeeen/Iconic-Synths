@@ -1,7 +1,10 @@
-# Sube la carpeta del proyecto al repo privado de GitHub, sin git.
+# Sube los archivos de Iconic Synths al repo PÚBLICO de GitHub, sin git.
 # Usa la herramienta gh (ya conectada a la cuenta) y la API de GitHub:
 # sube solo los archivos que cambiaron, borra del repo los que ya no están
 # en la carpeta y deja todo en un commit nuevo en la rama develop.
+# Solo toca los archivos de la lista PROYECTO: la carpeta tiene también otros
+# proyectos (Cuarto90, Paisajes, arilara.xyz…) que no van a este repo. Lo que
+# hay en el repo fuera de esa lista queda como está.
 # main es producción: los cambios pasan de develop a main con un pull request.
 # Para subir a otra rama: RAMA=otra ruby github/subir.rb "Qué cambió"
 #
@@ -49,7 +52,17 @@ ignorado = lambda do |ruta|
     pat.include?('/') ? File.fnmatch(pat.sub(%r{^/}, ''), ruta, File::FNM_PATHNAME | File::FNM_DOTMATCH) : File.fnmatch(pat, File.basename(ruta), File::FNM_DOTMATCH)
   end
 end
-locales = Dir.glob('**/*', File::FNM_DOTMATCH).select { |f| File.file?(f) && !File.symlink?(f) }.reject { |f| ignorado.(f) }.sort
+# Archivos de este proyecto. Un archivo nuevo de Iconic Synths fuera de estas rutas hay que sumarlo acá.
+PROYECTO = %w[
+  .gitignore
+  taller-model-d.html model-d.json model-d.glb
+  lab-*.html grafiti-prototipo.html _*.html _*.js
+  blender/model_d.py blender/model-d.blend blender/preview_*.png
+  github/**/* sitio/**/* supabase/**/* vercel/**/* respaldo/**/*
+].freeze
+del_proyecto = ->(ruta) { PROYECTO.any? { |pat| File.fnmatch(pat, ruta, File::FNM_PATHNAME | File::FNM_DOTMATCH) } }
+
+locales = Dir.glob('**/*', File::FNM_DOTMATCH).select { |f| File.file?(f) && !File.symlink?(f) }.reject { |f| ignorado.(f) }.select { |f| del_proyecto.(f) }.sort
 
 blob_sha = ->(datos) { Digest::SHA1.hexdigest("blob #{datos.bytesize}\0".b + datos) }
 
@@ -69,7 +82,8 @@ else
 end
 arbol_actual = api("repos/#{REPO}/git/commits/#{padre}")['tree']['sha']
 remotos = {}
-api("repos/#{REPO}/git/trees/#{arbol_actual}?recursive=1")['tree'].each { |e| remotos[e['path']] = e['sha'] if e['type'] == 'blob' }
+modos = {}
+api("repos/#{REPO}/git/trees/#{arbol_actual}?recursive=1")['tree'].each { |e| (remotos[e['path']] = e['sha']; modos[e['path']] = e['mode']) if e['type'] == 'blob' }
 
 # Subir los archivos nuevos o cambiados
 subidos = []
@@ -84,7 +98,10 @@ entradas = locales.map do |ruta|
   end
   { path: ruta, mode: File.executable?(ruta) ? '100755' : '100644', type: 'blob', sha: sha }
 end
-borrados = remotos.keys - locales
+# lo que está en el repo fuera de PROYECTO (p. ej. .claude/launch.json) se conserva tal cual
+ajenos = remotos.keys.reject { |r| del_proyecto.(r) }
+entradas += ajenos.map { |r| { path: r, mode: modos[r], type: 'blob', sha: remotos[r] } }
+borrados = remotos.keys - locales - ajenos
 borrados.each { |r| puts "  ✕ #{r}" }
 
 arbol = api("repos/#{REPO}/git/trees", method: 'POST', body: { tree: entradas })['sha']

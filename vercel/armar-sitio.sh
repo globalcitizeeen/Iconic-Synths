@@ -6,8 +6,8 @@
 # Se corre desde la carpeta del proyecto: bash vercel/armar-sitio.sh
 #
 # Dirección del sitio: va en el enlace canónico, el sitemap y las vistas previas al compartir.
-# Cuando haya dominio propio, cambiala acá (o: SITIO_URL=https://dominio bash vercel/armar-sitio.sh).
-SITIO_URL="${SITIO_URL:-https://iconic-synths.vercel.app}"
+# Si cambia el dominio, cambiala acá (o: SITIO_URL=https://dominio bash vercel/armar-sitio.sh).
+SITIO_URL="${SITIO_URL:-https://iconicsynths.com}"
 
 set -euo pipefail
 cd "$(dirname "$0")/.."

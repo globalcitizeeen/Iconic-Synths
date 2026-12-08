@@ -26,4 +26,4 @@ User-agent: YandexBot
 User-agent: Baiduspider
 Allow: /
 
-Sitemap: https://iconic-synths.vercel.app/sitemap.xml
+Sitemap: https://iconicsynths.com/sitemap.xml

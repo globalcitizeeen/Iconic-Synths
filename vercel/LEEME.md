@@ -22,23 +22,22 @@ Esta Mac no tiene git. Se sube con la herramienta oficial de GitHub (`gh`, en `~
 ruby github/subir.rb "Qué cambió"
 ```
 
-Sube solo los archivos que cambiaron, borra del repositorio los que ya no están en la carpeta (respeta `.gitignore`) y deja todo en un commit nuevo en `develop`. Si la sesión de `gh` se venciera: `~/.local/bin/gh auth login --web`.
+Sube solo los archivos de Iconic Synths que cambiaron (la lista `PROYECTO`, arriba del script; respeta `.gitignore`), borra del repositorio los que ya no están en la carpeta y deja todo en un commit nuevo en `develop`. Los otros proyectos de la carpeta (Cuarto90, Paisajes, arilara.xyz, 90s-room, video y los demás modelos de `blender/`) no se suben nunca: este repositorio es público. Un archivo nuevo de Iconic Synths fuera de esas rutas hay que sumarlo a `PROYECTO`. Si la sesión de `gh` se venciera: `~/.local/bin/gh auth login --web`.
 
 ## 3. Conectarlo a Vercel (una sola vez)
 
 1. En [vercel.com](https://vercel.com), cuenta con el plan **Hobby** (gratis), entrando con GitHub.
-2. **Add New → Project** e **Import** del repositorio **Iconic-Synths**. La primera vez pide permiso para ver tus repositorios de GitHub.
+2. **Add New → Project** e **Import** del repositorio **Iconic-Synths**. Si **Iconic-Synths** no aparece en la lista, tocá **Adjust GitHub App Permissions** y sumalo: hoy la app de Vercel en GitHub solo ve Random-world y arilara.xyz.
 3. **Framework Preset: Other**. En **Root Directory** tocá **Edit** y elegí **sitio**. Sin comando de build. **Deploy**.
-4. En un minuto queda publicado en `iconic-synths.vercel.app` (o parecido, si ese nombre ya está tomado). Si la dirección no es esa, cambiala en `SITIO_URL` (arriba de `vercel/armar-sitio.sh`) y volvé a armar el sitio: va en los enlaces canónicos, el sitemap y las vistas previas.
+4. En un minuto queda publicado en una dirección `*.vercel.app` de prueba.
 
 ## 4. Dominio
 
-**Project → Settings → Domains → Add** y escribí el dominio.
+El dominio es **iconicsynths.com**, comprado en Vercel (DNS de Vercel). Ya está en `SITIO_URL` de `vercel/armar-sitio.sh`: los enlaces canónicos, el sitemap y las vistas previas apuntan ahí.
 
-- Si lo comprás ahí mismo, Vercel lo configura solo.
-- Si lo compraste en otro lado, Vercel te muestra los registros DNS que hay que cargar en ese registrador. El certificado (https) lo pone Vercel.
+**Project → Settings → Domains → Add**: `iconicsynths.com`, y también `www.iconicsynths.com` redirigiendo (308) a `iconicsynths.com`.
 
-Sumá también la versión con `www` y que una redirija a la otra. Después cambiá `SITIO_URL` por el dominio y volvé a armar y subir el sitio.
+Como el dominio está en la misma cuenta de Vercel, el certificado (https) y el DNS los pone Vercel solo. Si algún día cambia el dominio, cambiá `SITIO_URL` y volvé a armar y subir el sitio.
 
 ## Actualizar el sitio
 

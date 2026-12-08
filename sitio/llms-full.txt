@@ -2,10 +2,10 @@
 
 > Free 3D configurator for the Minimoog Model D synthesizer: pick colors, 10 materials and 12 patterns, play it in your browser and share your version.
 
-- Website: https://iconic-synths.vercel.app/
+- Website: https://iconicsynths.com/
 - Price: free, no account needed
 - Platform: web browser with JavaScript and WebGL (desktop, tablet, phone)
-- Languages: Español (https://iconic-synths.vercel.app/es), English (https://iconic-synths.vercel.app/en), Português (https://iconic-synths.vercel.app/pt), Français (https://iconic-synths.vercel.app/fr), Italiano (https://iconic-synths.vercel.app/it), Deutsch (https://iconic-synths.vercel.app/de), Русский (https://iconic-synths.vercel.app/ru), 日本語 (https://iconic-synths.vercel.app/ja), 简体中文 (https://iconic-synths.vercel.app/zh), العربية (https://iconic-synths.vercel.app/ar)
+- Languages: Español (https://iconicsynths.com/es), English (https://iconicsynths.com/en), Português (https://iconicsynths.com/pt), Français (https://iconicsynths.com/fr), Italiano (https://iconicsynths.com/it), Deutsch (https://iconicsynths.com/de), Русский (https://iconicsynths.com/ru), 日本語 (https://iconicsynths.com/ja), 简体中文 (https://iconicsynths.com/zh), العربية (https://iconicsynths.com/ar)
 - Subject: the Minimoog Model D, the portable analog synthesizer introduced in 1970
 - Made in: Buenos Aires, Argentina
 - Affiliation: independent fan project, not affiliated with Moog Music Inc.
@@ -42,8 +42,8 @@ No. It is an independent fan project made in Buenos Aires. Minimoog and Model D 
 
 An independent project, a tribute to this beautiful instrument. Minimoog and Model D are trademarks of Moog Music Inc. Made with love in Buenos Aires, Argentina.
 
-- Make your own: https://iconic-synths.vercel.app/en
-- About: https://iconic-synths.vercel.app/about/en
+- Make your own: https://iconicsynths.com/en
+- About: https://iconicsynths.com/about/en
 
 ## Iconic Synths: tu propia versión del Minimoog Model D
 
@@ -77,6 +77,6 @@ No. Es un proyecto independiente de fans, hecho en Buenos Aires. Minimoog y Mode
 
 Proyecto independiente, un homenaje a este hermoso instrumento. Minimoog y Model D son marcas de Moog Music Inc. Hecho con cariño desde Buenos Aires, Argentina.
 
-- Crea tu versión: https://iconic-synths.vercel.app/es
-- Acerca de: https://iconic-synths.vercel.app/about/es
+- Crea tu versión: https://iconicsynths.com/es
+- Acerca de: https://iconicsynths.com/about/es
 

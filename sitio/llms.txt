@@ -6,30 +6,30 @@ Iconic Synths is free, needs no account and works in any modern browser with Web
 
 ## Configurator
 
-- [Iconic Synths · Design your own Minimoog in 3D](https://iconic-synths.vercel.app/en): Free 3D configurator for the Minimoog Model D synthesizer: pick colors, 10 materials and 12 patterns, play it in your browser and share your version.
-- [Iconic Synths · Diseña tu Minimoog en 3D](https://iconic-synths.vercel.app/es): Configurador 3D gratis del Minimoog Model D: elige colores, 10 materiales y 12 tramas, tócalo en el navegador y comparte tu versión en la galería.
-- [Iconic Synths · Crie seu Minimoog em 3D](https://iconic-synths.vercel.app/pt): Configurador 3D grátis do sintetizador Minimoog Model D: escolha cores, 10 materiais e 12 estampas, toque no navegador e compartilhe sua versão.
-- [Iconic Synths · Créez votre Minimoog en 3D](https://iconic-synths.vercel.app/fr): Configurateur 3D gratuit du synthétiseur Minimoog Model D : couleurs, 10 matières et 12 motifs, jouez-en dans le navigateur et partagez votre version.
-- [Iconic Synths · Crea il tuo Minimoog in 3D](https://iconic-synths.vercel.app/it): Configuratore 3D gratuito del sintetizzatore Minimoog Model D: colori, 10 materiali e 12 trame, suonalo nel browser e condividi la tua versione.
-- [Iconic Synths · Gestalte deinen Minimoog in 3D](https://iconic-synths.vercel.app/de): Kostenloser 3D-Konfigurator für den Minimoog Model D: Farben, 10 Materialien und 12 Muster wählen, im Browser spielen und deine Version teilen.
-- [Iconic Synths · Создайте свой Minimoog в 3D](https://iconic-synths.vercel.app/ru): Бесплатный 3D-конфигуратор синтезатора Minimoog Model D: цвета, 10 материалов и 12 узоров, играйте прямо в браузере и делитесь своей версией.
-- [Iconic Synths · 自分だけのMinimoogを3Dでデザイン](https://iconic-synths.vercel.app/ja): シンセサイザーMinimoog Model Dの無料3Dコンフィギュレーター。カラー、10種の素材、12種のパターンを選び、ブラウザで演奏して作品をシェアできます。
-- [Iconic Synths · 在3D中定制你的Minimoog](https://iconic-synths.vercel.app/zh): Minimoog Model D合成器的免费3D配置器：选择颜色、10种材质和12种纹样，在浏览器里弹奏，并分享你的版本。
-- [Iconic Synths · صمّم نسختك من Minimoog بالأبعاد الثلاثية](https://iconic-synths.vercel.app/ar): أداة مجانية لتخصيص مُركِّب الصوت Minimoog Model D بالأبعاد الثلاثية: اختر الألوان و10 خامات و12 نقشة، واعزف عليه في المتصفح وشارك نسختك.
+- [Iconic Synths · Design your own Minimoog in 3D](https://iconicsynths.com/en): Free 3D configurator for the Minimoog Model D synthesizer: pick colors, 10 materials and 12 patterns, play it in your browser and share your version.
+- [Iconic Synths · Diseña tu Minimoog en 3D](https://iconicsynths.com/es): Configurador 3D gratis del Minimoog Model D: elige colores, 10 materiales y 12 tramas, tócalo en el navegador y comparte tu versión en la galería.
+- [Iconic Synths · Crie seu Minimoog em 3D](https://iconicsynths.com/pt): Configurador 3D grátis do sintetizador Minimoog Model D: escolha cores, 10 materiais e 12 estampas, toque no navegador e compartilhe sua versão.
+- [Iconic Synths · Créez votre Minimoog en 3D](https://iconicsynths.com/fr): Configurateur 3D gratuit du synthétiseur Minimoog Model D : couleurs, 10 matières et 12 motifs, jouez-en dans le navigateur et partagez votre version.
+- [Iconic Synths · Crea il tuo Minimoog in 3D](https://iconicsynths.com/it): Configuratore 3D gratuito del sintetizzatore Minimoog Model D: colori, 10 materiali e 12 trame, suonalo nel browser e condividi la tua versione.
+- [Iconic Synths · Gestalte deinen Minimoog in 3D](https://iconicsynths.com/de): Kostenloser 3D-Konfigurator für den Minimoog Model D: Farben, 10 Materialien und 12 Muster wählen, im Browser spielen und deine Version teilen.
+- [Iconic Synths · Создайте свой Minimoog в 3D](https://iconicsynths.com/ru): Бесплатный 3D-конфигуратор синтезатора Minimoog Model D: цвета, 10 материалов и 12 узоров, играйте прямо в браузере и делитесь своей версией.
+- [Iconic Synths · 自分だけのMinimoogを3Dでデザイン](https://iconicsynths.com/ja): シンセサイザーMinimoog Model Dの無料3Dコンフィギュレーター。カラー、10種の素材、12種のパターンを選び、ブラウザで演奏して作品をシェアできます。
+- [Iconic Synths · 在3D中定制你的Minimoog](https://iconicsynths.com/zh): Minimoog Model D合成器的免费3D配置器：选择颜色、10种材质和12种纹样，在浏览器里弹奏，并分享你的版本。
+- [Iconic Synths · صمّم نسختك من Minimoog بالأبعاد الثلاثية](https://iconicsynths.com/ar): أداة مجانية لتخصيص مُركِّب الصوت Minimoog Model D بالأبعاد الثلاثية: اختر الألوان و10 خامات و12 نقشة، واعزف عليه في المتصفح وشارك نسختك.
 
 ## About
 
-- [About Iconic Synths · 3D Minimoog configurator](https://iconic-synths.vercel.app/about/en): What Iconic Synths is, what you can customize on the 3D Minimoog Model D, and answers to the most common questions.
-- [Acerca de Iconic Synths · Configurador 3D del Minimoog](https://iconic-synths.vercel.app/about/es): Qué es Iconic Synths, qué puedes personalizar del Minimoog Model D en 3D y respuestas a las preguntas más comunes.
-- [Sobre o Iconic Synths · Configurador 3D do Minimoog](https://iconic-synths.vercel.app/about/pt): O que é o Iconic Synths, o que você pode personalizar no Minimoog Model D em 3D e respostas às perguntas mais comuns.
-- [À propos d’Iconic Synths · Configurateur 3D du Minimoog](https://iconic-synths.vercel.app/about/fr): Ce qu’est Iconic Synths, ce que vous pouvez personnaliser sur le Minimoog Model D en 3D et les réponses aux questions fréquentes.
-- [Informazioni su Iconic Synths · Configuratore 3D del Minimoog](https://iconic-synths.vercel.app/about/it): Cos’è Iconic Synths, cosa puoi personalizzare del Minimoog Model D in 3D e le risposte alle domande più frequenti.
-- [Über Iconic Synths · 3D-Konfigurator für den Minimoog](https://iconic-synths.vercel.app/about/de): Was Iconic Synths ist, was du am Minimoog Model D in 3D gestalten kannst, und Antworten auf die häufigsten Fragen.
-- [Об Iconic Synths · 3D-конфигуратор Minimoog](https://iconic-synths.vercel.app/about/ru): Что такое Iconic Synths, что можно настроить в Minimoog Model D в 3D, и ответы на частые вопросы.
-- [Iconic Synthsについて · Minimoogの3Dコンフィギュレーター](https://iconic-synths.vercel.app/about/ja): Iconic Synthsとは何か、3DのMinimoog Model Dで何をカスタマイズできるか、よくある質問への回答。
-- [关于 Iconic Synths · Minimoog 3D配置器](https://iconic-synths.vercel.app/about/zh): Iconic Synths是什么、在3D Minimoog Model D上可以定制什么，以及常见问题解答。
-- [عن Iconic Synths · أداة تخصيص Minimoog ثلاثية الأبعاد](https://iconic-synths.vercel.app/about/ar): ما هو Iconic Synths، وما الذي يمكنك تخصيصه في Minimoog Model D ثلاثي الأبعاد، وإجابات عن الأسئلة الشائعة.
+- [About Iconic Synths · 3D Minimoog configurator](https://iconicsynths.com/about/en): What Iconic Synths is, what you can customize on the 3D Minimoog Model D, and answers to the most common questions.
+- [Acerca de Iconic Synths · Configurador 3D del Minimoog](https://iconicsynths.com/about/es): Qué es Iconic Synths, qué puedes personalizar del Minimoog Model D en 3D y respuestas a las preguntas más comunes.
+- [Sobre o Iconic Synths · Configurador 3D do Minimoog](https://iconicsynths.com/about/pt): O que é o Iconic Synths, o que você pode personalizar no Minimoog Model D em 3D e respostas às perguntas mais comuns.
+- [À propos d’Iconic Synths · Configurateur 3D du Minimoog](https://iconicsynths.com/about/fr): Ce qu’est Iconic Synths, ce que vous pouvez personnaliser sur le Minimoog Model D en 3D et les réponses aux questions fréquentes.
+- [Informazioni su Iconic Synths · Configuratore 3D del Minimoog](https://iconicsynths.com/about/it): Cos’è Iconic Synths, cosa puoi personalizzare del Minimoog Model D in 3D e le risposte alle domande più frequenti.
+- [Über Iconic Synths · 3D-Konfigurator für den Minimoog](https://iconicsynths.com/about/de): Was Iconic Synths ist, was du am Minimoog Model D in 3D gestalten kannst, und Antworten auf die häufigsten Fragen.
+- [Об Iconic Synths · 3D-конфигуратор Minimoog](https://iconicsynths.com/about/ru): Что такое Iconic Synths, что можно настроить в Minimoog Model D в 3D, и ответы на частые вопросы.
+- [Iconic Synthsについて · Minimoogの3Dコンフィギュレーター](https://iconicsynths.com/about/ja): Iconic Synthsとは何か、3DのMinimoog Model Dで何をカスタマイズできるか、よくある質問への回答。
+- [关于 Iconic Synths · Minimoog 3D配置器](https://iconicsynths.com/about/zh): Iconic Synths是什么、在3D Minimoog Model D上可以定制什么，以及常见问题解答。
+- [عن Iconic Synths · أداة تخصيص Minimoog ثلاثية الأبعاد](https://iconicsynths.com/about/ar): ما هو Iconic Synths، وما الذي يمكنك تخصيصه في Minimoog Model D ثلاثي الأبعاد، وإجابات عن الأسئلة الشائعة.
 
 ## Optional
 
-- [Full text for language models](https://iconic-synths.vercel.app/llms-full.txt): everything above in plain text, with the FAQ in English and Spanish
+- [Full text for language models](https://iconicsynths.com/llms-full.txt): everything above in plain text, with the FAQ in English and Spanish
