@@ -513,25 +513,29 @@ html.scene-shift :is(body,body *:not(canvas,svg *)){transition:background-color 
 .xlink:hover{text-decoration:underline}
 
 /* gallery viewer: the big picture on the left, who made it and what to do with it on the right */
-.viewer{width:min(1100px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:none;border-radius:22px;background:var(--surface);color:var(--ink);box-shadow:var(--pop-shadow);overflow:hidden}
-.viewer[open]{display:grid;grid-template-columns:minmax(0,1fr) 300px}
-.v-media{position:relative;background:var(--stage);aspect-ratio:16/10;min-height:0}
+/* as wide as the window allows, but never so wide that the 3:2 picture would not fit in its height */
+.viewer{--vi:clamp(300px,24vw,340px);width:min(1600px,calc(100vw - 48px),calc((100dvh - 48px)*1.5 + var(--vi)));max-width:none;max-height:calc(100dvh - 48px);padding:0;border:none;border-radius:22px;background:var(--surface);color:var(--ink);box-shadow:var(--pop-shadow);overflow:hidden}
+.viewer[open]{display:grid;grid-template-columns:minmax(0,1fr) var(--vi)}
+/* the 16:10 shot cropped to 3:2: only the empty backdrop at the sides goes */
+.v-media{position:relative;background:var(--stage);aspect-ratio:3/2;min-height:0}
 .v-media img{display:block;width:100%;height:100%;object-fit:cover;transition:filter .3s}
 .v-media img.soft{filter:blur(6px)}
 .v-nav{position:absolute;top:50%;width:40px;height:40px;margin-top:-20px;border:none;border-radius:50%;font:inherit;font-size:20px;line-height:1;color:var(--ink);cursor:pointer;display:grid;place-items:center}
 .v-nav:disabled{opacity:0;pointer-events:none}
 .v-nav.prev{left:14px}.v-nav.next{right:14px}
-.v-info{position:relative;padding:26px 24px 24px;display:flex;flex-direction:column;gap:18px;overflow-y:auto}
+.v-info{position:relative;padding:30px 28px 28px;display:flex;flex-direction:column;gap:18px;overflow-y:auto}
 .v-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border:none;border-radius:50%;background:var(--surface-3);color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .v-close:hover{color:var(--ink)}
 .v-pos{margin:0;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
-.v-info h3{margin:-12px 0 0;padding-right:28px;font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere}
+/* the name, where it comes from and what to do with it go together, in the middle of the column */
+.v-info h3{margin:auto 0 -6px;padding-right:28px;font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere}
 .v-who{display:grid;gap:10px}
-.v-who>div{display:flex;align-items:center;gap:4px;font-size:15px;min-width:0;overflow-wrap:anywhere}
+.v-who>div{display:flex;align-items:center;gap:4px;font-size:16px;min-width:0;overflow-wrap:anywhere}
 .v-who>div>svg{flex:none;width:14px;height:14px}
 /* «Abrir en editor» stands on its own; the four networks sit a step below it */
-.v-actions{display:flex;flex-direction:column;gap:18px;margin-top:auto}
+.v-actions{display:flex;flex-direction:column;gap:18px;margin:14px 0 auto}
 @media (max-width:760px){
+  .viewer{width:calc(100vw - 32px);max-height:calc(100dvh - 32px)}
   .viewer[open]{grid-template-columns:1fr;overflow-y:auto}
   .v-info{overflow:visible}
   .v-close{position:fixed;top:24px;right:24px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
