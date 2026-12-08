@@ -10074,7 +10074,8 @@ async function bootCollection(){
     return;
   }
   els.save.disabled = canWrite === false;
-  setStatus(t(canWrite === false ? 'gal.readonly' : 'gal.ready'));
+  if (canWrite === false) setStatus(t('gal.readonly'));
+  else if (!matchMedia('(max-width: 700px)').matches) setStatus(t('gal.ready'));   // on the phone the stage stays clear
   const timer = setTimeout(() => { if (!docs.length) setHTML(els.empty, 'gal.slow'); }, 10000);
   galleryDb.watch((list, confirmed) => {
     if (confirmed) clearTimeout(timer);
