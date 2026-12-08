@@ -9696,6 +9696,33 @@ for (const foot of tips){
 // (GitHub Pages, Vercel), Supabase once SUPABASE is filled in: a builds table, and both pictures as JPEG files in the
 // public "gallery" bucket. supabase/galeria.sql sets the project up; supabase/LEEME.md has the steps.
 const SUPABASE = {url: 'https://xewmhcosltfdhdxzvfpg.supabase.co', key: 'sb_publishable_khX3l1GlY9LoJxzRVVEE0g_FHKlTg47'};   // Project URL and publishable (anon) key: public by design, the database rules guard the data
+// Cloudflare Turnstile site key (public). Empty: no CAPTCHA. Filled: before its first save, a visitor gets a Turnstile
+// token (an invisible check that only shows a challenge when Cloudflare is unsure) and Supabase verifies it when it
+// opens the anonymous session. It goes with Supabase → Authentication → Attack Protection → CAPTCHA (Turnstile and its
+// secret key): turn that on only once this is filled in and published, or nobody can save.
+const TURNSTILE = '';
+let turnstileReady = null;
+function captchaToken(){
+  if (!TURNSTILE) return Promise.resolve(undefined);
+  turnstileReady = turnstileReady || new Promise((ok, ko) => {
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.async = true;
+    s.onload = () => window.turnstile ? ok(window.turnstile) : ko(new Error('turnstile'));
+    s.onerror = () => { turnstileReady = null; s.remove(); ko(new Error('turnstile')); };
+    document.head.appendChild(s);
+  });
+  return turnstileReady.then(ts => new Promise((ok, ko) => {
+    const box = document.createElement('div');
+    box.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483000';
+    document.body.appendChild(box);
+    let id = null;
+    const end = f => v => { try { if (id !== null) ts.remove(id); } catch {} box.remove(); f(v); };
+    const fail = end(() => ko(new Error('captcha')));
+    id = ts.render(box, {sitekey: TURNSTILE, appearance: 'interaction-only', callback: end(ok),
+      'error-callback': fail, 'timeout-callback': fail, 'expired-callback': fail});
+  }));
+}
 let galleryDb = null, uid = null, isOwner = false, canWrite = null, docs = [], freshId = null;
 // a picture is an inline JPEG, or an asset of this artifact (the gallery examples' photos are uploaded as assets)
 const IMG_RE = /^(data:image\/jpeg;base64,[A-Za-z0-9+/=]+|\/_blob\/[A-Za-z0-9]+)$/;
@@ -10009,7 +10036,8 @@ async function supabaseStore(){
   } catch {}
   const me = async () => {
     if (uid) return uid;
-    const {data, error} = await sb.auth.signInAnonymously();
+    const captcha = await captchaToken();
+    const {data, error} = await sb.auth.signInAnonymously(captcha ? {options: {captchaToken: captcha}} : undefined);
     if (error || !data.user) throw error || new Error('no session');
     return uid = data.user.id;
   };

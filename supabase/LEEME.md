@@ -40,6 +40,16 @@ Los admins ven «Borrar» en todas las versiones.
 
 Vale para ese navegador: si borrás sus datos o entrás desde otro, repetí los pasos. Sin ser admin también podés borrar desde el panel: **Table Editor → builds** para la fila y **Storage → gallery** para sus dos fotos.
 
+## 5. CAPTCHA contra bots (Cloudflare Turnstile)
+
+Supabase recomienda un CAPTCHA en el ingreso anónimo. La página ya lo trae, apagado mientras `const TURNSTILE` (debajo de `const SUPABASE` en `taller-model-d.html`) esté vacío. Turnstile es gratis y casi siempre invisible: solo muestra un desafío cuando Cloudflare duda, y una sola vez por navegador (la primera vez que alguien guarda).
+
+1. En [dash.cloudflare.com](https://dash.cloudflare.com) → **Turnstile** → **Add widget**: nombre «Iconic Synths», dominios `iconicsynths.com` y `localhost`, modo **Managed**. Da dos claves: *Site key* (pública) y *Secret key* (secreta).
+2. Poné la *Site key* en `const TURNSTILE = '…';`, armá el sitio y publicalo (develop → PR a main).
+3. Recién con eso publicado: Supabase → **Authentication → Attack Protection** → **Enable CAPTCHA protection**, proveedor **Turnstile**, y pegá la *Secret key*. La secreta va solo ahí, nunca en la página ni en el repositorio.
+
+En ese orden: si se activa en Supabase antes de publicar la página con la clave, nadie puede guardar. Para apagarlo, al revés: primero en Supabase, después vaciar `TURNSTILE`.
+
 ## Límites
 
 - Plan gratis: 1 GB de fotos (unas 4.000 versiones de 250 KB) y 5 GB de descarga por mes. Si se pasa, Supabase avisa y limita; no cobra.
