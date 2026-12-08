@@ -223,6 +223,12 @@ ICONS = <<~HTML.chomp
 HTML
 ROBOTS = '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">'
 
+# Vercel Web Analytics, versión para HTML sin bundler del paquete @vercel/analytics (el script lo sirve Vercel)
+ANALYTICS = <<~HTML.chomp
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+HTML
+
 # ---------------------------------------------------------------------------------------------------------------
 # Páginas del configurador
 
@@ -266,6 +272,7 @@ def app_page(base, l)
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     #{ld(app_graph(l))}
     <script>window.__SEO=#{JSON.generate(seo)}</script>
+    #{ANALYTICS}
   HTML
   body = base.sub(/\A<meta charset="utf-8">\n<title>[^<]*<\/title>\n/, '')
   body = prerender(body, l || 'en')
@@ -355,6 +362,7 @@ def about_page(l)
     <style>
     #{ABOUT_CSS.chomp}
     </style>
+    #{ANALYTICS}
     #{ld(graph)}
     <header>
       <a class="brand" href="/#{l}"><img src="/favicon.svg" alt="" width="26" height="26">#{BRAND}</a>
@@ -398,6 +406,7 @@ File.write("#{OUT}/404.html", <<~HTML)
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>#{BRAND} · 404</title>
   <meta name="robots" content="noindex">
+  #{ANALYTICS}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Instrument+Serif:ital@1&display=swap">
   <style>
