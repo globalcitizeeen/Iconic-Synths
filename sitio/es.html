@@ -9691,7 +9691,7 @@ for (const foot of tips){
 // one version (name, who made it, its config, a thumbnail) and shots/<same id> its large picture. Anywhere else
 // (GitHub Pages, Vercel), Supabase once SUPABASE is filled in: a builds table, and both pictures as JPEG files in the
 // public "gallery" bucket. supabase/galeria.sql sets the project up; supabase/LEEME.md has the steps.
-const SUPABASE = {url: '', key: ''};   // Project URL and publishable (anon) key: public by design, the database rules guard the data
+const SUPABASE = {url: 'https://xewmhcosltfdhdxzvfpg.supabase.co', key: 'sb_publishable_khX3l1GlY9LoJxzRVVEE0g_FHKlTg47'};   // Project URL and publishable (anon) key: public by design, the database rules guard the data
 let galleryDb = null, uid = null, isOwner = false, canWrite = null, docs = [], freshId = null;
 // a picture is an inline JPEG, or an asset of this artifact (the gallery examples' photos are uploaded as assets)
 const IMG_RE = /^(data:image\/jpeg;base64,[A-Za-z0-9+/=]+|\/_blob\/[A-Za-z0-9]+)$/;
