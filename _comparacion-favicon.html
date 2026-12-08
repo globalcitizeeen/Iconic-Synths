@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Favicon · propuestas</title>
+<style>
+:root{--bg:#f2f2f4;--card:#fff;--ink:#111113;--mut:#6b6b73;--line:#e2e2e6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 -apple-system,system-ui,sans-serif;padding:24px 16px 60px}
+h1{font-size:18px;margin:0 0 4px}
+p.sub{color:var(--mut);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;max-width:1200px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h2{font-size:14px;margin:0 0 2px}
+.card .d{color:var(--mut);font-size:12px;margin:0 0 12px;min-height:32px}
+.sizes{display:flex;align-items:flex-end;gap:14px;margin-bottom:12px}
+.sizes figure{margin:0;text-align:center;font-size:10px;color:var(--mut)}
+.sizes img{display:block;margin:0 auto 4px}
+.tab{display:flex;align-items:center;gap:8px;height:34px;border-radius:9px 9px 0 0;padding:0 12px;font-size:12px;width:100%;margin-top:6px}
+.tab img{width:16px;height:16px}
+.tab.l{background:#fff;color:#1f1f1f;box-shadow:inset 0 -1px 0 #dadce0;outline:6px solid #dee1e6}
+.tab.d{background:#35363a;color:#e8eaed;outline:6px solid #202124}
+.tabs{display:grid;gap:12px;padding:6px}
+.home{display:flex;gap:12px;align-items:center;margin-top:12px;padding:10px;border-radius:10px;background:linear-gradient(135deg,#3a4a6b,#7c5c8a)}
+.home img{width:60px;height:60px;border-radius:14px}
+.home span{color:#fff;font-size:11px}
+.tag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:99px;background:#eef;color:#336;margin-left:6px;vertical-align:1px}
+</style>
+</head>
+<body>
+<h1>Favicon de Iconic Synths</h1>
+<p class="sub">Cada propuesta a 16, 32 y 64 px, en una pestaña clara y una oscura, y como ícono de inicio en el teléfono.</p>
+<h1 style="margin-top:8px">Ronda 2</h1>
+<p class="sub">Otros caminos: los controles de la mano izquierda, el sinte de frente, el color como idea de «infinitas versiones» y signos más gráficos.</p>
+<div class="grid" id="g2"></div>
+<h1 style="margin-top:36px">Ronda 1</h1>
+<p class="sub">La actual y las primeras siete.</p>
+<div class="grid" id="g"></div>
+<script>
+const W='#7a4a2b', W2='#5c3520', K='#111113', AL='#c9ccd2';
+const P=[
+{n:'A · Actual',d:'Cuadrado de nogal con perilla negra y raya blanca.',tag:'hoy',s:`
+<rect width="32" height="32" rx="7" fill="${W}"/>
+<circle cx="16" cy="16" r="10.5" fill="${K}"/>
+<line x1="13.6" y1="13.6" x2="9.4" y2="9.4" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`},
+{n:'B · Perilla con falda',d:'La perilla del Model D: falda negra con muescas y tapa de aluminio con su raya.',s:`
+<rect width="32" height="32" rx="7" fill="${W}"/>
+<circle cx="16" cy="16" r="12" fill="${K}"/>
+${[...Array(12)].map((_,i)=>{const a=i*30*Math.PI/180;return `<line x1="${16+Math.cos(a)*10.2}" y1="${16+Math.sin(a)*10.2}" x2="${16+Math.cos(a)*12}" y2="${16+Math.sin(a)*12}" stroke="#3a3a3e" stroke-width="1.1"/>`}).join('')}
+<circle cx="16" cy="16" r="7.2" fill="${AL}"/>
+<circle cx="16" cy="16" r="7.2" fill="url(#al)"/>
+<line x1="16" y1="16" x2="11.3" y2="11.3" stroke="${K}" stroke-width="2" stroke-linecap="round"/>`,
+defs:`<radialGradient id="al" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#8b8f96" stop-opacity=".5"/></radialGradient>`},
+{n:'C · Perfil del sinte',d:'La silueta de costado: lateral de nogal y el panel levantado. Lo que hace único al Model D.',s:`
+<rect width="32" height="32" rx="7" fill="#f2efe9"/>
+<path d="M4 21.5 L26.5 21.5 Q28 21.5 28 23 L28 25.5 Q28 27 26.5 27 L5.5 27 Q4 27 4 25.5 Z" fill="${W}"/>
+<path d="M27.2 21 L14.2 7.2 Q13.4 6.4 12.6 7.2 L10.6 9.2 Q9.8 10 10.6 10.8 L21.8 22.5 Z" fill="${K}"/>
+<rect x="5" y="19.6" width="13" height="2.2" rx=".6" fill="#fff" stroke="${K}" stroke-width=".6"/>`},
+{n:'D · Perfil sobre nogal',d:'La misma silueta, con fondo de madera y el sinte en negro: más contraste a 16 px.',s:`
+<rect width="32" height="32" rx="7" fill="${W}"/>
+<path d="M4 21.5 L26.5 21.5 Q28 21.5 28 23 L28 25.5 Q28 27 26.5 27 L5.5 27 Q4 27 4 25.5 Z" fill="${K}"/>
+<path d="M27.2 21 L14.2 7.2 Q13.4 6.4 12.6 7.2 L10.6 9.2 Q9.8 10 10.6 10.8 L21.8 22.5 Z" fill="${K}"/>
+<rect x="5" y="19.4" width="13" height="2.4" rx=".6" fill="#f4f1ea"/>`},
+{n:'E · Teclas',d:'Un tramo de teclado enmarcado en nogal, como los cachetes del Model D.',s:`
+<rect width="32" height="32" rx="7" fill="${W}"/>
+<rect x="5" y="7" width="22" height="18" rx="2" fill="#f4f1ea"/>
+<line x1="12.33" y1="7" x2="12.33" y2="25" stroke="#bdb6aa" stroke-width=".7"/>
+<line x1="19.66" y1="7" x2="19.66" y2="25" stroke="#bdb6aa" stroke-width=".7"/>
+<rect x="9.6" y="7" width="5.4" height="10.5" rx=".8" fill="${K}"/>
+<rect x="17" y="7" width="5.4" height="10.5" rx=".8" fill="${K}"/>`},
+{n:'F · Onda de sierra',d:'El oscilador como signo: diente de sierra blanco sobre negro, marco de nogal.',s:`
+<rect width="32" height="32" rx="7" fill="${W}"/>
+<rect x="3.5" y="3.5" width="25" height="25" rx="4.5" fill="${K}"/>
+<path d="M7 21 L14 11 L14 21 L21 11 L21 21 L25 15.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`},
+{n:'G · Perilla sola',d:'Sin cuadrado: la perilla con aro de nogal flota sobre la pestaña, clara u oscura.',s:`
+<circle cx="16" cy="16" r="15" fill="${W}"/>
+<circle cx="16" cy="16" r="11" fill="${K}"/>
+<line x1="16" y1="16" x2="9.6" y2="9.6" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>`},
+{n:'H · Perilla y muescas',d:'Perilla negra con la escala 0–10 alrededor, como en el panel.',s:`
+<rect width="32" height="32" rx="7" fill="${W}"/>
+${[...Array(11)].map((_,i)=>{const a=(135+i*27)*Math.PI/180;return `<line x1="${16+Math.cos(a)*11.6}" y1="${16+Math.sin(a)*11.6}" x2="${16+Math.cos(a)*13.6}" y2="${16+Math.sin(a)*13.6}" stroke="#f4f1ea" stroke-width="1.3" stroke-linecap="round"/>`}).join('')}
+<circle cx="16" cy="16" r="9" fill="${K}"/>
+<line x1="16" y1="16" x2="11" y2="11" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`},
+{r:2,n:'I · Ruedas',d:'Las ruedas de pitch y modulación, el gesto de la mano izquierda del Model D.',s:`
+<rect width="32" height="32" rx="7" fill="${W}"/>
+<rect x="6" y="4.5" width="20" height="23" rx="2.5" fill="${W2}"/>
+${[8.5,17.5].map(x=>`<rect x="${x}" y="6.5" width="6" height="19" rx="2.2" fill="${K}"/>
+${[9,11.5,14,16.5,19,21.5,24].map(y=>`<line x1="${x+.6}" y1="${y}" x2="${x+5.4}" y2="${y}" stroke="#3b3b40" stroke-width=".7"/>`).join('')}`).join('')}
+<line x1="8.9" y1="16" x2="14.1" y2="16" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`},
+{r:2,n:'J · De frente',d:'El sinte entero visto de frente: panel negro con perillas, teclado y los dos cachetes de nogal.',s:`
+<rect width="32" height="32" rx="7" fill="#f2efe9"/>
+<rect x="3" y="7" width="3.6" height="19" rx="1.2" fill="${W}"/>
+<rect x="25.4" y="7" width="3.6" height="19" rx="1.2" fill="${W}"/>
+<rect x="6.6" y="7.5" width="18.8" height="9.5" fill="${K}"/>
+${[9.6,13.8,18,22.2].map(x=>[10.4,14.2].map(y=>`<circle cx="${x}" cy="${y}" r="1.25" fill="#fff"/>`).join('')).join('')}
+<rect x="6.6" y="17.6" width="18.8" height="8" fill="#fff" stroke="#c9c2b6" stroke-width=".4"/>
+${[9.3,13.5,17.6,21.8].map(x=>`<rect x="${x}" y="17.6" width="1.9" height="4.6" fill="${K}"/>`).join('')}`},
+{r:2,n:'K · Cuatro colores',d:'La perilla sobre cuatro colores de la paleta: una pieza, muchas versiones.',s:`
+<clipPath id="c4"><rect width="32" height="32" rx="7"/></clipPath>
+<g clip-path="url(#c4)"><rect width="16" height="16" fill="${W}"/><rect x="16" width="16" height="16" fill="#d6a23a"/>
+<rect y="16" width="16" height="16" fill="#5f7a4a"/><rect x="16" y="16" width="16" height="16" fill="#d0602c"/></g>
+<circle cx="16" cy="16" r="9.5" fill="${K}"/>
+<line x1="16" y1="16" x2="11.4" y2="11.4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`},
+{r:2,n:'L · La «i»',d:'Una «i» de Iconic cuyo punto es una perilla.',s:`
+<rect width="32" height="32" rx="7" fill="${W}"/>
+<circle cx="16" cy="10" r="5.8" fill="${K}"/>
+<line x1="16" y1="10" x2="13.2" y2="7.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="13.4" y="17.6" width="5.2" height="10" rx="1.4" fill="${K}"/>`},
+{r:2,n:'M · Mostaza',d:'La perilla actual sobre un color setentoso: se distingue mucho más entre pestañas.',s:`
+<rect width="32" height="32" rx="7" fill="#d6a23a"/>
+<circle cx="16" cy="16" r="10.5" fill="${K}"/>
+<line x1="16" y1="16" x2="10.2" y2="10.2" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`},
+{r:2,n:'N · Envolvente',d:'Ataque, caída, sostén y relajación: la curva del contorno del Model D.',s:`
+<rect width="32" height="32" rx="7" fill="${W}"/>
+<rect x="3.5" y="3.5" width="25" height="25" rx="4.5" fill="${K}"/>
+<path d="M7 23 L12 9 L16 16 L21 16 L25.5 23" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`},
+{r:2,n:'O · Dos perillas',d:'Dos perillas iguales en posiciones distintas, como un ajuste a medio hacer.',s:`
+<rect width="32" height="32" rx="7" fill="${W}"/>
+<circle cx="10.5" cy="16" r="6.3" fill="${K}"/>
+<circle cx="21.5" cy="16" r="6.3" fill="${K}"/>
+<line x1="10.5" y1="16" x2="7.2" y2="12.7" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="21.5" y1="16" x2="25" y2="13" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/>`},
+{r:2,n:'P · Arco de valor',d:'Más gráfico: el recorrido de la perilla como un arco, lleno hasta su valor.',s:`
+<rect width="32" height="32" rx="7" fill="${K}"/>
+<path d="M8.93 23.07 A10 10 0 1 1 23.07 23.07" fill="none" stroke="#3a3a3f" stroke-width="3" stroke-linecap="round"/>
+<path d="M8.93 23.07 A10 10 0 1 1 24.19 10.26" fill="none" stroke="#d6a23a" stroke-width="3" stroke-linecap="round"/>
+<circle cx="16" cy="16" r="5.6" fill="${W}"/>
+<line x1="16" y1="16" x2="19.2" y2="13.7" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>`},
+];
+const svg=(p)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">${p.defs?`<defs>${p.defs}</defs>`:''}${p.s}</svg>`;
+const uri=(p)=>'data:image/svg+xml,'+encodeURIComponent(svg(p));
+const g=document.getElementById('g');
+P.forEach(p=>{const u=uri(p);document.getElementById(p.r===2?'g2':'g').insertAdjacentHTML('beforeend',`<div class="card">
+<h2>${p.n}${p.tag?`<span class="tag">${p.tag}</span>`:''}</h2><p class="d">${p.d}</p>
+<div class="sizes">${[16,32,64].map(s=>`<figure><img src="${u}" width="${s}" height="${s}">${s}</figure>`).join('')}</div>
+<div class="tabs"><div class="tab l"><img src="${u}">Iconic Synths · Diseñá tu Minimoog</div>
+<div class="tab d"><img src="${u}">Iconic Synths · Diseñá tu Minimoog</div></div>
+<div class="home"><img src="${u}"><span>Iconic Synths</span></div></div>`)});
+</script>
+</body>
+</html>

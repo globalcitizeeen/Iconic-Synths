@@ -243,7 +243,8 @@ base = SRC.dup
 end
 base = base.sub(/\A\s*<!doctype html>\s*/i, '')
 abort 'taller-model-d.html ya no empieza con <meta charset="utf-8"><title>…</title>' unless base =~ /\A<meta charset="utf-8">\n<title>[^<]*<\/title>\n/
-TITLES = LANGS.map { |x| [x, T[x][:title]] }.to_h
+# la pestaña dice solo la marca; el título largo de textos.rb queda para la vista previa al compartir y schema.org
+TITLES = LANGS.map { |x| [x, BRAND] }.to_h
 
 def app_page(base, l)
   d = T[l || 'en']
@@ -252,7 +253,7 @@ def app_page(base, l)
     <!doctype html>
     <html lang="#{hl(l || 'en')}">
     <meta charset="utf-8">
-    <title>#{esc(d[:title])}</title>
+    <title>#{BRAND}</title>
     <meta name="description" content="#{esc(d[:desc])}">
     <link rel="canonical" href="#{page_url(l)}">
     #{alternates(:app)}

@@ -2,7 +2,8 @@
 # Arma las imágenes fijas del sitio con Chrome sin ventana: la tarjeta para redes (1200 × 630, una por idioma, con las
 # dos frases de la portada) y los íconos (apple-touch-icon, 192, 512 y maskable). Quedan en vercel/seo/img/ y
 # armar-sitio.sh las copia. Solo hace falta volver a correrlo si cambian las frases, la foto o el ícono:
-#   ruby vercel/seo/armar-imagenes.rb
+#   ruby vercel/seo/armar-imagenes.rb            (todo)
+#   ruby vercel/seo/armar-imagenes.rb --iconos   (solo los íconos, si cambió favicon.svg)
 require 'fileutils'
 require 'tmpdir'
 require_relative 'textos'
@@ -31,7 +32,7 @@ def esc(s)
   s.gsub('&', '&amp;').gsub('<', '&lt;').gsub('>', '&gt;')
 end
 
-LANGS.each do |l|
+(ARGV.include?("--iconos") ? [] : LANGS).each do |l|   # con --iconos, solo los íconos
   a, b = T[l][:card]
   cjk = %w[ja zh].include?(l)
   html = <<~HTML
@@ -58,7 +59,10 @@ LANGS.each do |l|
 end
 
 square = ICON.sub(/ rx="7"/, '')                       # iOS redondea solo: sin esquinas propias
-maskable = square.sub('r="10.5"', 'r="8.4"').sub('x1="13.6" y1="13.6" x2="9.4" y2="9.4"', 'x1="14.1" y1="14.1" x2="10.8" y2="10.8"').sub('stroke-width="2.6"', 'stroke-width="2.1"')
+# maskable: fondo a sangre y el resto del dibujo achicado al 80 %, dentro de la zona segura de Android
+m = square.match(%r{\A(<svg[^>]*>\s*<rect[^>]*/>)(.*)</svg>\s*\z}m) or abort 'favicon.svg ya no empieza con un <rect> de fondo'
+bg, rest = m.captures
+maskable = %(#{bg}<g transform="translate(16 16) scale(.8) translate(-16 -16)">#{rest}</g></svg>)
 {['apple-touch-icon.png', 180] => square, ['icon-192.png', 192] => ICON, ['icon-512.png', 512] => ICON,
  ['icon-maskable-512.png', 512] => maskable}.each do |(name, size), svg|
   svg = svg.sub('<svg ', %(<svg width="#{size}" height="#{size}" ))
