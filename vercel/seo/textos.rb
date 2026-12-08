@@ -13,7 +13,7 @@ NAMES = {'es' => 'Español', 'en' => 'English', 'pt' => 'Português', 'fr' => 'F
 
 T = {
   'es' => {
-    title: 'Iconic Synths · Diseña tu Minimoog en 3D',
+    title: 'Iconic Synths',
     desc: 'Configurador 3D gratis del Minimoog Model D: elige colores, 10 materiales y 12 tramas, tócalo en el navegador y comparte tu versión en la galería.',
     card: ['Un ícono', 'Infinitas versiones'],
     alt: 'El Minimoog Model D en 3D, con su madera original de 1970',
@@ -46,7 +46,7 @@ T = {
     }
   },
   'en' => {
-    title: 'Iconic Synths · Design your own Minimoog in 3D',
+    title: 'Iconic Synths',
     desc: 'Free 3D configurator for the Minimoog Model D synthesizer: pick colors, 10 materials and 12 patterns, play it in your browser and share your version.',
     card: ['One icon', 'Infinite versions'],
     alt: 'The Minimoog Model D in 3D, in its original 1970 wood',
@@ -79,7 +79,7 @@ T = {
     }
   },
   'pt' => {
-    title: 'Iconic Synths · Crie seu Minimoog em 3D',
+    title: 'Iconic Synths',
     desc: 'Configurador 3D grátis do sintetizador Minimoog Model D: escolha cores, 10 materiais e 12 estampas, toque no navegador e compartilhe sua versão.',
     card: ['Um ícone', 'Infinitas versões'],
     alt: 'O Minimoog Model D em 3D, com sua madeira original de 1970',
@@ -112,7 +112,7 @@ T = {
     }
   },
   'fr' => {
-    title: 'Iconic Synths · Créez votre Minimoog en 3D',
+    title: 'Iconic Synths',
     desc: 'Configurateur 3D gratuit du synthétiseur Minimoog Model D : couleurs, 10 matières et 12 motifs, jouez-en dans le navigateur et partagez votre version.',
     card: ['Une icône', 'Des versions infinies'],
     alt: 'Le Minimoog Model D en 3D, avec son bois d’origine de 1970',
@@ -145,7 +145,7 @@ T = {
     }
   },
   'it' => {
-    title: 'Iconic Synths · Crea il tuo Minimoog in 3D',
+    title: 'Iconic Synths',
     desc: 'Configuratore 3D gratuito del sintetizzatore Minimoog Model D: colori, 10 materiali e 12 trame, suonalo nel browser e condividi la tua versione.',
     card: ["Un'icona", 'Infinite versioni'],
     alt: 'Il Minimoog Model D in 3D, con il suo legno originale del 1970',
@@ -178,7 +178,7 @@ T = {
     }
   },
   'de' => {
-    title: 'Iconic Synths · Gestalte deinen Minimoog in 3D',
+    title: 'Iconic Synths',
     desc: 'Kostenloser 3D-Konfigurator für den Minimoog Model D: Farben, 10 Materialien und 12 Muster wählen, im Browser spielen und deine Version teilen.',
     card: ['Eine Ikone', 'Unendlich viele Versionen'],
     alt: 'Der Minimoog Model D in 3D, im Originalholz von 1970',
@@ -211,7 +211,7 @@ T = {
     }
   },
   'ru' => {
-    title: 'Iconic Synths · Создайте свой Minimoog в 3D',
+    title: 'Iconic Synths',
     desc: 'Бесплатный 3D-конфигуратор синтезатора Minimoog Model D: цвета, 10 материалов и 12 узоров, играйте прямо в браузере и делитесь своей версией.',
     card: ['Одна икона', 'Бесконечные версии'],
     alt: 'Minimoog Model D в 3D в оригинальном деревянном корпусе 1970 года',
@@ -244,7 +244,7 @@ T = {
     }
   },
   'ja' => {
-    title: 'Iconic Synths · 自分だけのMinimoogを3Dでデザイン',
+    title: 'Iconic Synths',
     desc: 'シンセサイザーMinimoog Model Dの無料3Dコンフィギュレーター。カラー、10種の素材、12種のパターンを選び、ブラウザで演奏して作品をシェアできます。',
     card: ['ひとつのアイコン', '無限のバージョン'],
     alt: '1970年のオリジナルの木目をまとった3DのMinimoog Model D',
@@ -277,7 +277,7 @@ T = {
     }
   },
   'zh' => {
-    title: 'Iconic Synths · 在3D中定制你的Minimoog',
+    title: 'Iconic Synths',
     desc: 'Minimoog Model D合成器的免费3D配置器：选择颜色、10种材质和12种纹样，在浏览器里弹奏，并分享你的版本。',
     card: ['一件经典', '无限版本'],
     alt: '采用1970年原版木材的3D Minimoog Model D',
@@ -310,7 +310,7 @@ T = {
     }
   },
   'ar' => {
-    title: 'Iconic Synths · صمّم نسختك من Minimoog بالأبعاد الثلاثية',
+    title: 'Iconic Synths',
     desc: 'أداة مجانية لتخصيص مُركِّب الصوت Minimoog Model D بالأبعاد الثلاثية: اختر الألوان و10 خامات و12 نقشة، واعزف عليه في المتصفح وشارك نسختك.',
     card: ['أيقونة واحدة', 'نسخ لا تُحصى'],
     alt: 'مُركِّب Minimoog Model D ثلاثي الأبعاد بخشبه الأصلي من عام 1970',

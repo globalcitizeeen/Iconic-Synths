@@ -18,7 +18,8 @@ out=sitio
 rm -rf "$out"
 mkdir -p "$out/img"
 
-cp model-d.json "$out/"
+# el modelo va con las normales comprimidas (KHR_mesh_quantization): pesa menos para bajar desde el celular
+ruby vercel/comprimir-modelo.rb model-d.json "$out/model-d.json"
 cp vercel/favicon.svg "$out/"
 cp vercel/seo/img/og-*.jpg vercel/seo/img/minimoog-model-d-3d.jpg vercel/seo/img/icon-*.png "$out/img/"
 cp vercel/seo/img/apple-touch-icon.png "$out/"
