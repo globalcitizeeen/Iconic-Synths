@@ -480,7 +480,7 @@ NOTES = ['F', 'G', 'A', 'B', 'C', 'D', 'E']
 has_black = lambda i: i < 25 and NOTES[i % 7] in ('F', 'G', 'A', 'C', 'D')
 BW, CLR, KFRONT = 1.05, .07, 13.6
 WY0, WY1 = 6.6, 7.3            # white keys: a thin white cap (7 mm) over a dark key body set back from its front
-KB0, KBSET, KBIN = 5.7, .35, .1 # the dark body under each cap: underside, how far behind the cap's front, side inset
+KB0, KBSET, KBIN = 5.7, 1.3, .18 # the dark body under each cap: underside, how far behind the cap's front (an open dark space under the caps), side inset
 BY0, BY1, BT, BTZ = 6.8, 8.4, .38, 12.3   # black keys: underside, top, half width of the top face, front end of the top (long sloped nose)
 bmw = bmesh.new()
 bkb = bmesh.new()
@@ -537,13 +537,13 @@ solid('controller_plate', box(LX0 + .3, LX1 - .3, CP - .25, CP, 3.9, ZF - CT - .
 WX = (-32.2, -28.6); WZ = 12.9
 gs, gw, gm, gc2, gsc = Geo(), Geo(), Geo(), Geo(), Geo()
 # the wheels, as on the current Model D: about 44 square-cut grip teeth round the rim (wider than the gaps between
-# them, 2 mm deep), a flat rim band on each face and a deep dish inside it; 10 mm wide, slim as on the original
+# them, 2 mm deep), a broad flat face on each side and a deep, straight-walled arch cut in its middle (it rises about 4 tenths of the way up the part above the plate); 10 mm wide, slim as on the original
 teeth = lambda t: 1. - .065 * (1. - math.tanh(9. * (math.cos(44 * t) + .3))) / 2.
 for x in WX:
     gs.box(lambda p: p, x - .75, x + .75, CP - .05, CP + .05, WZ - 3.1, WZ + 3.1)
     Tw = lambda p, x=x: (p[1] + x, p[0] + CP - 1.15, p[2] + WZ)
-    gw.lathe(Tw, [(2.3, -.26, 0), (2.42, -.48, 0), (2.48, -.5, 0), (2.94, -.5, 0), (3.2, -.5, 1), (3.2, .5, 1),
-                  (2.94, .5, 0), (2.48, .5, 0), (2.42, .48, 0), (2.3, .26, 0)], 528, shape=teeth, top=True, bottom=True)
+    gw.lathe(Tw, [(1.92, -.12, 0), (1.96, -.14, 0), (1.99, -.5, 0), (2.94, -.5, 0), (3.2, -.5, 1), (3.2, .5, 1),
+                  (2.94, .5, 0), (1.99, .5, 0), (1.96, .14, 0), (1.92, .12, 0)], 528, shape=teeth, top=True, bottom=True)
 gm.box(lambda p: p, WX[0] - .55, WX[0] + .55, CP + 2.03, CP + 2.11, WZ - .1, WZ + .1)
 # LFO RATE knob at the back of the plate, and the GLIDE and DECAY levers beside it (as on the current Model D)
 gk2, gc2b, gp2 = Geo(), Geo(), Geo()
