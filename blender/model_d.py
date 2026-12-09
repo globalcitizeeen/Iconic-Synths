@@ -479,9 +479,11 @@ solid('felt_strip', box(KX0 - .1, IN, 5.25, 7.4, 3.55, 3.95), M['felt_red'], roo
 NOTES = ['F', 'G', 'A', 'B', 'C', 'D', 'E']
 has_black = lambda i: i < 25 and NOTES[i % 7] in ('F', 'G', 'A', 'C', 'D')
 BW, CLR, KFRONT = 1.05, .07, 13.6
-WY0, WY1 = 6.3, 7.3            # white keys: underside, top (slim slabs, 10 mm, as on the original)
-BY0, BY1, BT = 6.6, 8.4, .43   # black keys: underside, top, half width of the top face
+WY0, WY1 = 6.6, 7.3            # white keys: a thin white cap (7 mm) over a dark key body set back from its front
+KB0, KBSET, KBIN = 5.7, .35, .1 # the dark body under each cap: underside, how far behind the cap's front, side inset
+BY0, BY1, BT, BTZ = 6.8, 8.4, .38, 12.3   # black keys: underside, top, half width of the top face, front end of the top (long sloped nose)
 bmw = bmesh.new()
+bkb = bmesh.new()
 for i in range(26):
     L, R = KX0 + KW * i + .06, KX0 + KW * (i + 1) - .06
     Rb = (KX0 + KW * (i + 1) - BW / 2 - CLR) if has_black(i) else R
@@ -492,17 +494,19 @@ for i in range(26):
     if Lb != L: pts.append((Lb, KFRONT))
     pts.append((L, KFRONT))
     prism_xz(pts, WY0, WY1, bmw)
+    prism_xz([(L + KBIN, KZ1 - KBSET), (R - KBIN, KZ1 - KBSET), (R - KBIN, KFRONT + .2), (L + KBIN, KFRONT + .2)], KB0, WY0 - .005, bkb)
 solid('keys_white', bmw, M['white_key'], root, None, .05, 2, angle=40)
+solid('key_bodies', bkb, M['dark'], root, None, .03, 1, angle=40)
 bmb = bmesh.new()
 for i in range(25):
     if not has_black(i): continue
     c = KX0 + KW * (i + 1)
     v = [bmb.verts.new(B(*p)) for p in (
         (c - BW / 2, BY0, KZ0), (c + BW / 2, BY0, KZ0), (c + BW / 2, BY0, 13.4), (c - BW / 2, BY0, 13.4),
-        (c - BT, BY1, KZ0), (c + BT, BY1, KZ0), (c + BT, BY1, 12.7), (c - BT, BY1, 12.7))]
+        (c - BT, BY1, KZ0), (c + BT, BY1, KZ0), (c + BT, BY1, BTZ), (c - BT, BY1, BTZ))]
     fs = [bmb.faces.new([v[k] for k in f]) for f in ((0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7))]
     bmesh.ops.recalc_face_normals(bmb, faces=fs)
-solid('keys_black', bmb, M['black_key'], root, None, .08, 2, angle=40)
+solid('keys_black', bmb, M['black_key'], root, None, .1, 2, angle=40)
 
 # ---------------------------------------------------------------- name board (sloped, behind the keys) + badge
 # Fixed name board: part of the case, it never folds. As on the original its top runs flush with the side
@@ -533,14 +537,14 @@ solid('controller_plate', box(LX0 + .3, LX1 - .3, CP - .25, CP, 3.9, ZF - CT - .
 WX = (-32.2, -28.6); WZ = 12.9
 gs, gw, gm, gc2, gsc = Geo(), Geo(), Geo(), Geo(), Geo()
 # the wheels, as on the current Model D: about 44 square-cut grip teeth round the rim (wider than the gaps between
-# them, 2 mm deep), a flat rim band on each face and a deep dish inside it
+# them, 2 mm deep), a flat rim band on each face and a deep dish inside it; 18 mm wide, broad as on the original
 teeth = lambda t: 1. - .065 * (1. - math.tanh(9. * (math.cos(44 * t) + .3))) / 2.
 for x in WX:
-    gs.box(lambda p: p, x - .95, x + .95, CP - .05, CP + .05, WZ - 3.1, WZ + 3.1)
+    gs.box(lambda p: p, x - 1.2, x + 1.2, CP - .05, CP + .05, WZ - 3.1, WZ + 3.1)
     Tw = lambda p, x=x: (p[1] + x, p[0] + CP - 1.15, p[2] + WZ)
-    gw.lathe(Tw, [(2.3, -.34, 0), (2.42, -.62, 0), (2.48, -.65, 0), (2.94, -.65, 0), (3.2, -.65, 1), (3.2, .65, 1),
-                  (2.94, .65, 0), (2.48, .65, 0), (2.42, .62, 0), (2.3, .34, 0)], 528, shape=teeth, top=True, bottom=True)
-gm.box(lambda p: p, WX[0] - .72, WX[0] + .72, CP + 2.03, CP + 2.11, WZ - .1, WZ + .1)
+    gw.lathe(Tw, [(2.3, -.5, 0), (2.42, -.86, 0), (2.48, -.9, 0), (2.94, -.9, 0), (3.2, -.9, 1), (3.2, .9, 1),
+                  (2.94, .9, 0), (2.48, .9, 0), (2.42, .86, 0), (2.3, .5, 0)], 528, shape=teeth, top=True, bottom=True)
+gm.box(lambda p: p, WX[0] - .98, WX[0] + .98, CP + 2.03, CP + 2.11, WZ - .1, WZ + .1)
 # LFO RATE knob at the back of the plate, and the GLIDE and DECAY levers beside it (as on the current Model D)
 gk2, gc2b, gp2 = Geo(), Geo(), Geo()
 knob(gk2, gc2b, gp2, T_at(-32.6, CP - .01, 6.7, 1., math.radians(30)), 'l')   # just in front of the name board's lip
