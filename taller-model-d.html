@@ -7776,18 +7776,22 @@ if (fx.x > 0.0){
     const byName = n => gltf.scene.getObjectByName(n);
     const retire = (...ms) => ms.forEach(m => { m.parent.remove(m); m.geometry.dispose(); });
 
-    // keys
+    // keys (each white cap takes along the dark key body under it)
+    const bodies = byName('key_bodies'), bodyP = bodies ? pieces(bodies.geometry).map(tri => ({tri, b: box3(bodies.geometry, tri)})) : [];
     for (const [name, black] of [['keys_white', false], ['keys_black', true]]){
       const src = byName(name); if (!src) continue;
       for (const tri of pieces(src.geometry)){
         const b = box3(src.geometry, tri), hinge = new THREE.Vector3((b.min.x + b.max.x)/2, b.min.y, b.min.z - 6);
-        const g = mount(src.parent, hinge, [{src, geo: subGeo(src.geometry, tri)}]);
+        const list = [{src, geo: subGeo(src.geometry, tri)}];
+        if (!black) bodyP.filter(p => { const cx = (p.b.min.x + p.b.max.x)/2; return cx > b.min.x && cx < b.max.x; }).forEach(p => list.push({src: bodies, geo: subGeo(bodies.geometry, p.tri)}));
+        const g = mount(src.parent, hinge, list);
         // how far the front edge travels: a white key goes down about 4.5 mm, a black one a little less
         const max = (black ? .38 : .45)/(b.max.z - hinge.z);
         parts.push({kind:'key', g, x:hinge.x, v:0, vel:0, target:0, apply: v => { g.rotation.x = v*max; }});
       }
       retire(src);
     }
+    if (bodies) retire(bodies);
 
     // knobs: find each one from its cap (a closed disc), then hand every triangle of the body, cap and index
     // line to the nearest cap; the index line also tells where the knob points right now. The panel's knobs turn
@@ -10117,7 +10121,6 @@ async function bootCollection(){
   }
   els.save.disabled = canWrite === false;
   if (canWrite === false) setStatus(t('gal.readonly'));
-  else if (!matchMedia('(max-width: 700px)').matches) setStatus(t('gal.ready'));   // on the phone the stage stays clear
   const timer = setTimeout(() => { if (!docs.length) setHTML(els.empty, 'gal.slow'); }, 10000);
   galleryDb.watch((list, confirmed) => {
     if (confirmed) clearTimeout(timer);

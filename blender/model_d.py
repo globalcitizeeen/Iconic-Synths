@@ -204,7 +204,8 @@ class Geo:
         sh = shape or (lambda t: 1.)
         ts = [2 * math.pi * i / seg for i in range(seg)]
         # a third value weighs the shape on that ring: False / 0 = round, 1 = full shape, in between = blended
-        k = lambda p, t: 1. + (p[2] if len(p) > 2 else 1.) * (sh(t) - 1.)
+        # ... or a function of t that gives that ring its own factor
+        k = lambda p, t: p[2](t) if len(p) > 2 and callable(p[2]) else 1. + (p[2] if len(p) > 2 else 1.) * (sh(t) - 1.)
         rings = [[(p[0] * k(p, t) * math.cos(t), p[1], p[0] * k(p, t) * math.sin(t)) for t in ts] for p in prof]
         verts = [v for r in rings for v in r]
         faces = [(k * seg + i, k * seg + (i + 1) % seg, (k + 1) * seg + (i + 1) % seg, (k + 1) * seg + i) for k in range(len(rings) - 1) for i in range(seg)]
@@ -478,8 +479,12 @@ solid('keybed', box(KX0 - .1, IN, 1.2, 5.25, 3.6, ZF - CT), M['felt'], root, smo
 solid('felt_strip', box(KX0 - .1, IN, 5.25, 7.4, 3.55, 3.95), M['felt_red'], root, smooth=False)
 NOTES = ['F', 'G', 'A', 'B', 'C', 'D', 'E']
 has_black = lambda i: i < 25 and NOTES[i % 7] in ('F', 'G', 'A', 'C', 'D')
-BW, CLR, KFRONT = 1.3, .07, 13.6
+BW, CLR, KFRONT = 1.05, .07, 13.6
+WY0, WY1 = 6.6, 7.3            # white keys: a thin white cap (7 mm) over a dark key body set back from its front
+KB0, KBSET, KBIN = 5.7, 1.3, .18 # the dark body under each cap: underside, how far behind the cap's front (an open dark space under the caps), side inset
+BY0, BY1, BT, BTZ = 6.8, 8.4, .38, 12.3   # black keys: underside, top, half width of the top face, front end of the top (long sloped nose)
 bmw = bmesh.new()
+bkb = bmesh.new()
 for i in range(26):
     L, R = KX0 + KW * i + .06, KX0 + KW * (i + 1) - .06
     Rb = (KX0 + KW * (i + 1) - BW / 2 - CLR) if has_black(i) else R
@@ -489,18 +494,20 @@ for i in range(26):
     pts += [(Rb, KZ0), (Lb, KZ0)]
     if Lb != L: pts.append((Lb, KFRONT))
     pts.append((L, KFRONT))
-    prism_xz(pts, 5.3, 7.3, bmw)
-solid('keys_white', bmw, M['white_key'], root, None, .05, 2, angle=40)
+    prism_xz(pts, WY0, WY1, bmw)
+    prism_xz([(L + KBIN, KZ1 - KBSET), (R - KBIN, KZ1 - KBSET), (R - KBIN, KFRONT + .2), (L + KBIN, KFRONT + .2)], KB0, WY0 - .005, bkb)
+solid('keys_white', bmw, M['white_key'], root, None, .1, 3, angle=40)   # a small round on every edge, as on the original
+solid('key_bodies', bkb, M['dark'], root, None, .03, 1, angle=40)
 bmb = bmesh.new()
 for i in range(25):
     if not has_black(i): continue
     c = KX0 + KW * (i + 1)
     v = [bmb.verts.new(B(*p)) for p in (
-        (c - BW / 2, 5.8, KZ0), (c + BW / 2, 5.8, KZ0), (c + BW / 2, 5.8, 13.4), (c - BW / 2, 5.8, 13.4),
-        (c - .52, 8.2, KZ0), (c + .52, 8.2, KZ0), (c + .52, 8.2, 12.7), (c - .52, 8.2, 12.7))]
+        (c - BW / 2, BY0, KZ0), (c + BW / 2, BY0, KZ0), (c + BW / 2, BY0, 13.4), (c - BW / 2, BY0, 13.4),
+        (c - BT, BY1, KZ0), (c + BT, BY1, KZ0), (c + BT, BY1, BTZ), (c - BT, BY1, BTZ))]
     fs = [bmb.faces.new([v[k] for k in f]) for f in ((0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7))]
     bmesh.ops.recalc_face_normals(bmb, faces=fs)
-solid('keys_black', bmb, M['black_key'], root, None, .08, 2, angle=40)
+solid('keys_black', bmb, M['black_key'], root, None, .12, 3, angle=40)
 
 # ---------------------------------------------------------------- name board (sloped, behind the keys) + badge
 # Fixed name board: part of the case, it never folds. As on the original its top runs flush with the side
@@ -529,16 +536,35 @@ CP = 7.8                     # top of the left-hand panel: a touch above the whi
 solid('controller_block', box(LX0, LX1, 1.2, CP - .25, 3.6, ZF - CT), M['body'], root, 'body', .25, 3)
 solid('controller_plate', box(LX0 + .3, LX1 - .3, CP - .25, CP, 3.9, ZF - CT - .3), M['panel'], root, 'panel', .05, 1)
 WX = (-32.2, -28.6); WZ = 12.9
-gs, gw, gm, gc2, gsc = Geo(), Geo(), Geo(), Geo(), Geo()
-# the wheels, as on the current Model D: about 44 square-cut grip teeth round the rim (wider than the gaps between
-# them, 2 mm deep), a flat rim band on each face and a deep dish inside it
-teeth = lambda t: 1. - .065 * (1. - math.tanh(9. * (math.cos(44 * t) + .3))) / 2.
-for x in WX:
-    gs.box(lambda p: p, x - .95, x + .95, CP - .05, CP + .05, WZ - 3.1, WZ + 3.1)
+gs, gw, gc2, gsc = Geo(), Geo(), Geo(), Geo()   # (no centre mark: the PITCH notch is the centre)
+# the wheels, as on the current Model D: about 72 fine, softly rounded grip ribs round the rim (wider than the grooves between
+# them, 1.3 mm deep), a broad flat face on each side and a deep, straight-walled cut in it; 10 mm wide, slim as on the
+# original. MOD: a plain arc, the cut one arch rising about two thirds of the way up the part above the plate.
+# PITCH: a U-shaped notch dips into the top of the rim (where the thumb finds the centre), and under it a straight
+# spoke of even width, flush with the faces, splits the cut into two windows
+teeth = lambda t: 1. - .04 * (1. - math.tanh(5. * (math.cos(72 * t) + .35))) / 2.
+_ang = lambda t: math.atan2(math.sin(t), math.cos(t))                 # angle from the top, -pi..pi (t = 0 points up)
+# the notch: a round scoop out of the rim (a 9 mm circle sunk 7 mm), its shoulders softly rounded into the rim
+NOTCH_D, NOTCH_RC, NOTCH_E = .7, .9, .14                             # depth, scoop radius, shoulder softness (cm)
+def notch(t):
+    x = 3.2 * _ang(t)                                                # along the rim, from the top
+    n = NOTCH_D - NOTCH_RC + math.sqrt(max(NOTCH_RC ** 2 - x * x, 0.)) - max(abs(x) - NOTCH_RC, 0.)
+    return max((n + math.sqrt(n * n + NOTCH_E ** 2)) / 2. - NOTCH_E / 2., 0.)
+SPOKE_W = .8                                                         # the spoke under the notch: the same width all the way down
+for i, x in enumerate(WX):
+    gs.box(lambda p: p, x - .75, x + .75, CP - .05, CP + .05, WZ - 3.1, WZ + 3.1)
     Tw = lambda p, x=x: (p[1] + x, p[0] + CP - 1.15, p[2] + WZ)
-    gw.lathe(Tw, [(2.3, -.34, 0), (2.42, -.62, 0), (2.48, -.65, 0), (2.94, -.65, 0), (3.2, -.65, 1), (3.2, .65, 1),
-                  (2.94, .65, 0), (2.48, .65, 0), (2.42, .62, 0), (2.3, .34, 0)], 528, shape=teeth, top=True, bottom=True)
-gm.box(lambda p: p, WX[0] - .72, WX[0] + .72, CP + 2.03, CP + 2.11, WZ - .1, WZ + .1)
+    if i == 0:   # PITCH: the notch dips the whole profile (rim, face band and the cut under it) by the same amount;
+        # the straight spoke is added below
+        rim = lambda r: (lambda t: (r - notch(t)) / r * teeth(t))
+        face = lambda r: (lambda t: (r - notch(t)) / r)
+        prof = [(2.48, -.07, face(2.48)), (2.52, -.09, face(2.52)), (2.55, -.5, face(2.55)), (2.94, -.5, face(2.94)),
+                (3.2, -.5, rim(3.2)), (3.2, .5, rim(3.2)), (2.94, .5, face(2.94)), (2.55, .5, face(2.55)),
+                (2.52, .09, face(2.52)), (2.48, .07, face(2.48))]
+    else:
+        prof = [(2.48, -.07, 0), (2.52, -.09, 0), (2.55, -.5, 0), (2.94, -.5, 0), (3.2, -.5, 1), (3.2, .5, 1),
+                (2.94, .5, 0), (2.55, .5, 0), (2.52, .09, 0), (2.48, .07, 0)]
+    gw.lathe(Tw, prof, 576, shape=teeth, top=True, bottom=True)
 # LFO RATE knob at the back of the plate, and the GLIDE and DECAY levers beside it (as on the current Model D)
 gk2, gc2b, gp2 = Geo(), Geo(), Geo()
 knob(gk2, gc2b, gp2, T_at(-32.6, CP - .01, 6.7, 1., math.radians(30)), 'l')   # just in front of the name board's lip
@@ -553,8 +579,14 @@ for z in (6.2, 7.9):
 for x, z in ((LX0 + .8, 4.4), (LX1 - .8, 4.4), (LX0 + .8, ZF - CT - .8), (LX1 - .8, ZF - CT - .8), (-30.4, 9.3), (-30.4, 16.4)):
     gsc.cyl(lambda p, x=x, z=z: (p[0] + x, p[1] + CP, p[2] + z), .22, .2, 0, .06, 20)
 gs.build('wheel_slots', M['dark'], root)
-gw.build('wheels', M['wheels'], root, 'wheels')
-gm.build('pitch_center_mark', M['dark'], root, 'wheels')
+wheels_ob = gw.build('wheels', M['wheels'], root, 'wheels')
+# the PITCH spoke, merged into the wheel (one piece, so the page turns it with the wheel)
+_sp = Geo(); _sp.box(lambda p: p, WX[0] - .4995, WX[0] + .4995, CP - 1.15, CP - 1.15 + 2.3, WZ - SPOKE_W / 2, WZ + SPOKE_W / 2)
+_spo = _sp.build('pitch_spoke', M['wheels'], root)
+_bo = wheels_ob.modifiers.new('spoke', 'BOOLEAN'); _bo.operation = 'UNION'; _bo.object = _spo; _bo.solver = 'EXACT'
+bpy.context.view_layer.objects.active = wheels_ob
+bpy.ops.object.modifier_apply(modifier='spoke')
+bpy.data.objects.remove(_spo, do_unlink=True)
 gc2.build('glide_decay_switches', M['cream'], root)
 gk2.build('lfo_knob', M['knob'], root, 'knob'); disc_uv(gc2b.build('lfo_cap', M['cap'], root, 'cap')); gp2.build('lfo_pointer', M['pointer'], root, 'pointer')
 gsc.build('controller_screws', M['dark'], root)
