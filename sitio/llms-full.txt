@@ -1,6 +1,6 @@
 # Iconic Synths
 
-> Free 3D configurator for the Minimoog Model D synthesizer: pick colors, 10 materials and 12 patterns, play it in your browser and share your version.
+> Reimagine the Minimoog Model D. Pick the wood, color and pattern, play it right there in your browser and add yours to the gallery.
 
 - Website: https://iconicsynths.com/
 - Price: free, no account needed

@@ -6,16 +6,16 @@ Iconic Synths is free, needs no account and works in any modern browser with Web
 
 ## Configurator
 
-- [Iconic Synths](https://iconicsynths.com/en): Free 3D configurator for the Minimoog Model D synthesizer: pick colors, 10 materials and 12 patterns, play it in your browser and share your version.
-- [Iconic Synths](https://iconicsynths.com/es): Configurador 3D gratis del Minimoog Model D: elige colores, 10 materiales y 12 tramas, tócalo en el navegador y comparte tu versión en la galería.
-- [Iconic Synths](https://iconicsynths.com/pt): Configurador 3D grátis do sintetizador Minimoog Model D: escolha cores, 10 materiais e 12 estampas, toque no navegador e compartilhe sua versão.
-- [Iconic Synths](https://iconicsynths.com/fr): Configurateur 3D gratuit du synthétiseur Minimoog Model D : couleurs, 10 matières et 12 motifs, jouez-en dans le navigateur et partagez votre version.
-- [Iconic Synths](https://iconicsynths.com/it): Configuratore 3D gratuito del sintetizzatore Minimoog Model D: colori, 10 materiali e 12 trame, suonalo nel browser e condividi la tua versione.
-- [Iconic Synths](https://iconicsynths.com/de): Kostenloser 3D-Konfigurator für den Minimoog Model D: Farben, 10 Materialien und 12 Muster wählen, im Browser spielen und deine Version teilen.
-- [Iconic Synths](https://iconicsynths.com/ru): Бесплатный 3D-конфигуратор синтезатора Minimoog Model D: цвета, 10 материалов и 12 узоров, играйте прямо в браузере и делитесь своей версией.
-- [Iconic Synths](https://iconicsynths.com/ja): シンセサイザーMinimoog Model Dの無料3Dコンフィギュレーター。カラー、10種の素材、12種のパターンを選び、ブラウザで演奏して作品をシェアできます。
-- [Iconic Synths](https://iconicsynths.com/zh): Minimoog Model D合成器的免费3D配置器：选择颜色、10种材质和12种纹样，在浏览器里弹奏，并分享你的版本。
-- [Iconic Synths](https://iconicsynths.com/ar): أداة مجانية لتخصيص مُركِّب الصوت Minimoog Model D بالأبعاد الثلاثية: اختر الألوان و10 خامات و12 نقشة، واعزف عليه في المتصفح وشارك نسختك.
+- [Iconic Synths](https://iconicsynths.com/en): Reimagine the Minimoog Model D. Pick the wood, color and pattern, play it right there in your browser and add yours to the gallery.
+- [Iconic Synths](https://iconicsynths.com/es): Reimagina el Minimoog Model D. Elige la madera, el color y la trama, tócalo ahí mismo en el navegador y suma el tuyo a la galería.
+- [Iconic Synths](https://iconicsynths.com/pt): Reimagine o Minimoog Model D. Escolha a madeira, a cor e a estampa, toque ali mesmo no navegador e coloque o seu na galeria.
+- [Iconic Synths](https://iconicsynths.com/fr): Réinventez le Minimoog Model D. Choisissez le bois, la couleur et le motif, jouez-en directement dans le navigateur et ajoutez le vôtre à la galerie.
+- [Iconic Synths](https://iconicsynths.com/it): Reinventa il Minimoog Model D. Scegli il legno, il colore e la trama, suonalo subito nel browser e aggiungi il tuo alla galleria.
+- [Iconic Synths](https://iconicsynths.com/de): Gestalte den Minimoog Model D neu. Wähle Holz, Farbe und Muster, spiel ihn gleich im Browser und bring deinen in die Galerie.
+- [Iconic Synths](https://iconicsynths.com/ru): Переосмыслите Minimoog Model D. Выберите дерево, цвет и узор, играйте прямо в браузере и добавьте свой в галерею.
+- [Iconic Synths](https://iconicsynths.com/ja): Minimoog Model Dを再構築。木材、カラー、パターンを選び、その場でブラウザで演奏して、あなたの一台をギャラリーに加えよう。
+- [Iconic Synths](https://iconicsynths.com/zh): 重新想象Minimoog Model D。挑选木料、颜色和纹样，就在浏览器里弹奏，把你的那一台加入画廊。
+- [Iconic Synths](https://iconicsynths.com/ar): أعِد تخيّل Minimoog Model D. اختر الخشب واللون والنقشة، واعزف عليه فورًا في المتصفح، وأضف نسختك إلى المعرض.
 
 ## About
 
