@@ -478,7 +478,9 @@ solid('keybed', box(KX0 - .1, IN, 1.2, 5.25, 3.6, ZF - CT), M['felt'], root, smo
 solid('felt_strip', box(KX0 - .1, IN, 5.25, 7.4, 3.55, 3.95), M['felt_red'], root, smooth=False)
 NOTES = ['F', 'G', 'A', 'B', 'C', 'D', 'E']
 has_black = lambda i: i < 25 and NOTES[i % 7] in ('F', 'G', 'A', 'C', 'D')
-BW, CLR, KFRONT = 1.3, .07, 13.6
+BW, CLR, KFRONT = 1.05, .07, 13.6
+WY0, WY1 = 6.3, 7.3            # white keys: underside, top (slim slabs, 10 mm, as on the original)
+BY0, BY1, BT = 6.6, 8.4, .43   # black keys: underside, top, half width of the top face
 bmw = bmesh.new()
 for i in range(26):
     L, R = KX0 + KW * i + .06, KX0 + KW * (i + 1) - .06
@@ -489,15 +491,15 @@ for i in range(26):
     pts += [(Rb, KZ0), (Lb, KZ0)]
     if Lb != L: pts.append((Lb, KFRONT))
     pts.append((L, KFRONT))
-    prism_xz(pts, 5.3, 7.3, bmw)
+    prism_xz(pts, WY0, WY1, bmw)
 solid('keys_white', bmw, M['white_key'], root, None, .05, 2, angle=40)
 bmb = bmesh.new()
 for i in range(25):
     if not has_black(i): continue
     c = KX0 + KW * (i + 1)
     v = [bmb.verts.new(B(*p)) for p in (
-        (c - BW / 2, 5.8, KZ0), (c + BW / 2, 5.8, KZ0), (c + BW / 2, 5.8, 13.4), (c - BW / 2, 5.8, 13.4),
-        (c - .52, 8.2, KZ0), (c + .52, 8.2, KZ0), (c + .52, 8.2, 12.7), (c - .52, 8.2, 12.7))]
+        (c - BW / 2, BY0, KZ0), (c + BW / 2, BY0, KZ0), (c + BW / 2, BY0, 13.4), (c - BW / 2, BY0, 13.4),
+        (c - BT, BY1, KZ0), (c + BT, BY1, KZ0), (c + BT, BY1, 12.7), (c - BT, BY1, 12.7))]
     fs = [bmb.faces.new([v[k] for k in f]) for f in ((0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7))]
     bmesh.ops.recalc_face_normals(bmb, faces=fs)
 solid('keys_black', bmb, M['black_key'], root, None, .08, 2, angle=40)
