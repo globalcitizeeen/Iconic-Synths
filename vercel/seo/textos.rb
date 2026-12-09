@@ -14,7 +14,7 @@ NAMES = {'es' => 'Español', 'en' => 'English', 'pt' => 'Português', 'fr' => 'F
 T = {
   'es' => {
     title: 'Iconic Synths',
-    desc: 'Reimagina el Minimoog Model D. Elige la madera, el color y la trama, tócalo en tu navegador y suma tu sintetizador único a la galería.',
+    desc: 'Reimagina el Minimoog Model D. Elige la madera, el color y la trama, tócalo ahí mismo en el navegador y suma el tuyo a la galería.',
     card: ['Un ícono', 'Infinitas versiones'],
     alt: 'El Minimoog Model D en 3D, con su madera original de 1970',
     about: {

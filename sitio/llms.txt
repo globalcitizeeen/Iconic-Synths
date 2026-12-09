@@ -7,7 +7,7 @@ Iconic Synths is free, needs no account and works in any modern browser with Web
 ## Configurator
 
 - [Iconic Synths](https://iconicsynths.com/en): Reimagine the Minimoog Model D. Pick the wood, color and pattern, play it right in your browser and add your one-of-a-kind synth to the gallery.
-- [Iconic Synths](https://iconicsynths.com/es): Reimagina el Minimoog Model D. Elige la madera, el color y la trama, tócalo en tu navegador y suma tu sintetizador único a la galería.
+- [Iconic Synths](https://iconicsynths.com/es): Reimagina el Minimoog Model D. Elige la madera, el color y la trama, tócalo ahí mismo en el navegador y suma el tuyo a la galería.
 - [Iconic Synths](https://iconicsynths.com/pt): Reimagine o Minimoog Model D. Escolha a madeira, a cor e a estampa, toque no navegador e leve seu sintetizador único para a galeria.
 - [Iconic Synths](https://iconicsynths.com/fr): Réinventez le Minimoog Model D. Choisissez le bois, la couleur et le motif, jouez-en dans votre navigateur et ajoutez votre synthé unique à la galerie.
 - [Iconic Synths](https://iconicsynths.com/it): Reinventa il Minimoog Model D. Scegli il legno, il colore e la trama, suonalo nel browser e aggiungi il tuo synth unico alla galleria.
