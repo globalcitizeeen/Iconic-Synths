@@ -20,7 +20,7 @@
 | Path | What's inside |
 |---|---|
 | `taller-model-d.html` | The configurator: the source of the whole site |
-| `model-d.json`, `model-d.glb` | The 3D model exported from Blender |
+| `model-d.json` | The 3D model exported from Blender (glTF) |
 | `blender/` | Script that generates the model, `.blend` file and previews |
 | `vercel/` | Scripts that build the site, copy and images for search engines |
 | `sitio/` | The built site, ready to publish (generated, not edited by hand) |
@@ -40,8 +40,15 @@ ruby -run -e httpd . -p 8765
 
 The experiments in `pruebas/` open the same way, from that same server (they load the model from the root).
 
+The model is built part by part by the Blender script. To regenerate it (it writes `model-d.glb` to the given folder):
+
+```bash
+/Applications/Blender.app/Contents/MacOS/Blender --factory-startup -b --python blender/model_d.py -- <folder>
+```
+
 ## License
 
-[MIT](LICENSE): you can use, copy and modify the code, including in commercial projects, as long as you keep the copyright notice.
+- **Code: [MIT](LICENSE).** You can use, copy and modify it, including in commercial projects, as long as you keep the copyright notice.
+- **3D model, the `blender/` folder and images: all rights reserved.** You can view and study them here; using them elsewhere requires permission. The exact list of files is in [LICENSE-ASSETS.md](LICENSE-ASSETS.md).
 
 Moog and Minimoog are trademarks of their respective owners. This is a personal project, not affiliated with Moog Music.

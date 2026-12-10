@@ -20,7 +20,7 @@
 | Ruta | Qué hay |
 |---|---|
 | `taller-model-d.html` | El configurador: la fuente de todo el sitio |
-| `model-d.json`, `model-d.glb` | El modelo 3D exportado desde Blender |
+| `model-d.json` | El modelo 3D exportado desde Blender (glTF) |
 | `blender/` | Script que genera el modelo, archivo `.blend` y vistas previas |
 | `vercel/` | Scripts que arman el sitio, textos e imágenes para buscadores |
 | `sitio/` | El sitio armado, listo para publicar (se genera, no se edita a mano) |
@@ -40,8 +40,15 @@ ruby -run -e httpd . -p 8765
 
 Las pruebas de `pruebas/` se abren igual, desde ese mismo servidor (cargan el modelo de la raíz).
 
+El modelo se construye pieza por pieza desde el script de Blender. Para regenerarlo (deja `model-d.glb` en la carpeta indicada):
+
+```bash
+/Applications/Blender.app/Contents/MacOS/Blender --factory-startup -b --python blender/model_d.py -- <carpeta>
+```
+
 ## Licencia
 
-[MIT](LICENSE): puedes usar, copiar y modificar el código, también en proyectos comerciales, manteniendo el aviso de copyright.
+- **Código: [MIT](LICENSE).** Puedes usarlo, copiarlo y modificarlo, también en proyectos comerciales, manteniendo el aviso de copyright.
+- **Modelo 3D, carpeta `blender/` e imágenes: todos los derechos reservados.** Puedes verlos y estudiarlos aquí; para usarlos en otro lugar hace falta permiso. El detalle de qué archivos son está en [LICENSE-ASSETS.md](LICENSE-ASSETS.md).
 
 Moog y Minimoog son marcas de sus respectivos dueños. Este es un proyecto personal, sin relación con Moog Music.
