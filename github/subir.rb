@@ -59,7 +59,7 @@ PROYECTO = %w[
   pruebas/**/*
   lab-*.html grafiti-prototipo.html _*.html _*.js
   blender/model_d.py blender/model-d.blend blender/preview_*.png
-  github/**/* sitio/**/* supabase/**/* vercel/**/* respaldo/**/*
+  github/**/* sitio/**/* supabase/**/* vercel/**/*
 ].freeze
 del_proyecto = ->(ruta) { PROYECTO.any? { |pat| File.fnmatch(pat, ruta, File::FNM_PATHNAME | File::FNM_DOTMATCH) } }
 
@@ -99,7 +99,7 @@ entradas = locales.map do |ruta|
   end
   { path: ruta, mode: File.executable?(ruta) ? '100755' : '100644', type: 'blob', sha: sha }
 end
-# lo que está en el repo fuera de PROYECTO (p. ej. .claude/launch.json) se conserva tal cual
+# lo que está en el repo fuera de PROYECTO se conserva tal cual
 ajenos = remotos.keys.reject { |r| del_proyecto.(r) }
 entradas += ajenos.map { |r| { path: r, mode: modos[r], type: 'blob', sha: remotos[r] } }
 borrados = remotos.keys - locales - ajenos
