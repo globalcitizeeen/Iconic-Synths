@@ -54,7 +54,7 @@ ignorado = lambda do |ruta|
 end
 # Archivos de este proyecto. Un archivo nuevo de Iconic Synths fuera de estas rutas hay que sumarlo acá.
 PROYECTO = %w[
-  .gitignore README.md
+  .gitignore README.md LICENSE
   taller-model-d.html model-d.json model-d.glb
   pruebas/**/*
   lab-*.html grafiti-prototipo.html _*.html _*.js

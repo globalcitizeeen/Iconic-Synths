@@ -37,3 +37,9 @@ ruby -run -e httpd . -p 8765
 ```
 
 Las pruebas de `pruebas/` se abren igual, desde ese mismo servidor (cargan el modelo de la raíz).
+
+## Licencia
+
+[MIT](LICENSE): puedes usar, copiar y modificar el código, también en proyectos comerciales, manteniendo el aviso de copyright.
+
+Moog y Minimoog son marcas de sus respectivos dueños. Este es un proyecto personal, sin relación con Moog Music.
