@@ -3,8 +3,8 @@
 # sube solo los archivos que cambiaron, borra del repo los que ya no están
 # en la carpeta y deja todo en un commit nuevo en la rama develop.
 # Solo toca los archivos de la lista PROYECTO: la carpeta tiene también otros
-# proyectos (Cuarto90, Paisajes, arilara.xyz…) que no van a este repo. Lo que
-# hay en el repo fuera de esa lista queda como está.
+# proyectos que no van a este repo. Lo que hay en el repo fuera de esa lista
+# queda como está, salvo lo de FUERA, que se borra.
 # main es producción: los cambios pasan de develop a main con un pull request.
 # Para subir a otra rama: RAMA=otra ruby github/subir.rb "Qué cambió"
 #
@@ -54,14 +54,17 @@ ignorado = lambda do |ruta|
 end
 # Archivos de este proyecto. Un archivo nuevo de Iconic Synths fuera de estas rutas hay que sumarlo acá.
 PROYECTO = %w[
-  .gitignore README.md README.en.md LICENSE
-  taller-model-d.html model-d.json model-d.glb
+  .gitignore README.md README.en.md LICENSE LICENSE-ASSETS.md
+  taller-model-d.html model-d.json
   pruebas/**/*
   lab-*.html grafiti-prototipo.html _*.html _*.js
   blender/model_d.py blender/model-d.blend blender/preview_*.png
   github/**/* sitio/**/* supabase/**/* vercel/**/*
 ].freeze
 del_proyecto = ->(ruta) { PROYECTO.any? { |pat| File.fnmatch(pat, ruta, File::FNM_PATHNAME | File::FNM_DOTMATCH) } }
+# Lo que no tiene que estar en el repo aunque exista en la carpeta: si aparece, se borra.
+FUERA = %w[model-d.glb .claude/**/* renders/**/* respaldo/**/*].freeze
+fuera = ->(ruta) { FUERA.any? { |pat| File.fnmatch(pat, ruta, File::FNM_PATHNAME | File::FNM_DOTMATCH) } }
 
 locales = Dir.glob('**/*', File::FNM_DOTMATCH).select { |f| File.file?(f) && !File.symlink?(f) }.reject { |f| ignorado.(f) }.select { |f| del_proyecto.(f) }.sort
 
@@ -100,7 +103,7 @@ entradas = locales.map do |ruta|
   { path: ruta, mode: File.executable?(ruta) ? '100755' : '100644', type: 'blob', sha: sha }
 end
 # lo que está en el repo fuera de PROYECTO se conserva tal cual
-ajenos = remotos.keys.reject { |r| del_proyecto.(r) }
+ajenos = remotos.keys.reject { |r| del_proyecto.(r) || fuera.(r) }
 entradas += ajenos.map { |r| { path: r, mode: modos[r], type: 'blob', sha: remotos[r] } }
 borrados = remotos.keys - locales - ajenos
 borrados.each { |r| puts "  ✕ #{r}" }
