@@ -1,6 +1,8 @@
 # Iconic Synths
 
-![Iconic Synths: el Minimoog Model D en 3D](sitio/img/og-es.jpg)
+**Español** · [English](README.en.md)
+
+![El Minimoog Model D cambiando de acabado con cada nota](github/demo.gif)
 
 **Un ícono · Infinitas versiones.** Configurador 3D del Minimoog Model D: eliges materiales, colores y tramas para cada pieza, lo tocas con el teclado de la compu y guardas tu versión en una galería compartida.
 
@@ -24,7 +26,7 @@
 | `sitio/` | El sitio armado, listo para publicar (se genera, no se edita a mano) |
 | `supabase/` | Base de datos de la galería y ejemplos iniciales |
 | `pruebas/` | Experimentos de materiales, luz, escenas, música e íconos |
-| `github/` | Script para subir cambios al repositorio |
+| `github/` | Script para subir cambios al repositorio y el GIF de este README |
 
 Cada carpeta con pasos propios tiene su `LEEME.md`: [vercel](vercel/LEEME.md) y [supabase](supabase/LEEME.md).
 
