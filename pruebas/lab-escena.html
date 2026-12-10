@@ -171,7 +171,7 @@ const METAL_ZONES = new Set(['cheeks','rail','body','nameboard','trim','panelCas
 const metalMeshes = [];
 
 let gltf;
-try { gltf = await loadModel(new GLTFLoader(), 'model-d.json'); }
+try { gltf = await loadModel(new GLTFLoader(), '../model-d.json'); }
 catch (e){ document.getElementById('load').textContent = 'No se pudo cargar el modelo: ' + e.message; throw e; }
 document.getElementById('load').remove();
 

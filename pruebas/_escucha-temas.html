@@ -88,7 +88,7 @@ const fmt = s => `${Math.floor(s/60)}:${String(Math.floor(s % 60)).padStart(2, '
 /* The engine: the configurator's own song list and synth, cut out of taller-model-d.html (from the song list to the
    scheduler) and run here with a scheduler of its own that plays each song once and stops. */
 async function loadEngine(){
-  const src = await fetch('taller-model-d.html', {cache: 'no-store'}).then(r => r.text());
+  const src = await fetch('../taller-model-d.html', {cache: 'no-store'}).then(r => r.text());
   const a = src.indexOf('  const SONGS = ['), b = src.indexOf('  let ctx = null', a);
   const c = src.indexOf('  function voice(', b), d = src.indexOf('  function tick(', c);
   if ([a, b, c, d].some(x => x < 0)) throw new Error('No encontré la música dentro de taller-model-d.html.');

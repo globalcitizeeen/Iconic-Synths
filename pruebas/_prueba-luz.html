@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Lab orbes</title>
+<title>Lab luz</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,7 +66,7 @@ nav.top{position:fixed;z-index:20;top:env(safe-area-inset-top,0px);left:0;right:
 
 /* dock: pill bar + panels that open upward */
 .dock{position:absolute;z-index:6;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;display:flex;flex-direction:column;align-items:center;max-width:calc(100vw - 24px)}
-.bar{display:flex;align-items:center;gap:6px;padding:7px 13px 7px 10px;border-radius:999px}
+.bar{display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px}
 .sep{width:1px;height:24px;background:var(--line);margin:0 4px;flex:none}
 .orb{flex:none;width:40px;height:40px;padding:4px;border:none;border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .15s,transform .15s}
 .orb:hover:not(:disabled){background:var(--surface-2)}
@@ -80,7 +80,7 @@ nav.top{position:fixed;z-index:20;top:env(safe-area-inset-top,0px);left:0;right:
 .orb-label{font-size:10.5px;line-height:1.1;color:var(--muted);font-weight:500;letter-spacing:.01em}
 .orb.labeled[aria-expanded="true"] .orb-label{color:var(--ink)}
 .orb.plain:hover{color:var(--ink)}
-.part-chip{flex:none;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 8px;border:none;border-radius:999px;background:transparent;font:inherit;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;transition:background .15s}
+.part-chip{flex:none;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 4px;border:none;border-radius:999px;background:transparent;font:inherit;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;transition:background .15s}
 .part-chip:hover,.part-chip[aria-expanded="true"]{background:var(--surface-2)}
 /* the chosen part, drawn as in the part panel: the whole case lit, or a close-up of a small part */
 .part-chip i{width:48px;height:32px;border-radius:9px;flex:none;overflow:hidden;background:var(--surface-2);box-shadow:var(--hair)}
@@ -90,20 +90,19 @@ nav.top{position:fixed;z-index:20;top:env(safe-area-inset-top,0px);left:0;right:
 .part-chip[aria-expanded="true"] svg{transform:rotate(180deg)}
 .btn.save{flex:none;white-space:nowrap;height:40px;padding:0 18px;border-radius:999px;font-size:14px;margin-left:2px}
 
-/* every panel is exactly as wide as the bar under it, and its contents stretch to fill that width */
-.pop{position:absolute;bottom:calc(100% + 12px);left:0;right:0;box-sizing:border-box;max-height:min(calc(100dvh - 170px),720px);overflow-y:auto;padding:20px;border-radius:24px;display:flex;flex-direction:column;gap:14px;transform-origin:0 100%;animation:pop-in-l .74s cubic-bezier(.3,.55,.15,1)}
+.pop{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);max-height:min(calc(100dvh - 170px),720px);overflow-y:auto;padding:20px;border-radius:24px;display:flex;flex-direction:column;gap:14px;transform-origin:0 100%;animation:pop-in-l .74s cubic-bezier(.3,.55,.15,1)}
 /* the panel grows out of its bottom corner on the side of the button that opened it: a rounded square the size
    of a button, sitting in that corner, stretches up and across until it is the whole panel. The final clip reaches
    past the edges so the shadow is never cut off when the animation ends; the contents fade in just behind the glass */
 .pop[data-from="r"]{transform-origin:100% 100%;animation-name:pop-in-r}
 @keyframes pop-in-l{
-  from{opacity:.55;clip-path:inset(calc(100% - 44px) calc(100% - 44px) 0 0 round 22px);transform:scale(.97)}
+  from{opacity:.55;clip-path:inset(calc(100% - 44px) calc(100% - 44px) 0 0 round 22px);transform:translateX(-50%) scale(.97)}
   35%{opacity:1}
-  to{opacity:1;clip-path:inset(-40px -40px -56px -40px round 64px);transform:scale(1)}}
+  to{opacity:1;clip-path:inset(-40px -40px -56px -40px round 64px);transform:translateX(-50%) scale(1)}}
 @keyframes pop-in-r{
-  from{opacity:.55;clip-path:inset(calc(100% - 44px) 0 0 calc(100% - 44px) round 22px);transform:scale(.97)}
+  from{opacity:.55;clip-path:inset(calc(100% - 44px) 0 0 calc(100% - 44px) round 22px);transform:translateX(-50%) scale(.97)}
   35%{opacity:1}
-  to{opacity:1;clip-path:inset(-40px -40px -56px -40px round 64px);transform:scale(1)}}
+  to{opacity:1;clip-path:inset(-40px -40px -56px -40px round 64px);transform:translateX(-50%) scale(1)}}
 .pop > *{animation:pop-content .5s .14s cubic-bezier(.32,.72,0,1) backwards}
 @keyframes pop-content{from{opacity:0;transform:translateY(6px)}}
 /* an open panel is very light glass, so the instrument keeps showing through; the fills inside turn translucent
@@ -114,7 +113,7 @@ nav.top{position:fixed;z-index:20;top:env(safe-area-inset-top,0px);left:0;right:
 /* a section title reads first; what is chosen in it follows, quieter */
 .pop-title{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
 .pop-title b{font-weight:500;font-size:14px;letter-spacing:0;color:var(--muted);margin-left:8px}
-.pop-note{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
+.pop-note{margin:0;font-size:13px;line-height:1.45;color:var(--muted);max-width:52ch}
 .pop-note b{color:var(--ink);font-weight:600}
 
 .zones{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:12px}
@@ -133,31 +132,32 @@ nav.top{position:fixed;z-index:20;top:env(safe-area-inset-top,0px);left:0;right:
 .tile svg{display:block;width:100%;height:auto;border-radius:10px}
 .tile span{max-width:100%;overflow-wrap:break-word;hyphens:auto}
 /* the part panel shows one group at a time, picked with these tabs */
-.pop-part{gap:16px}
+.pop-part{width:min(620px,calc(100vw - 24px));gap:16px}
 .ztabs{display:flex;padding:4px;gap:2px;background:var(--surface-2);border-radius:14px}
 .ztabs button{flex:1;min-width:0;font:inherit;font-size:15px;font-weight:500;padding:9px 10px;border:none;border-radius:11px;background:transparent;color:color-mix(in srgb,var(--ink) 66%,transparent);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .15s,color .15s}
 .ztabs button:hover{color:var(--ink)}
 .ztabs button[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 
-.swatches{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
-.sw{width:100%;max-width:56px;aspect-ratio:1;justify-self:center;border-radius:50%;border:none;cursor:pointer;box-shadow:var(--hair);padding:0;transition:transform .15s}
+.swatches{display:grid;grid-template-columns:repeat(8,28px);gap:10px}
+.sw{width:28px;height:28px;border-radius:50%;border:none;cursor:pointer;box-shadow:var(--hair);padding:0;transition:transform .15s}
 .sw:hover{transform:scale(1.12)}
 .sw[aria-pressed="true"]{box-shadow:var(--hair),0 0 0 2px var(--surface),0 0 0 3.5px var(--ink)}
 .custom{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);padding-top:4px}
-.custom input[type=color]{width:40px;height:40px;border:none;border-radius:50%;background:conic-gradient(red,#ff0,lime,cyan,blue,#f0f,red);padding:0;cursor:pointer;overflow:hidden}
+.custom input[type=color]{width:28px;height:28px;border:none;border-radius:50%;background:conic-gradient(red,#ff0,lime,cyan,blue,#f0f,red);padding:0;cursor:pointer;overflow:hidden}
 .custom input[type=color]::-webkit-color-swatch-wrapper{padding:0}
 .custom input[type=color]::-webkit-color-swatch{border:none;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .custom input[type=color]::-moz-color-swatch{border:none;border-radius:50%}
 .hex{font-size:13px;color:var(--faint);text-transform:uppercase;font-variant-numeric:tabular-nums;margin-left:auto}
 
-.textures{display:grid;grid-template-columns:repeat(5,1fr);gap:16px 8px}
+.textures{display:grid;grid-template-columns:repeat(5,76px);gap:14px 8px}
 .tex{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:none;background:none;cursor:pointer;font:inherit;font-size:12px;color:var(--muted);text-align:center;line-height:1.3}
-.tex canvas{display:block;width:72px;height:72px;border-radius:50%;transition:box-shadow .15s,transform .15s}
+.tex canvas{display:block;width:56px;height:56px;border-radius:50%;transition:box-shadow .15s,transform .15s}
 .tex:hover canvas{transform:scale(1.06)}
 .tex[aria-pressed="true"]{color:var(--ink);font-weight:500}
 .tex[aria-pressed="true"] canvas{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--ink)}
 
 .finishes{display:grid;grid-template-columns:repeat(3,84px);gap:10px}
+.pop-tex{width:min(440px,calc(100vw - 24px))}
 .patterns{grid-template-columns:repeat(4,1fr)}
 .sliders{display:grid;gap:10px;padding-top:4px}
 .slider{display:grid;grid-template-columns:84px 1fr 44px;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
@@ -184,11 +184,10 @@ nav.top{position:fixed;z-index:20;top:env(safe-area-inset-top,0px);left:0;right:
 .tex-note{font-size:13px;color:var(--faint);margin:0}
 
 /* "more": starting versions drawn in their colours, views as icons, lights as their own colour */
-.pop-more{gap:0}
+.pop-more{width:min(660px,calc(100vw - 24px));gap:0}
 .pop-more .pop-title{margin-bottom:12px}
 .pop-more section + section{margin-top:22px}
-.presets{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.presets .tile{padding:8px 4px 10px}
+.presets{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 /* the versions are drawn into their own list; Sorprendeme sits after them as one more box in the same row */
 .preset-list{display:contents}
 .tile-random svg{border-radius:10px;background:var(--surface-2);color:var(--ink)}
@@ -202,16 +201,6 @@ nav.top{position:fixed;z-index:20;top:env(safe-area-inset-top,0px);left:0;right:
 .light[data-light="0"]{background:linear-gradient(160deg,#fbfaf7,#dcd7cf);color:#1a1a1c}
 .light[data-light="1"]{background:linear-gradient(160deg,#ffd08a,#c8622e 70%,#7a3418);color:#fff}
 .light[data-light="2"]{background:linear-gradient(160deg,#39405e,#12141f 70%,#07080c);color:#fff}
-/* Luz: the hour of the day on one slider. The track is the sky from morning to night and the handle is the sun, in the
-   colour of the moment; under it the three stretches, the active scene marked */
-.day{--sun:#f6d77a;--sky:linear-gradient(90deg,#e9e4da 0%,#f3eee6 30%,#ffcf8a 46%,#d9692f 66%,#2c3350 76%,#0b0d16 100%)}
-.day input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:24px;margin:0;padding:0;background:transparent;cursor:pointer}
-.day input::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:var(--sky);box-shadow:var(--hair)}
-.day input::-moz-range-track{height:8px;border-radius:999px;background:var(--sky);box-shadow:var(--hair)}
-.day input::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:border-box;width:22px;height:22px;margin-top:-7px;border-radius:50%;background:var(--sun);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.28);transition:background .3s}
-.day input::-moz-range-thumb{box-sizing:border-box;width:22px;height:22px;border-radius:50%;background:var(--sun);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.28);transition:background .3s}
-.day-marks{display:flex;justify-content:space-between;margin-top:4px;font-size:12px;line-height:1.3;color:var(--muted)}
-.day-marks span[aria-current="true"]{color:var(--ink);font-weight:600}
 .more-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
 /* panel angle as a protractor: the instrument in profile, the panel as the needle, its tip a dot on the 18°–80° arc */
 .tilt{position:relative;flex:none;width:196px;height:110px;color:var(--ink);border-radius:14px;cursor:grab;touch-action:none;outline:none;-webkit-user-select:none;user-select:none}
@@ -225,8 +214,7 @@ nav.top{position:fixed;z-index:20;top:env(safe-area-inset-top,0px);left:0;right:
 .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .pop-more .sec-head .pop-title{margin-bottom:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .acts{display:flex;gap:6px;flex:none}
-.acts .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 2px;font-size:13px;background:transparent;transition:opacity .15s}
-.acts .pill:hover:not(:disabled){background:transparent;opacity:.65}
+.acts .pill{display:inline-flex;align-items:center;gap:6px;padding:7px 13px 7px 10px;font-size:13px}
 .acts .pill svg{width:16px;height:16px;flex:none}
 .pill{font:inherit;font-size:14px;font-weight:500;padding:9px 16px;border:none;border-radius:999px;background:var(--surface-2);color:var(--ink);cursor:pointer;transition:background .15s}
 .pill:hover:not(:disabled){background:var(--surface-3)}
@@ -416,18 +404,17 @@ nav.top{position:fixed;z-index:20;top:env(safe-area-inset-top,0px);left:0;right:
   .sep{display:none}
 }
 @media (max-width:560px){
-  .bar{gap:1px;padding:5px 9px 5px 7px}
+  .bar{gap:1px;padding:5px}
   .orb.labeled{min-width:48px;padding:5px 2px 3px}
   .orb{width:36px;height:36px;padding:3px}
   .sep{display:none}
-  .part-chip{height:36px;padding:0 4px 0 5px;gap:4px;font-size:13px}
+  .part-chip{height:36px;padding:0 4px 0 3px;gap:4px;font-size:13px}
   .part-chip i{width:42px;height:28px;border-radius:8px}
   .part-chip span{display:none}
   .btn.save{height:36px;padding:0 12px;font-size:13px}
   .pop{padding:16px}
-  .swatches{gap:8px}
-  .textures{grid-template-columns:repeat(4,1fr);gap:14px 6px}
-  .tex canvas{width:56px;height:56px}
+  .swatches{grid-template-columns:repeat(7,28px);gap:9px}
+  .textures{grid-template-columns:repeat(3,76px)}
 }
 /* Música: six Minimoog-style songs synthesized in the page, pinned top left over both screens. Browsers hold sound
    until the first touch or key, so it starts then (usually the tap that skips the title). The pill ("Así suena ❤️")
@@ -525,25 +512,40 @@ html[data-tipo="d"] .intro-sub{font-family:"Space Grotesk",var(--sans);font-styl
 .tipo-lab button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
 .tipo-lab .cap{font-size:12px;color:var(--faint)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.intro-inner,.intro-eyebrow,.intro-title .ch,.intro-sub .w,.intro-note{opacity:1;transform:none;filter:none}}
-/* ===== LAB ORBES (solo _prueba-orbes.html): A más grandes · B de cerca, con el nombre · C ficha con nombre ===== */
-.orb-lab{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + var(--nav) + 6px);left:max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:2px;padding:4px;border-radius:20px;font-size:13px}
-.orb-lab button{font:inherit;font-weight:500;text-align:left;padding:7px 14px;border:none;border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap}
-.orb-lab button:hover{color:var(--ink)}
-.orb-lab button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
-body:not(.ready) .orb-lab{opacity:0;pointer-events:none}
-html[data-orb] .orb.labeled > i,html[data-orb] .orb.labeled > canvas{width:40px;height:40px}
-html[data-orb] .orb.labeled{min-width:60px}
-.orb-label small{display:none}
-html[data-orb="b"] .orb-label{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-html[data-orb="c"] #barMatBtn,html[data-orb="c"] #barFinBtn{flex-direction:row;gap:9px;padding:4px 12px 4px 4px;border-radius:999px;min-width:0}
-html[data-orb="c"] #barMatBtn .orb-label,html[data-orb="c"] #barFinBtn .orb-label{display:flex;flex-direction:column;align-items:flex-start;gap:1px;font-size:13px;font-weight:500;color:var(--ink);max-width:96px;white-space:nowrap}
-html[data-orb="c"] #barMatBtn .orb-label small,html[data-orb="c"] #barFinBtn .orb-label small{display:block;font-size:10.5px;color:var(--muted)}
-@media (max-width:560px){
-  html[data-orb] .orb.labeled > i,html[data-orb] .orb.labeled > canvas{width:34px;height:34px}
-  html[data-orb] .orb.labeled{min-width:50px}
-  html[data-orb="c"] #barMatBtn .orb-label,html[data-orb="c"] #barFinBtn .orb-label{display:none}
-  html[data-orb="c"] #barMatBtn,html[data-orb="c"] #barFinBtn{padding:4px}
-}
+/* ===== LAB LUZ (solo _prueba-luz.html): B hora del día · C botón en la barra · D mover la luz ===== */
+.luz-lab{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + var(--nav) + 6px);left:max(16px,env(safe-area-inset-left,0px));width:fit-content;max-width:calc(100vw - 32px);display:flex;flex-direction:column;gap:2px;padding:4px;border-radius:20px;font-size:13px}
+.luz-lab button{flex:none;font:inherit;font-weight:500;padding:7px 14px;border:none;border-radius:999px;text-align:left;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap}
+.luz-lab button:hover{color:var(--ink)}
+.luz-lab button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
+body:not(.ready) .luz-lab{opacity:0;pointer-events:none}
+html[data-luz] #lightSeg{display:none}
+.luz-dia,.luz-sol,#luzOrb{display:none}
+html[data-luz="b"] .luz-dia{display:block}
+html[data-luz="d"] .luz-sol{display:flex}
+html[data-luz="c"] #luzOrb{display:flex}
+html[data-luz="c"] .pop-more section:has(#lightSeg){display:none}
+/* B: el sol recorre un arco sobre un deslizador; el cielo de abajo va de la mañana a la noche */
+.luz-dia svg{display:block;width:100%;height:auto;overflow:visible}
+.luz-dia input{width:100%;margin:2px 0 0;accent-color:var(--ink)}
+.luz-dia .sky{height:6px;border-radius:999px;margin:6px 0 0;background:linear-gradient(90deg,#e9e4da 0%,#f3eee6 30%,#ffcf8a 46%,#d9692f 66%,#2c3350 76%,#0b0d16 100%)}
+.luz-dia .marks{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:8px}
+.luz-dia .marks b{color:var(--ink);font-weight:600}
+/* C: un círculo más en la barra, con el color de la luz; cada toque pasa a la siguiente */
+#luzOrb > i{transition:background .4s}
+#luzOrb[data-l="0"] > i{background:linear-gradient(160deg,#fbfaf7,#cfc9be)}
+#luzOrb[data-l="1"] > i{background:linear-gradient(160deg,#ffd08a,#c8622e 70%,#7a3418)}
+#luzOrb[data-l="2"] > i{background:linear-gradient(160deg,#39405e,#12141f 70%,#07080c)}
+#luzOrb.spin > i{animation:luz-spin .5s cubic-bezier(.32,.72,0,1)}
+@keyframes luz-spin{from{transform:rotate(-120deg) scale(.8)}}
+/* D: una vista desde arriba del instrumento; la luz se arrastra alrededor */
+.luz-sol{gap:18px;align-items:center}
+.luz-pad{flex:none;width:176px;height:132px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;border-radius:16px;background:var(--surface-2)}
+.luz-pad:active{cursor:grabbing}
+.luz-pad svg{display:block;width:100%;height:100%}
+.luz-sol .chips{display:flex;flex-direction:column;gap:8px;flex:1}
+.luz-sol .chips button{font:inherit;font-size:14px;font-weight:500;text-align:left;padding:9px 14px;border:none;border-radius:12px;background:var(--surface-2);color:var(--ink);cursor:pointer}
+.luz-sol .chips button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
+@media (max-width:560px){.luz-pad{width:150px;height:116px}.luz-lab button{padding:6px 10px}}
 
 </style>
 
@@ -602,10 +604,10 @@ html[data-orb="c"] #barMatBtn .orb-label small,html[data-orb="c"] #barFinBtn .or
   </div>
   <p class="intro-note" data-i18n="intro.note">Proyecto independiente de fans · no afiliado a Moog Music</p>
 </div>
-<div class="orb-lab glass" id="orbLab" role="group" aria-label="Formas de mostrar material y textura">
-  <button type="button" data-orb="a">A · Más grandes</button>
-  <button type="button" data-orb="b">B · De cerca, con nombre</button>
-  <button type="button" data-orb="c">C · Ficha con nombre</button>
+<div class="luz-lab glass" id="luzLab" role="group" aria-label="Formas de elegir la luz">
+  <button type="button" data-luz="b">B · Hora del día</button>
+  <button type="button" data-luz="c">C · Botón en la barra</button>
+  <button type="button" data-luz="d">D · Mover la luz</button>
 </div>
 <div class="tipo-lab glass" id="tipoLab" role="group" aria-label="Direcciones tipográficas" hidden>
   <div class="row">
@@ -739,8 +741,8 @@ html[data-orb="c"] #barMatBtn .orb-label small,html[data-orb="c"] #barFinBtn .or
       'sw.color': 'Color {c}',
       'texture.note': 'Los patrones se imprimen en la carcasa. El grafiti y los stickers también van sobre el panel, los controles y las teclas.',
       'hint.key': 'tocala', 'hint.knob': 'arrastrá para girarla', 'hint.rocker': 'tocá para cambiarlo', 'hint.wheel': 'arrastrá para moverla',
-      'presets': 'Versiones de partida', 'view': 'Vista', 'view.frente': 'Frente', 'view.lateral': 'Lateral', 'view.arriba': 'Arriba', 'light': 'Luz', 'light.estudio': 'Estudio', 'light.dorada': 'Hora dorada', 'light.noche': 'Noche', 'light.day': 'Hora del día', 'light.am': 'Mañana', 'light.pm': 'Tarde',
-      'angle': 'Inclinación del panel', 'angle.note': 'La marca larga es la posición de fábrica, 64°.', 'random': 'Sorprendeme', 'reset': 'Volver al original',
+      'presets': 'Versiones de partida', 'view': 'Vista', 'view.frente': 'Frente', 'view.lateral': 'Lateral', 'view.arriba': 'Arriba', 'light': 'Luz', 'light.estudio': 'Estudio', 'light.dorada': 'Hora dorada', 'light.noche': 'Noche',
+      'angle': 'Inclinación del panel', 'angle.note': 'La marca larga es la posición de fábrica, 64°.', 'random': 'Sorprendeme', 'reset': 'Restablecer',
       'bar': 'Personalizar', 'bar.color': 'Color de la pieza elegida', 'bar.material': 'Material de todo el instrumento',
       'bar.texture': 'Textura de todo el instrumento', 'more': 'Más opciones', 'save': 'Guardar',
       'ztab.all': 'Todo', 'ztab.case': 'Carcasa', 'zgroup.case': 'Carcasa, pieza por pieza', 'zgroup.ctrl': 'Controles', 'zgroup.keys': 'Teclado',
@@ -820,8 +822,8 @@ html[data-orb="c"] #barMatBtn .orb-label small,html[data-orb="c"] #barFinBtn .or
       'sw.color': 'Color {c}',
       'texture.note': 'Patterns are printed on the case. Graffiti and stickers also go over the panel, the controls and the keys.',
       'hint.key': 'press it', 'hint.knob': 'drag to turn it', 'hint.rocker': 'tap to flip it', 'hint.wheel': 'drag to roll it',
-      'presets': 'Starting points', 'view': 'View', 'view.frente': 'Front', 'view.lateral': 'Side', 'view.arriba': 'Top', 'light': 'Light', 'light.estudio': 'Studio', 'light.dorada': 'Golden hour', 'light.noche': 'Night', 'light.day': 'Time of day', 'light.am': 'Morning', 'light.pm': 'Afternoon',
-      'angle': 'Panel tilt', 'angle.note': 'The long mark is the factory position, 64°.', 'random': 'Surprise me', 'reset': 'Back to original',
+      'presets': 'Starting points', 'view': 'View', 'view.frente': 'Front', 'view.lateral': 'Side', 'view.arriba': 'Top', 'light': 'Light', 'light.estudio': 'Studio', 'light.dorada': 'Golden hour', 'light.noche': 'Night',
+      'angle': 'Panel tilt', 'angle.note': 'The long mark is the factory position, 64°.', 'random': 'Surprise me', 'reset': 'Reset',
       'bar': 'Customize', 'bar.color': 'Color of the selected part', 'bar.material': 'Material for the whole instrument',
       'bar.texture': 'Texture for the whole instrument', 'more': 'More options', 'save': 'Save',
       'ztab.all': 'All', 'ztab.case': 'Case', 'zgroup.case': 'Case, part by part', 'zgroup.ctrl': 'Controls', 'zgroup.keys': 'Keyboard',
@@ -901,8 +903,8 @@ html[data-orb="c"] #barMatBtn .orb-label small,html[data-orb="c"] #barFinBtn .or
       'sw.color': 'Cor {c}',
       'texture.note': 'Os padrões são impressos na carcaça. O grafite e os adesivos também vão sobre o painel, os controles e as teclas.',
       'hint.key': 'toque nela', 'hint.knob': 'arraste para girar', 'hint.rocker': 'toque para mudar', 'hint.wheel': 'arraste para mover',
-      'presets': 'Versões de partida', 'view': 'Vista', 'view.frente': 'Frente', 'view.lateral': 'Lateral', 'view.arriba': 'Topo', 'light': 'Luz', 'light.estudio': 'Estúdio', 'light.dorada': 'Hora dourada', 'light.noche': 'Noite', 'light.day': 'Hora do dia', 'light.am': 'Manhã', 'light.pm': 'Tarde',
-      'angle': 'Inclinação do painel', 'angle.note': 'A marca longa é a posição de fábrica, 64°.', 'random': 'Me surpreenda', 'reset': 'Voltar ao original',
+      'presets': 'Versões de partida', 'view': 'Vista', 'view.frente': 'Frente', 'view.lateral': 'Lateral', 'view.arriba': 'Topo', 'light': 'Luz', 'light.estudio': 'Estúdio', 'light.dorada': 'Hora dourada', 'light.noche': 'Noite',
+      'angle': 'Inclinação do painel', 'angle.note': 'A marca longa é a posição de fábrica, 64°.', 'random': 'Me surpreenda', 'reset': 'Restaurar',
       'bar': 'Personalizar', 'bar.color': 'Cor da peça escolhida', 'bar.material': 'Material do instrumento inteiro',
       'bar.texture': 'Textura do instrumento inteiro', 'more': 'Mais opções', 'save': 'Salvar',
       'ztab.all': 'Tudo', 'ztab.case': 'Carcaça', 'zgroup.case': 'Carcaça, peça por peça', 'zgroup.ctrl': 'Controles', 'zgroup.keys': 'Teclado',
@@ -982,8 +984,8 @@ html[data-orb="c"] #barMatBtn .orb-label small,html[data-orb="c"] #barFinBtn .or
       'sw.color': 'Цвет {c}',
       'texture.note': 'Узоры печатаются на корпусе. Граффити и стикеры ложатся также на панель, органы управления и клавиши.',
       'hint.key': 'нажмите', 'hint.knob': 'потяните, чтобы повернуть', 'hint.rocker': 'нажмите, чтобы переключить', 'hint.wheel': 'потяните, чтобы прокрутить',
-      'presets': 'Готовые варианты', 'view': 'Вид', 'view.frente': 'Спереди', 'view.lateral': 'Сбоку', 'view.arriba': 'Сверху', 'light': 'Свет', 'light.estudio': 'Студия', 'light.dorada': 'Золотой час', 'light.noche': 'Ночь', 'light.day': 'Время суток', 'light.am': 'Утро', 'light.pm': 'День',
-      'angle': 'Наклон панели', 'angle.note': 'Длинная отметка — заводское положение, 64°.', 'random': 'Удиви меня', 'reset': 'Вернуть оригинал',
+      'presets': 'Готовые варианты', 'view': 'Вид', 'view.frente': 'Спереди', 'view.lateral': 'Сбоку', 'view.arriba': 'Сверху', 'light': 'Свет', 'light.estudio': 'Студия', 'light.dorada': 'Золотой час', 'light.noche': 'Ночь',
+      'angle': 'Наклон панели', 'angle.note': 'Длинная отметка — заводское положение, 64°.', 'random': 'Удиви меня', 'reset': 'Сбросить',
       'bar': 'Настройка', 'bar.color': 'Цвет выбранной детали', 'bar.material': 'Материал всего инструмента',
       'bar.texture': 'Текстура всего инструмента', 'more': 'Другие параметры', 'save': 'Сохранить',
       'ztab.all': 'Всё', 'ztab.case': 'Корпус', 'zgroup.case': 'Корпус по деталям', 'zgroup.ctrl': 'Органы управления', 'zgroup.keys': 'Клавиатура',
@@ -1063,8 +1065,8 @@ html[data-orb="c"] #barMatBtn .orb-label small,html[data-orb="c"] #barFinBtn .or
       'sw.color': 'カラー {c}',
       'texture.note': 'パターンはケースにプリントされます。グラフィティとステッカーはパネル、コントロール、鍵盤にも入ります。',
       'hint.key': '押して弾く', 'hint.knob': 'ドラッグで回す', 'hint.rocker': 'タップで切り替え', 'hint.wheel': 'ドラッグで動かす',
-      'presets': 'プリセット', 'view': 'ビュー', 'view.frente': '正面', 'view.lateral': '側面', 'view.arriba': '上面', 'light': 'ライト', 'light.estudio': 'スタジオ', 'light.dorada': 'ゴールデンアワー', 'light.noche': '夜', 'light.day': '時間帯', 'light.am': '朝', 'light.pm': '夕方',
-      'angle': 'パネルの角度', 'angle.note': '長い目盛りは工場出荷時の位置（64°）です。', 'random': 'おまかせ', 'reset': 'オリジナルに戻す',
+      'presets': 'プリセット', 'view': 'ビュー', 'view.frente': '正面', 'view.lateral': '側面', 'view.arriba': '上面', 'light': 'ライト', 'light.estudio': 'スタジオ', 'light.dorada': 'ゴールデンアワー', 'light.noche': '夜',
+      'angle': 'パネルの角度', 'angle.note': '長い目盛りは工場出荷時の位置（64°）です。', 'random': 'おまかせ', 'reset': 'リセット',
       'bar': 'カスタマイズ', 'bar.color': '選択したパーツの色', 'bar.material': '楽器全体の素材',
       'bar.texture': '楽器全体のテクスチャ', 'more': 'その他のオプション', 'save': '保存',
       'ztab.all': 'すべて', 'ztab.case': 'ケース', 'zgroup.case': 'ケース（パーツ別）', 'zgroup.ctrl': 'コントロール', 'zgroup.keys': '鍵盤',
@@ -1143,8 +1145,8 @@ html[data-orb="c"] #barMatBtn .orb-label small,html[data-orb="c"] #barFinBtn .or
       'ink': 'Druckfarbe', 'ink.autoTitle': 'Automatisch: kontrastiert mit der Farbe jedes Teils', 'ink.auto': 'Automatische Druckfarbe', 'ink.color': 'Druckfarbe {c}',
       'sw.color': 'Farbe {c}',
       'texture.note': 'Muster werden auf das Gehäuse gedruckt. Graffiti und Sticker landen auch auf Panel, Bedienelementen und Tasten.',
-      'presets': 'Startversionen', 'view': 'Ansicht', 'view.frente': 'Vorne', 'view.lateral': 'Seite', 'view.arriba': 'Oben', 'light': 'Licht', 'light.estudio': 'Studio', 'light.dorada': 'Goldene Stunde', 'light.noche': 'Nacht', 'light.day': 'Tageszeit', 'light.am': 'Morgen', 'light.pm': 'Nachmittag',
-      'angle': 'Neigung des Panels', 'angle.note': 'Die lange Markierung ist die Werksstellung, 64°.', 'random': 'Überrasch mich', 'reset': 'Zurück zum Original',
+      'presets': 'Startversionen', 'view': 'Ansicht', 'view.frente': 'Vorne', 'view.lateral': 'Seite', 'view.arriba': 'Oben', 'light': 'Licht', 'light.estudio': 'Studio', 'light.dorada': 'Goldene Stunde', 'light.noche': 'Nacht',
+      'angle': 'Neigung des Panels', 'angle.note': 'Die lange Markierung ist die Werksstellung, 64°.', 'random': 'Überrasch mich', 'reset': 'Zurücksetzen',
       'bar': 'Anpassen', 'bar.color': 'Farbe des gewählten Teils', 'bar.material': 'Material für das ganze Instrument',
       'bar.texture': 'Textur für das ganze Instrument', 'more': 'Weitere Optionen', 'save': 'Speichern',
       'ztab.all': 'Alles', 'ztab.case': 'Gehäuse', 'zgroup.case': 'Gehäuse, Teil für Teil', 'zgroup.ctrl': 'Bedienelemente', 'zgroup.keys': 'Tastatur',
@@ -1223,8 +1225,8 @@ html[data-orb="c"] #barMatBtn .orb-label small,html[data-orb="c"] #barFinBtn .or
       'ink': 'Encre', 'ink.autoTitle': 'Automatique : contraste avec la couleur de chaque pièce', 'ink.auto': 'Encre automatique', 'ink.color': 'Encre {c}',
       'sw.color': 'Couleur {c}',
       'texture.note': 'Les motifs sont imprimés sur la caisse. Le graffiti et les stickers vont aussi sur le panneau, les commandes et les touches.',
-      'presets': 'Versions de départ', 'view': 'Vue', 'view.frente': 'Face', 'view.lateral': 'Profil', 'view.arriba': 'Dessus', 'light': 'Lumière', 'light.estudio': 'Studio', 'light.dorada': 'Heure dorée', 'light.noche': 'Nuit', 'light.day': 'Moment de la journée', 'light.am': 'Matin', 'light.pm': 'Après-midi',
-      'angle': 'Inclinaison du panneau', 'angle.note': 'Le long repère indique la position d’usine, 64°.', 'random': 'Surprends-moi', 'reset': 'Revenir à l’original',
+      'presets': 'Versions de départ', 'view': 'Vue', 'view.frente': 'Face', 'view.lateral': 'Profil', 'view.arriba': 'Dessus', 'light': 'Lumière', 'light.estudio': 'Studio', 'light.dorada': 'Heure dorée', 'light.noche': 'Nuit',
+      'angle': 'Inclinaison du panneau', 'angle.note': 'Le long repère indique la position d’usine, 64°.', 'random': 'Surprends-moi', 'reset': 'Réinitialiser',
       'bar': 'Personnaliser', 'bar.color': 'Couleur de la pièce choisie', 'bar.material': 'Matière de tout l’instrument',
       'bar.texture': 'Texture de tout l’instrument', 'more': 'Plus d’options', 'save': 'Enregistrer',
       'ztab.all': 'Tout', 'ztab.case': 'Caisse', 'zgroup.case': 'Caisse, pièce par pièce', 'zgroup.ctrl': 'Commandes', 'zgroup.keys': 'Clavier',
@@ -1303,8 +1305,8 @@ html[data-orb="c"] #barMatBtn .orb-label small,html[data-orb="c"] #barFinBtn .or
       'ink': 'Inchiostro', 'ink.autoTitle': 'Automatico: contrasta con il colore di ogni pezzo', 'ink.auto': 'Inchiostro automatico', 'ink.color': 'Inchiostro {c}',
       'sw.color': 'Colore {c}',
       'texture.note': 'I motivi vengono stampati sulla cassa. Graffiti e adesivi finiscono anche su pannello, comandi e tasti.',
-      'presets': 'Versioni di partenza', 'view': 'Vista', 'view.frente': 'Fronte', 'view.lateral': 'Lato', 'view.arriba': 'Alto', 'light': 'Luce', 'light.estudio': 'Studio', 'light.dorada': 'Ora d’oro', 'light.noche': 'Notte', 'light.day': 'Ora del giorno', 'light.am': 'Mattina', 'light.pm': 'Pomeriggio',
-      'angle': 'Inclinazione del pannello', 'angle.note': 'Il segno lungo è la posizione di fabbrica, 64°.', 'random': 'Sorprendimi', 'reset': 'Torna all’originale',
+      'presets': 'Versioni di partenza', 'view': 'Vista', 'view.frente': 'Fronte', 'view.lateral': 'Lato', 'view.arriba': 'Alto', 'light': 'Luce', 'light.estudio': 'Studio', 'light.dorada': 'Ora d’oro', 'light.noche': 'Notte',
+      'angle': 'Inclinazione del pannello', 'angle.note': 'Il segno lungo è la posizione di fabbrica, 64°.', 'random': 'Sorprendimi', 'reset': 'Ripristina',
       'bar': 'Personalizza', 'bar.color': 'Colore del pezzo scelto', 'bar.material': 'Materiale di tutto lo strumento',
       'bar.texture': 'Texture di tutto lo strumento', 'more': 'Altre opzioni', 'save': 'Salva',
       'ztab.all': 'Tutto', 'ztab.case': 'Cassa', 'zgroup.case': 'Cassa, pezzo per pezzo', 'zgroup.ctrl': 'Comandi', 'zgroup.keys': 'Tastiera',
@@ -1383,8 +1385,8 @@ html[data-orb="c"] #barMatBtn .orb-label small,html[data-orb="c"] #barFinBtn .or
       'ink': '油墨', 'ink.autoTitle': '自动：与每个部件的颜色形成对比', 'ink.auto': '自动油墨', 'ink.color': '油墨 {c}',
       'sw.color': '颜色 {c}',
       'texture.note': '图案印在外壳上。涂鸦和贴纸也会印到面板、控件和琴键上。',
-      'presets': '预设版本', 'view': '视角', 'view.frente': '正面', 'view.lateral': '侧面', 'view.arriba': '俯视', 'light': '灯光', 'light.estudio': '影棚', 'light.dorada': '黄金时刻', 'light.noche': '夜晚', 'light.day': '时段', 'light.am': '早晨', 'light.pm': '傍晚',
-      'angle': '面板倾角', 'angle.note': '长刻度是出厂位置，64°。', 'random': '随机一下', 'reset': '恢复原版',
+      'presets': '预设版本', 'view': '视角', 'view.frente': '正面', 'view.lateral': '侧面', 'view.arriba': '俯视', 'light': '灯光', 'light.estudio': '影棚', 'light.dorada': '黄金时刻', 'light.noche': '夜晚',
+      'angle': '面板倾角', 'angle.note': '长刻度是出厂位置，64°。', 'random': '随机一下', 'reset': '重置',
       'bar': '定制', 'bar.color': '所选部件的颜色', 'bar.material': '整台乐器的材质',
       'bar.texture': '整台乐器的纹理', 'more': '更多选项', 'save': '保存',
       'ztab.all': '全部', 'ztab.case': '外壳', 'zgroup.case': '外壳（逐个部件）', 'zgroup.ctrl': '控件', 'zgroup.keys': '键盘',
@@ -1848,8 +1850,10 @@ html[data-orb="c"] #barMatBtn .orb-label small,html[data-orb="c"] #barFinBtn .or
     else if (ctx) setSong(n, ctx.currentTime);
     else cur = n % SONGS.length;
   }
-  // the Luz slider says which scene it reached (see showDay); golden hour holds Costa oeste
-  document.addEventListener('luz', e => setGolden(e.detail === 'dorada'));
+  document.addEventListener('click', e => {
+    const l = e.target.closest && e.target.closest('[data-light]');
+    if (l) setGolden(l.dataset.light === '1');
+  });
   // the page opens in golden hour when it is opened at that hour (window.__scene): Costa oeste is waiting then too
   if (window.__scene && window.__scene.name === 'dorada') setGolden(true);
 
@@ -1934,6 +1938,7 @@ html[data-orb="c"] #barMatBtn .orb-label small,html[data-orb="c"] #barFinBtn .or
       <div class="pop glass" data-pop="material" hidden>
         <p class="pop-title"><span data-i18n="material">Material</span><b id="texName"></b></p>
         <div id="texWrap"><div class="textures" id="textures"></div></div>
+        <p class="pop-note" id="texNote" data-i18n="material.note">Viste todo el instrumento, menos las teclas.</p>
       </div>
 
       <div class="pop glass pop-tex" data-pop="finish" hidden>
@@ -1955,7 +1960,7 @@ html[data-orb="c"] #barMatBtn .orb-label small,html[data-orb="c"] #barFinBtn .or
           <div class="sec-head">
             <p class="pop-title"><span data-i18n="presets">Versiones de partida</span></p>
             <div class="acts">
-              <button class="pill" id="resetBtn" type="button" title="Volver al original" data-i18n-attr="title:reset"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.5A5 5 0 1 0 4.6 4.4M3.5 1.8v3h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="reset">Volver al original</span></button>
+              <button class="pill" id="resetBtn" type="button" title="Restablecer" data-i18n-attr="title:reset"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.5A5 5 0 1 0 4.6 4.4M3.5 1.8v3h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="reset">Restablecer</span></button>
             </div>
           </div>
           <div class="presets">
@@ -1974,10 +1979,38 @@ html[data-orb="c"] #barMatBtn .orb-label small,html[data-orb="c"] #barFinBtn .or
         </section>
         <section>
           <p class="pop-title" data-i18n="light">Luz</p>
-          <div class="day" id="lightDay">
-            <input type="range" id="lightRange" min="0" max="100" step="1" value="20" aria-label="Hora del día" data-i18n-attr="aria-label:light.day">
-            <div class="day-marks" aria-hidden="true"><span data-z="0" data-i18n="light.am">Mañana</span><span data-z="1" data-i18n="light.pm">Tarde</span><span data-z="2" data-i18n="light.noche">Noche</span></div>
+          <div class="lights" id="lightSeg">
+            <button type="button" class="light" data-light="0" aria-pressed="true" data-i18n="light.estudio">Estudio</button>
+            <button type="button" class="light" data-light="1" aria-pressed="false" data-i18n="light.dorada">Hora dorada</button>
+            <button type="button" class="light" data-light="2" aria-pressed="false" data-i18n="light.noche">Noche</button>
           </div>
+          <div class="luz-dia" id="luzDia">
+            <svg viewBox="0 0 600 120" aria-hidden="true">
+              <path d="M20 112 Q300 -40 580 112" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="2" stroke-dasharray="4 7"/>
+              <circle id="luzDiaSol" cx="300" cy="36" r="13" fill="#f6c25a"/>
+            </svg>
+            <input type="range" id="luzDiaRange" min="0" max="100" step="1" value="20" aria-label="Hora del día">
+            <div class="sky" aria-hidden="true"></div>
+            <div class="marks"><span data-z="0">Mañana</span><span data-z="1">Tarde</span><span data-z="2">Noche</span></div>
+          </div>
+          <div class="luz-sol" id="luzSol">
+            <div class="luz-pad" id="luzPad" role="slider" aria-label="Dirección de la luz" tabindex="0">
+              <svg viewBox="0 0 200 150" aria-hidden="true">
+                <ellipse cx="100" cy="75" rx="80" ry="58" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="3 6"/>
+                <rect x="64" y="62" width="72" height="30" rx="4" fill="#8a4b2a"/>
+                <rect x="72" y="50" width="56" height="14" rx="3" fill="#2b2b30"/>
+                <text x="100" y="140" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity=".45">frente</text>
+                <line id="luzRay" x1="0" y1="0" x2="100" y2="75" stroke="#f6a83c" stroke-width="2" stroke-opacity=".7"/>
+                <circle id="luzDot" cx="160" cy="30" r="11" fill="#f6c25a" stroke="#fff" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="chips" role="group" aria-label="Escena">
+              <button type="button" data-sl="0">Estudio</button>
+              <button type="button" data-sl="1">Hora dorada</button>
+              <button type="button" data-sl="2">Noche</button>
+            </div>
+          </div>
+
         </section>
         <div class="more-foot">
           <div class="tilt" id="tilt" role="slider" tabindex="0" aria-valuemin="18" aria-valuemax="80" aria-valuenow="64" aria-valuetext="64°" aria-label="Inclinación del panel" data-i18n-attr="aria-label:angle"><svg id="tiltPic" viewBox="0 0 220 124" aria-hidden="true"></svg><output id="angleOut">64°</output></div>
@@ -1995,6 +2028,8 @@ html[data-orb="c"] #barMatBtn .orb-label small,html[data-orb="c"] #barFinBtn .or
         <button type="button" class="orb labeled" data-open="color" aria-expanded="false" title="Color de la pieza elegida" data-i18n-attr="title:bar.color"><i id="barColor"></i><span class="orb-label" data-i18n="color">Color</span></button>
         <button type="button" class="orb labeled" data-open="material" aria-expanded="false" title="Material de todo el instrumento" id="barMatBtn" data-i18n-attr="title:bar.material"><canvas id="barMat" width="72" height="72"></canvas><span class="orb-label" data-i18n="material">Material</span></button>
         <button type="button" class="orb labeled" data-open="finish" aria-expanded="false" title="Textura de todo el instrumento" id="barFinBtn" data-i18n-attr="title:bar.texture"><canvas id="barFinish" width="72" height="72"></canvas><span class="orb-label" data-i18n="texture">Textura</span></button>
+        <button type="button" class="orb labeled" id="luzOrb" data-l="0" title="Luz"><i></i><span class="orb-label" id="luzOrbLabel">Estudio</span></button>
+
         <span class="sep" aria-hidden="true"></span>
         <button type="button" class="orb plain" data-open="more" aria-expanded="false" aria-label="Más opciones" title="Más opciones" data-i18n-attr="aria-label:more,title:more">⋯</button>
         <button type="button" class="btn primary save" popovertarget="savePop" data-i18n="save">Guardar</button>
@@ -2878,7 +2913,7 @@ const $ = s => document.querySelector(s);
 const els = {
   viewport:$('#viewport'), loading:$('#loading'), viewTools:$('#viewTools'), hoverTag:$('#hoverTag'), angle:$('#angle'), angleOut:$('#angleOut'),
   zones:$('#zones'), swatches:$('#swatches'), custom:$('#customColor'), hex:$('#hexOut'),
-  textures:$('#textures'), texWrap:$('#texWrap'), finish:$('#finish'), texSliders:$('#texSliders'), inks:$('#texInks'), zoneTitle:$('#zoneTitle'),
+  textures:$('#textures'), texWrap:$('#texWrap'), texNote:$('#texNote'), finish:$('#finish'), texSliders:$('#texSliders'), inks:$('#texInks'), zoneTitle:$('#zoneTitle'),
   presets:$('#presets'), author:$('#buildAuthor'), country:$('#buildCountry'), origin:$('#buildOrigin'), xh:$('#buildX'), save:$('#saveBtn'),
   status:$('#status'), gallery:$('#gallery'), empty:$('#galleryEmpty')
 };
@@ -3054,10 +3089,10 @@ function renderEditor(){
   els.hex.textContent = cur;
   // material: one sphere per material, tinted with the case color and lit with the current texture
   document.getElementById('texName').textContent = (MATERIALS.find(m => m.k === cfg.material) || {}).n || '';
-  els.textures.innerHTML = MATERIALS.map(m => `<button type="button" class="tex" data-m="${m.k}" aria-pressed="${cfg.material===m.k}"><canvas width="144" height="144"></canvas><span>${m.n}</span></button>`).join('');
+  els.textures.innerHTML = MATERIALS.map(m => `<button type="button" class="tex" data-m="${m.k}" aria-pressed="${cfg.material===m.k}"><canvas width="112" height="112"></canvas><span>${m.n}</span></button>`).join('');
   els.textures.querySelectorAll('[data-m]').forEach(b => drawSphere(b.querySelector('canvas'), b.dataset.m, caseColor()));
   // texture: one circle per pattern, drawn dark on light so the pattern itself is what reads
-  els.finish.innerHTML = PATTERNS.map(p => `<button type="button" class="tex" data-pat="${p.k}" aria-pressed="${cfg.texture.k===p.k}"><canvas width="144" height="144"></canvas><span>${p.n}</span></button>`).join('');
+  els.finish.innerHTML = PATTERNS.map(p => `<button type="button" class="tex" data-pat="${p.k}" aria-pressed="${cfg.texture.k===p.k}"><canvas width="112" height="112"></canvas><span>${p.n}</span></button>`).join('');
   els.inks.innerHTML = `<span>${esc(t('ink'))}</span>` + INKS.map(c => c === 'auto'
     ? `<button type="button" class="ink auto" data-ink="auto" title="${esc(t('ink.autoTitle'))}" aria-label="${esc(t('ink.auto'))}"></button>`
     : `<button type="button" class="ink" data-ink="${c}" style="background:${c}" aria-label="${esc(t('ink.color', {c}))}"></button>`).join('');
@@ -3240,50 +3275,6 @@ function updateBar(){
     drawPatternOrb(bar.fin, cfg.texture, caseColor(), inkFor(cfg.texture, caseColor()));
   });
 }
-
-/* ================= LAB ORBES (solo en _prueba-orbes.html) ================= */
-(() => {
-  const lab = document.getElementById('orbLab'); if (!lab) return;
-  const labels = {mat: bar.matBtn.querySelector('.orb-label'), fin: bar.finBtn.querySelector('.orb-label')};
-  const base = {mat: labels.mat.textContent, fin: labels.fin.textContent};
-  [bar.mat, bar.fin].forEach(cv => { cv.width = cv.height = 112; });   // nítidos a 40 px en pantallas 2x
-  // de cerca: se dibuja el círculo al doble y se toma el centro, con un poco más de contraste para que se lea la veta o el dibujo
-  function macro(cv, draw){
-    const s = cv.width, big = document.createElement('canvas'); big.width = big.height = s*2; draw(big);
-    const c = cv.getContext('2d'); c.clearRect(0, 0, s, s); c.save();
-    c.beginPath(); c.arc(s/2, s/2, s/2, 0, Math.PI*2); c.clip();
-    c.filter = 'contrast(1.3)'; c.drawImage(big, s/2, s/2, s, s, 0, 0, s, s); c.filter = 'none';
-    const g = c.createRadialGradient(s*.38, s*.32, s*.05, s/2, s/2, s/2);
-    g.addColorStop(0, 'rgba(255,255,255,.18)'); g.addColorStop(.6, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,.28)');
-    c.fillStyle = g; c.fillRect(0, 0, s, s); c.restore();
-    c.beginPath(); c.arc(s/2, s/2, s/2 - 1, 0, Math.PI*2); c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = 2; c.stroke();
-  }
-  const draw0 = updateBar;
-  let mode = 'a';
-  updateBar = function(){
-    draw0();
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      const m = (MATERIALS.find(x => x.k === cfg.material) || {}).n || '', p = (PATTERNS.find(x => x.k === cfg.texture.k) || {}).n || '';
-      if (mode === 'b'){
-        // la madera tiene la veta fina y de poco contraste: de cerca se toma un trozo más chico de la tabla, con la veta marcada
-        if (cfg.material === 'madera') macro(bar.mat, big => { const c = big.getContext('2d'), s = big.width; c.drawImage(makeTexCanvas('madera', caseColor()), 0, 0, TS*.16, TS*.16, 0, 0, s, s); });
-        else macro(bar.mat, big => drawSphere(big, cfg.material, caseColor()));
-        if (cfg.texture.k !== 'ninguna') macro(bar.fin, big => drawPatternOrb(big, cfg.texture, caseColor(), inkFor(cfg.texture, caseColor())));
-      }
-      labels.mat.innerHTML = mode === 'a' ? base.mat : mode === 'b' ? m : `<small>${base.mat}</small>${m}`;
-      labels.fin.innerHTML = mode === 'a' ? base.fin : mode === 'b' ? p : `<small>${base.fin}</small>${p}`;
-    }));
-  };
-  function set(m){
-    mode = m; document.documentElement.dataset.orb = m;
-    lab.querySelectorAll('[data-orb]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.orb === m)));
-    try { history.replaceState(null, '', '?orb=' + m); } catch {}
-    updateBar();
-  }
-  lab.addEventListener('click', e => { const b = e.target.closest('[data-orb]'); if (b) set(b.dataset.orb); });
-  const q = new URLSearchParams(location.search).get('orb');
-  set(['a', 'b', 'c'].includes(q) ? q : 'a');
-})();
 
 renderZones(); renderEditor(); renderPresets();
 
@@ -4203,7 +4194,7 @@ if (detP.y + detM.y > 0.0){ vec3 dg = mat3(viewMatrix) * detG; normal = normaliz
     m.sheen = 0; m.iridescence = 0; m.iridescenceThicknessMap = null; m.roughnessMap = null; m.metalnessMap = null;
     setDetail(m, null); setSurface(m, null); m.userData.velvet.value = mat === 'terciopelo' && !(z === 'keysW' || z === 'keysB') ? 1 : 0;
     if (mat === 'pasto') buildBlades();
-    grassOn = mat === 'pasto'; if (bug) bug.visible = grassOn;
+    grassOn = mat === 'pasto';
     (shellMeshes[z] || []).forEach(sm => { sm.visible = mat === 'pasto' && !(z === 'keysW' || z === 'keysB'); });
     (shellMats[z] || []).forEach(sm => sm.color.set(grassTone(col)));
     (pileMeshes[z] || []).forEach(sm => { sm.visible = mat === 'terciopelo'; });
@@ -4291,7 +4282,7 @@ if (detP.y + detM.y > 0.0){ vec3 dg = mat3(viewMatrix) * detG; normal = normaliz
   let gltf;
   try {
     const {GLTFLoader} = await import('three/addons/loaders/GLTFLoader.js');
-    gltf = await loadModel(new GLTFLoader(), 'model-d.json');
+    gltf = await loadModel(new GLTFLoader(), '../model-d.json');
   } catch (e){
     showLoadError(t('err.model'), e);
     return null;
@@ -4725,9 +4716,6 @@ uniform float pileK; uniform sampler2D detMap; varying vec3 vShP; varying vec3 v
   const BLADE_LEN = {cheeks:[2.4, 5.6], rail:[2, 4.2], body:[2.4, 5.6], trim:[1.4, 3], panelCase:[1.6, 3.6], nameboard:[.5, 1.2]};
   const BLADE_DENS = 5, BLADE_MAX = 80000;   // blades per cm², and in all
   let bladesBuilt = false;
-  // the ladybird on the grass (see buildBug)
-  let bugBlade = null, bug = null, bugLegs = [], bugAnt = [];
-  const bM = new THREE.Matrix4(), bP = new THREE.Vector3(), bY = new THREE.Vector3(), bZ = new THREE.Vector3(), bF = new THREE.Vector3(), bN = new THREE.Vector3(), bX = new THREE.Vector3(), bS = new THREE.Vector3();
   function bladeGeometry(){
     const SEG = 7, pos = [], uv = [], nrm = [], idx = [];
     for (let i = 0; i < SEG; i++){ const s = i/SEG, w = .5*(1 - Math.pow(s, 2.6)); pos.push(-w, s, 0, w, s, 0); uv.push(0, s, 1, s); nrm.push(0, 0, 1, 0, 0, 1); }
@@ -4865,14 +4853,6 @@ diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.18, 1.1, 0.62
         const v = .78 + .4*rnd();
         if (rnd() < .09) col.setRGB(1.35*v, 1.15*v, .5*v); else col.setRGB((.85 + .25*rnd())*v, v, (.8 + .3*rnd())*v);
         mesh.setColorAt(count, col);
-        // the ladybird's blade: a tall one standing on top of a cheek, bending away from the front so its
-        // rounded back faces the camera; the higher and nearer its tip, the better
-        if (h.z === 'cheeks' && top && L > 3 && B < .75){
-          const th = B, y1 = B < 1e-3 ? 1 : Math.sin(th)/B, z1 = B < 1e-3 ? .5*B : (1 - Math.cos(th))/B;
-          T.copy(P).addScaledVector(G, y1*L).addScaledVector(Z, z1*L);
-          const score = T.y + .25*T.z + .02*T.x - 4*Z.z;
-          if (!bugBlade || score > bugBlade.score) bugBlade = {score, o:h.o, mesh, i:count, L, B};
-        }
         bends[count++] = B;
       }
       mesh.count = count;
@@ -4883,99 +4863,6 @@ diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.18, 1.1, 0.62
       h.o.add(mesh); shellMeshes[h.z].push(mesh);
       if (!shellMats[h.z].includes(bladeMats[h.z])) shellMats[h.z].push(bladeMats[h.z]);
     }
-    if (bugBlade) buildBug();
-  }
-
-  /* a seven-spot ladybird out on the long grass: life size (about 7 mm), climbing one of the tallest blades on a
-     cheek. It walks up toward the tip, stops, turns around and walks back down, legs stepping in tripods and
-     antennae feeling about, and it rides its blade as the wind moves it (the same wind as the blade shader). */
-  function buildBug(){
-    const black = new THREE.MeshPhysicalMaterial({color:'#0a0a0b', roughness:.32, clearcoat:.7, clearcoatRoughness:.18});
-    const cream = new THREE.MeshStandardMaterial({color:'#eee7d6', roughness:.5});
-    // the wing cases: glossy lacquer red, deeper toward the rim, with the seven round black spots and the seam
-    const shell = new THREE.MeshPhysicalMaterial({color:'#c8170e', roughness:.24, clearcoat:1, clearcoatRoughness:.03, envMapIntensity:1.2});
-    shell.onBeforeCompile = sh => {
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vSp;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvSp = position;');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-varying vec3 vSp;
-float spot(vec3 p, vec3 c, float r){ return 1.0 - smoothstep(r - 0.03, r + 0.01, acos(clamp(dot(p, normalize(c)), -1.0, 1.0))); }`)
-        .replace('#include <color_fragment>', `#include <color_fragment>
-vec3 sp = normalize(vSp), sx = vec3(abs(sp.x), sp.yz);
-float k = spot(sp, vec3(0.0, 0.6, 0.8), 0.2);
-k = max(k, spot(sx, vec3(0.42, 0.78, 0.44), 0.17));
-k = max(k, spot(sx, vec3(0.68, 0.58, -0.1), 0.24));
-k = max(k, spot(sx, vec3(0.32, 0.72, -0.6), 0.16));
-k = max(k, (1.0 - smoothstep(0.008, 0.024, abs(sp.x))) * 0.9);
-diffuseColor.rgb *= mix(0.5, 1.0, smoothstep(0.0, 0.6, sp.y));
-diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.012), k);`);
-    };
-    shell.customProgramCacheKey = () => 'ladybird-v1';
-    const g = new THREE.Group(), U = new THREE.Vector3(0, 1, 0);
-    const blob = (m, s, p, seg = 20) => { const o = new THREE.Mesh(new THREE.SphereGeometry(1, seg, Math.round(seg*.6)), m); o.scale.set(...s); o.position.set(...p); return o; };
-    const tube = (a, b, r, m) => {
-      const d = b.clone().sub(a), o = new THREE.Mesh(new THREE.CylinderGeometry(r*.75, r, d.length(), 6), m);
-      o.position.copy(a).add(b).multiplyScalar(.5); o.quaternion.setFromUnitVectors(U, d.normalize()); return o;
-    };
-    // body, in cm: x right, y up off the blade, z forward
-    const wings = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 20, 0, Math.PI*2, 0, Math.PI/2), shell);
-    wings.scale.set(.3, .22, .36); wings.position.set(0, .1, -.08);
-    g.add(wings, blob(black, [.27, .08, .33], [0, .1, -.07]), blob(black, [.2, .085, .1], [0, .1, .29]), blob(black, [.09, .06, .06], [0, .07, .4]));
-    for (const sd of [-1, 1]){
-      g.add(blob(cream, [.055, .014, .045], [sd*.13, .148, .33], 12), blob(cream, [.016, .008, .014], [sd*.045, .098, .44], 8));
-      // antennae: short, clubbed
-      const an = new THREE.Group(); an.position.set(sd*.035, .08, .44);
-      const tip = new THREE.Vector3(sd*.055, .055, .14);
-      an.add(tube(new THREE.Vector3(), tip, .008, black), blob(black, [.016, .016, .022], tip.toArray(), 8));
-      g.add(an); bugAnt.push(an);
-      // three legs a side, out from under the body, knee up, foot on the blade
-      [[.17, .09], [.02, 0], [-.14, -.1]].forEach(([z, dz], j) => {
-        const leg = new THREE.Group(); leg.position.set(sd*.1, .07, z);
-        const knee = new THREE.Vector3(sd*.12, .03, dz*.8), foot = new THREE.Vector3(sd*.16, -.03, dz*1.3);
-        leg.add(tube(new THREE.Vector3(), knee, .014, black), tube(knee, foot, .009, black));
-        leg.userData.ph = ((j + (sd > 0 ? 1 : 0)) % 2)*Math.PI;   // tripods: front and back on one side with the middle on the other
-        g.add(leg); bugLegs.push(leg);
-      });
-    }
-    g.traverse(o => { if (o.isMesh){ o.castShadow = false; o.receiveShadow = true; o.raycast = () => {}; o.userData.pass = true; } });
-    g.matrixAutoUpdate = false; g.visible = false; g.userData.pass = true;
-    // where the blade's own wind is computed from: its root, which way it bends and how long it is, in the mesh
-    const im = new THREE.Matrix4(); bugBlade.mesh.getMatrixAt(bugBlade.i, im); const e = im.elements;
-    Object.assign(bugBlade, {lp:new THREE.Vector3(e[12], e[13], e[14]), lz:new THREE.Vector3(e[8], e[9], e[10]).normalize(), ll:Math.hypot(e[4], e[5], e[6])});
-    scene.add(g); bug = g; poseBug(0);
-  }
-  function poseBug(now){
-    if (!bug) return;
-    const {o, mesh, i, B, L, lp, lz, ll} = bugBlade, wt = windT.value, fr = x => x - Math.floor(x), ease = x => x*x*(3 - 2*x);
-    let gust = .5 + .5*Math.sin(lp.x*.11 + lp.z*.05 - wt*1.1);
-    gust *= gust*(.65 + .35*Math.sin(-lp.x*.03 + lp.z*.07 - wt*.37));
-    const flut = Math.sin(wt*(2.4 + 1.8*fr(lp.x*7.13 + lp.z*3.71)) + lp.x*1.7 + lp.z*2.3);
-    const push = lz.x*.83 - lz.y*.12 - lz.z*.55;
-    const bend = B + (push*(.1 + .5*gust) + flut*(.04 + .07*gust))*Math.min(1.4, Math.max(.3, ll/4));
-    // the walk: up, a rest, turn around, down, a rest, turn around (16.5 s); still, it rests partway up facing the tip
-    let s = .7, phi = 0, gait = 0, walking = 0;
-    if (!reduced){
-      const c = (now/1000 + 4) % 16.5, run = .42*L;
-      if (c < 5){ const k = ease(c/5); s = .38 + .42*k; gait = k*run/.11; walking = 1; }
-      else if (c < 7.5) s = .8;
-      else if (c < 8.5){ s = .8; phi = Math.PI*ease(c - 7.5); gait = phi*1.5; walking = 1; }
-      else if (c < 13.5){ const k = ease((c - 8.5)/5); s = .8 - .42*k; phi = Math.PI; gait = k*run/.11; walking = 1; }
-      else if (c < 15.5){ s = .38; phi = Math.PI; }
-      else { s = .38; phi = Math.PI*(1 + ease(c - 15.5)); gait = phi*1.5; walking = 1; }
-    }
-    // the point on the bent blade, its direction there and the face it sits on (the rounded back of the curve)
-    const a = bend*s, y = Math.abs(bend) < 1e-3 ? s : Math.sin(a)/bend, z = Math.abs(bend) < 1e-3 ? .5*bend*s*s : (1 - Math.cos(a))/bend;
-    mesh.getMatrixAt(i, bM); bM.premultiply(o.matrixWorld); const e = bM.elements;
-    bY.set(e[4], e[5], e[6]); bZ.set(e[8], e[9], e[10]);
-    bP.set(e[12], e[13], e[14]).addScaledVector(bY, y).addScaledVector(bZ, z);
-    bF.copy(bY).multiplyScalar(Math.cos(a)).addScaledVector(bZ, Math.sin(a)).normalize();
-    bN.copy(bY).multiplyScalar(Math.sin(a)).addScaledVector(bZ, -Math.cos(a)).normalize();
-    bS.crossVectors(bN, bF); bF.multiplyScalar(Math.cos(phi)).addScaledVector(bS, Math.sin(phi));
-    bX.crossVectors(bN, bF);
-    bug.matrix.makeBasis(bX, bN, bF).scale(bS.setScalar(.82)).setPosition(bP); bug.matrixWorldNeedsUpdate = true;
-    const t = now/1000;
-    bugLegs.forEach(l => { const w = Math.sin(gait*Math.PI + l.userData.ph); l.rotation.y = walking*.35*w; l.rotation.z = walking*.12*Math.max(0, w)*Math.sign(l.position.x); });
-    bugAnt.forEach((an, j) => { an.rotation.x = reduced ? 0 : .25*Math.sin(t*2.3 + j*1.9) + .12*Math.sin(t*5.1 + j); an.rotation.y = reduced ? 0 : .2*Math.sin(t*1.7 + j*2.6); });
   }
   let pivotRest = null, cableRaf = 0;
   function setAngle(d){
@@ -5153,7 +5040,7 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.012), k);`);
     }
     stepZoom();
     // the grass keeps moving in the wind (about 30 frames a second, and not at all with reduced motion)
-    if (grassOn && bladesBuilt && !reduced && now - windAt > 32){ windAt = now; windT.value = now/1000; poseBug(now); dirty = true; }
+    if (grassOn && bladesBuilt && !reduced && now - windAt > 32){ windAt = now; windT.value = now/1000; dirty = true; }
     if (controls.update() || dirty){ renderer.render(scene, camera); dirty = false; }
   }
   requestAnimationFrame(loop);
@@ -5294,27 +5181,16 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.012), k);`);
   window.addEventListener('keyup', e => { const p = typing.get(e.code); if (!p) return; typing.delete(e.code); releaseKey(p); });
   // letting go of everything when the window loses focus, so no note hangs
   window.addEventListener('blur', () => { typing.forEach(p => releaseKey(p)); typing.clear(); if (voice) voice.allOff(); });
-  // Luz: the hour of the day. Each stretch of the slider is a scene (morning = studio, afternoon = golden hour, night)
-  // and inside each one the light rises and falls as in a day: brighter towards midday, softer as the afternoon goes
-  // and late at night
-  const LIGHTS = ['estudio', 'dorada', 'noche'], DAY_AT = [20, 56, 86];
-  const dayZone = v => v < 40 ? 0 : v < 72 ? 1 : 2;
-  const dayGain = v => v < 40 ? .86 + .26*v/40 : v < 72 ? 1.1 - .26*(v - 40)/32 : 1.05 - .3*(v - 72)/28;
-  const dayRange = document.getElementById('lightRange');
-  let dayAt = -1;
-  function showDay(v){
-    const z = dayZone(v);
-    dayRange.style.setProperty('--sun', ['#f6d77a', '#f08a3c', '#aab8dc'][z]);
-    dayRange.setAttribute('aria-valuetext', t('light.' + LIGHTS[z]));
-    document.querySelectorAll('#lightDay [data-z]').forEach(s => s.setAttribute('aria-current', String(+s.dataset.z === z)));
-    return z;
-  }
-  dayRange.addEventListener('input', () => {
-    const v = +dayRange.value, z = showDay(v);
-    ESCENAS.day(dayGain(v));
-    if (z !== dayAt){ dayAt = z; ESCENAS.show(LIGHTS[z], true); document.dispatchEvent(new CustomEvent('luz', {detail:LIGHTS[z]})); }
+  const LIGHTS = ['estudio', 'dorada', 'noche'];   // the Luz buttons, in order (data-light)
+  els.viewTools.addEventListener('click', e => {
+    const l = e.target.closest('[data-light]');
+    if (l){
+      ESCENAS.show(LIGHTS[+l.dataset.light] || 'estudio', true);
+      l.parentElement.querySelectorAll('[data-light]').forEach(x => x.setAttribute('aria-pressed', String(x === l)));
+      return;
+    }
+    const b = e.target.closest('[data-view]'); if (b) goView(b.dataset.view);
   });
-  els.viewTools.addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) goView(b.dataset.view); });
 
   /* snapshots */
   // the gallery's picture: whatever the scene on screen, it is taken in the neutral studio light on white, and the
@@ -6086,7 +5962,7 @@ for (const foot of tips){
       state.scene = name; state.prop = name === 'noche' || name === 'dorada' ? true : prop;
       veil.style.opacity = 1;
       setTimeout(() => {
-        reset(); SCENES[name](state.prop); lift(); goView('tres');
+        reset(); SCENES[name](state.prop); goView('tres');
         dirty = true; veil.style.opacity = 0; ui();
       }, 230);
     }
@@ -6100,17 +5976,88 @@ for (const foot of tips){
     // arranca en la escena de la hora del lugar donde se abre la página (la elige el script de antes del título:
     // window.__scene). Para las fotos de la galería se pasa un momento a la luz neutra y después se vuelve a la escena
     const first = SCENES[window.__scene && window.__scene.name] ? window.__scene.name : 'estudio';
-    // the Luz slider's hour of the day lifts or lowers the scene's own exposure a little (never in the gallery's photos)
-    let baseExp = renderer.toneMappingExposure, dayK = dayGain(DAY_AT[LIGHTS.indexOf(first)]);
-    function lift(){ baseExp = renderer.toneMappingExposure; renderer.toneMappingExposure = baseExp*dayK; }
-    reset(); state.scene = first; state.prop = true; SCENES[first](true); lift();
-    dayAt = LIGHTS.indexOf(first); dayRange.value = DAY_AT[dayAt]; showDay(+dayRange.value);
+    reset(); state.scene = first; state.prop = true; SCENES[first](true);
+    els.viewTools.querySelectorAll('[data-light]').forEach(x => x.setAttribute('aria-pressed', String(LIGHTS[+x.dataset.light] === first)));
     return {
       show,
-      neutral(){ reset(); renderer.toneMappingExposure = baseExp; mood = moodTo = 0; applyMood(0); },
-      reapply(){ reset(); SCENES[state.scene](true); lift(); dirty = true; },
-      day(k){ dayK = k; renderer.toneMappingExposure = baseExp*k; dirty = true; }
+      neutral(){ reset(); mood = moodTo = 0; applyMood(0); },
+      reapply(){ reset(); SCENES[state.scene](true); dirty = true; }
     };
+  })();
+
+  /* ================= LAB LUZ (solo en _prueba-luz.html): tres maneras de elegir la luz ================= */
+  (() => {
+    const lab = document.getElementById('luzLab'); if (!lab) return;
+    const NAMES = ['Estudio', 'Hora dorada', 'Noche'], SHORT = ['Estudio', 'Dorada', 'Noche'];
+    const orig = [...document.querySelectorAll('#lightSeg [data-light]')];
+    let cur = Math.max(0, orig.findIndex(b => b.getAttribute('aria-pressed') === 'true'));
+    // lo que cada forma le agrega a la escena: un poco más o menos de luz (B) y la dirección de la luz principal (D)
+    let exp = 1, azim = null, base = null;
+    const lit = () => cur === 2 ? rim : key;   // de noche la que se mueve es la luz de luna que entra por detrás
+    function rebuilt(){ base = {exp:renderer.toneMappingExposure, key:key.position.clone(), rim:rim.position.clone()}; tweak(); sync(); }
+    function tweak(){
+      if (!base) return;
+      renderer.toneMappingExposure = base.exp*exp;
+      key.position.copy(base.key); rim.position.copy(base.rim);
+      if (azim !== null){ const l = lit(), r = Math.hypot(l.position.x, l.position.z); l.position.x = Math.sin(azim)*r; l.position.z = Math.cos(azim)*r; }
+      dirty = true;
+    }
+    function setLight(i){
+      if (i === cur) return;
+      cur = i; orig[i].click();   // el mismo botón de siempre: cambia la escena y la música de la hora dorada
+      setTimeout(rebuilt, 260); sync();
+    }
+    const r0 = ESCENAS.reapply; ESCENAS.reapply = () => { r0(); rebuilt(); };
+
+    /* B · hora del día */
+    const range = document.getElementById('luzDiaRange'), sol = document.getElementById('luzDiaSol');
+    const ZONE = v => v < 40 ? 0 : v < 72 ? 1 : 2, START = [20, 56, 86];
+    function dia(){
+      const v = +range.value, t = v/100, x = 20 + 560*t, y = (1-t)*(1-t)*112 + 2*(1-t)*t*(-40) + t*t*112;
+      sol.setAttribute('cx', x); sol.setAttribute('cy', y);
+      sol.setAttribute('fill', v < 40 ? '#f6d77a' : v < 72 ? '#f08a3c' : '#aab8dc');
+      const z = ZONE(v);
+      // dentro de cada tramo la luz sube y baja como en el día: más fuerte al mediodía, más tenue al caer la tarde y a la madrugada
+      exp = z === 0 ? .86 + .26*(v/40) : z === 1 ? 1.1 - .26*((v-40)/32) : 1.05 - .3*((v-72)/28);
+      document.querySelectorAll('#luzDia [data-z]').forEach(s => s.innerHTML = +s.dataset.z === z ? `<b>${s.textContent}</b>` : s.textContent);
+      if (z !== cur) setLight(z); else tweak();
+    }
+    range.addEventListener('input', dia);
+
+    /* C · botón en la barra */
+    const orb = document.getElementById('luzOrb'), orbLabel = document.getElementById('luzOrbLabel');
+    orb.addEventListener('click', () => { orb.classList.remove('spin'); void orb.offsetWidth; orb.classList.add('spin'); setLight((cur + 1) % 3); });
+
+    /* D · mover la luz */
+    const pad = document.getElementById('luzPad'), dot = document.getElementById('luzDot'), ray = document.getElementById('luzRay');
+    function drawDot(a){
+      const x = 100 + Math.sin(a)*80, y = 75 + Math.cos(a)*58;
+      dot.setAttribute('cx', x); dot.setAttribute('cy', y); ray.setAttribute('x1', x); ray.setAttribute('y1', y);
+      dot.setAttribute('fill', cur === 2 ? '#aab8dc' : cur === 1 ? '#f08a3c' : '#f6d77a'); ray.setAttribute('stroke', dot.getAttribute('fill'));
+    }
+    function drag(e){
+      const r = pad.getBoundingClientRect(), dx = (e.clientX - r.left)/r.width*200 - 100, dy = ((e.clientY - r.top)/r.height*150 - 75)*80/58;
+      azim = Math.atan2(dx, dy); drawDot(azim); tweak();
+    }
+    pad.addEventListener('pointerdown', e => { pad.setPointerCapture(e.pointerId); drag(e); });
+    pad.addEventListener('pointermove', e => { if (pad.hasPointerCapture(e.pointerId)) drag(e); });
+    pad.addEventListener('keydown', e => { const d = {ArrowLeft:-.15, ArrowRight:.15}[e.key]; if (!d) return; e.preventDefault(); azim = (azim ?? Math.atan2(lit().position.x, lit().position.z)) + d; drawDot(azim); tweak(); });
+    document.querySelectorAll('#luzSol [data-sl]').forEach(b => b.addEventListener('click', () => setLight(+b.dataset.sl)));
+
+    function sync(){
+      orb.dataset.l = cur; orbLabel.textContent = SHORT[cur]; orb.title = 'Luz: ' + NAMES[cur];
+      document.querySelectorAll('#luzSol [data-sl]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.sl === cur)));
+      if (ZONE(+range.value) !== cur){ range.value = START[cur]; exp = 1; }
+      drawDot(azim ?? Math.atan2((base ? (cur === 2 ? base.rim : base.key) : lit().position).x, (base ? (cur === 2 ? base.rim : base.key) : lit().position).z));
+    }
+    function mode(m){
+      document.documentElement.dataset.luz = m;
+      lab.querySelectorAll('[data-luz]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.luz === m)));
+      try { history.replaceState(null, '', '?luz=' + m); } catch {}
+    }
+    lab.addEventListener('click', e => { const b = e.target.closest('[data-luz]'); if (b) mode(b.dataset.luz); });
+    mode(['b', 'c', 'd'].includes(new URLSearchParams(location.search).get('luz')) ? new URLSearchParams(location.search).get('luz') : 'b');
+    range.value = START[cur]; rebuilt(); dia();
   })();
 
   ZONE_KEYS.forEach(z => applyZone(z));

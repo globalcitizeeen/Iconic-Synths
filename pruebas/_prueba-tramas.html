@@ -6977,7 +6977,7 @@ if (fx.x > 0.0){
   let gltf;
   try {
     const {GLTFLoader} = await import('three/addons/loaders/GLTFLoader.js');
-    gltf = await loadModel(new GLTFLoader(), 'model-d.json');
+    gltf = await loadModel(new GLTFLoader(), '../model-d.json');
   } catch (e){
     showLoadError(t('err.model'), e);
     return null;
