@@ -5,6 +5,8 @@
 #   - el JS del visor, idéntico en las 11 páginas, sale a assets/app.<hash>.js: se baja una vez para todos los idiomas,
 #     y el navegador guarda el código compilado
 #   - la lista de ciudades (180 KB por página) sale a assets/cities.<hash>.json y se pide cuando hace falta
+#   - la fuente del título de apertura (dentro de la página en la fuente, en base64) sale a assets/intro-serif.<hash>.woff2,
+#     precargada desde el head
 #   - vercel.json: esos archivos con caché de un año. El hash cambia con el contenido, así que nunca se sirve uno viejo
 # Si el configurador cambió de forma que algún reemplazo no encuentra su texto, avisa y corta (como armar-seo.rb).
 # Lo llama vercel/armar-sitio.sh. A mano: ruby vercel/optimizar-sitio.rb
@@ -46,6 +48,14 @@ city = cities[0][0][0]
 FileUtils.rm_rf("#{OUT}/assets"); FileUtils.mkdir_p("#{OUT}/assets")
 city_name = "cities.#{hash8.(city)}.json"
 File.write("#{OUT}/assets/#{city_name}", city)
+
+FONT = %r{url\(data:font/woff2;base64,([A-Za-z0-9+/=]+)\)}
+fonts = texts.values.map { |s| s.scan(FONT) }
+abort 'optimizar-sitio: cada página tiene que traer una sola vez la fuente del título' unless fonts.all? { |m| m.size == 1 }
+abort 'optimizar-sitio: la fuente del título no es igual en todas las páginas' unless fonts.map(&:first).uniq.size == 1
+font_bin = fonts[0][0][0].unpack1('m0')
+font_name = "intro-serif.#{hash8.(font_bin)}.woff2"
+File.binwrite("#{OUT}/assets/#{font_name}", font_bin)
 
 # 3. el JS del visor: el modelo .glb y las ciudades desde su archivo
 app = once!(app, <<'FROM', <<'TO'.gsub('__MODEL__', model), 'el JS del visor (loadModel)')
@@ -113,8 +123,11 @@ HEAD_FROM = %q{<script>window.__model = fetch('model-d.json', {cache: 'no-cache'
 HEAD_TO = %Q{<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/meshopt_decoder.module.js">\n} +
           %Q{<link rel="modulepreload" href="/assets/#{app_name}">\n} +
           %Q{<script>window.__model = fetch('#{model}', {priority: 'high'}).then(}
+FONT_LINK = %Q{<link rel="preconnect" href="https://fonts.googleapis.com">}
 texts.each do |f, s|
   s = once!(s, HEAD_FROM, HEAD_TO, f)
+  s = s.sub(FONT) { "url(/assets/#{font_name})" }
+  s = once!(s, FONT_LINK, %Q{<link rel="preload" href="/assets/#{font_name}" as="font" type="font/woff2" crossorigin>\n#{FONT_LINK}}, f)
   s = s.sub(MOD) { %Q{<script type="module" src="/assets/#{app_name}"></script>} }
   s = s.sub(CITY) { '' }
   File.write(f, s)
@@ -132,4 +145,4 @@ File.write("#{OUT}/vercel.json", JSON.pretty_generate(vj) + "\n")
 
 kb = ->(f) { "#{(File.size(f) / 1024.0).round} KB" }
 puts "optimizar-sitio: #{model} (#{kb.("#{OUT}/#{model}")}), assets/#{app_name} (#{kb.("#{OUT}/assets/#{app_name}")}), " \
-     "assets/#{city_name} (#{kb.("#{OUT}/assets/#{city_name}")}); #{pages.size} páginas, ahora de ~#{kb.(pages.first)} cada una"
+     "assets/#{city_name} (#{kb.("#{OUT}/assets/#{city_name}")}), assets/#{font_name} (#{kb.("#{OUT}/assets/#{font_name}")}); #{pages.size} páginas, ahora de ~#{kb.(pages.first)} cada una"

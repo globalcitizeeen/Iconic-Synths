@@ -318,8 +318,8 @@ function surfacePattern(type){
    B  domes    small round bumps (moulded plastic grain, leather pebbles, velvet tufts)
    A  creases  sharp folds at several sizes (crinkled foil, rust scale) */
 let DETAIL = null;
-function detailData(){
-  if (DETAIL) return DETAIL;
+function detailData(){ return DETAIL || (DETAIL = detailCompute()); }
+function detailCompute(){
   const N = TS*TS, d = new Uint8Array(N*4);
   const grain = fbm(16, 16, 6, 301), s1 = vnoise(3, 640, 302), s2 = vnoise(1, 220, 303), s3 = vnoise(9, 1000, 304);
   const {F1} = worley(56, 305), dn = vnoise(40, 40, 306);
@@ -332,8 +332,23 @@ function detailData(){
     d[j+2] = 255*Math.min(1, dome*dome*(3 - 2*dome)*(.75 + .25*dn[i]));
     d[j+3] = 255*Math.pow(crease, .7);
   }
-  return DETAIL = d;
+  return d;
 }
+/* the micro-detail map is a tenth of a second of maths (several on a phone): a worker works it out while the model
+   downloads, so the main thread stays free for the opening title. Same functions and seeds, so the same map; if the
+   worker can't run or takes over 3 s, detailData() works it out here as before */
+const detailReady = new Promise(done => {
+  let w = null, url = null;
+  const finish = d => { if (d && !DETAIL) DETAIL = d; if (w) w.terminate(); if (url) URL.revokeObjectURL(url); w = url = null; done(); };
+  try {
+    const src = `const TS = ${TS};\n${[rng, vnoise, fbm, worley, detailCompute].join('\n')}\nconst d = detailCompute(); postMessage(d, [d.buffer]);`;
+    url = URL.createObjectURL(new Blob([src], {type: 'text/javascript'}));
+    w = new Worker(url);
+    w.onmessage = ev => finish(ev.data instanceof Uint8Array && ev.data.length === TS*TS*4 ? ev.data : null);
+    w.onerror = () => finish(null);
+    setTimeout(() => finish(null), 3000);
+  } catch { finish(null); }
+});
 function drawTerrazzo(c, hex){
   c.fillStyle = hex; c.fillRect(0,0,TS,TS);
   const r = rng(77), cols = [contrast(hex), '#c9542d', mix(hex,'#7d8a86',.6), tint(hex,.35)], wts = [.4,.18,.27,.15];
@@ -4677,6 +4692,7 @@ async function init3D(){
      - det:  micro detail projected from three sides (polish waves, moulded grain, velvet nap, foil creases)
      Both are true heights in centimetres, turned into normals with the real size of the surface, so the relief
      keeps its depth at any zoom and fades by itself when its features get smaller than a pixel (mipmaps). */
+  await detailReady;   // see detailReady: the page keeps drawing while it waits
   const detTex = new THREE.DataTexture(detailData(), TS, TS);
   Object.assign(detTex, {wrapS:THREE.RepeatWrapping, wrapT:THREE.RepeatWrapping, magFilter:THREE.LinearFilter,
     minFilter:THREE.LinearMipmapLinearFilter, generateMipmaps:true, anisotropy:maxAniso, needsUpdate:true});
@@ -5141,6 +5157,10 @@ if (fx.x > 0.0){
     showLoadError(t('err.model'), e);
     return null;
   }
+  // while the opening title is writing itself in, the heavy setup that follows (materials, textures, the first frame)
+  // waits for its last word to land, so it can't make the words stutter; it then runs while the title stands still.
+  // calmAt is unset until the title starts (and in the typography lab), and a wait over 2.5 s is not taken
+  { const calm = (INTRO.calmAt || 0) - performance.now(); if (calm > 0 && calm < 2500) await new Promise(r => setTimeout(r, calm)); }
   const root = gltf.scene.getObjectByName('ModelD') || gltf.scene;
   root.scale.setScalar(1); root.position.y = .4;
   synth.add(gltf.scene);
@@ -6266,9 +6286,11 @@ diffuseColor.rgb *= mix(1.0, 0.4, 1.0 - smoothstep(-0.02, 0.07, vSp.y));`)
     const p = powerPart; if (!p || ctl.sw.power) return;
     p.target = p.target ? 0 : 1; nudge(p); p.onToggle();
   }
-  let lastNow = performance.now();
+  // warm: the shaders are ready (see warmUp at the end of init3D); until then nothing is drawn, under the title card
+  let lastNow = performance.now(), warm = false;
   function loop(now){
     requestAnimationFrame(loop);
+    if (!warm){ lastNow = now; return; }
     const dt = Math.min(.05, Math.max(0, (now - lastNow)/1000)); lastNow = now;
     if (intro) stepIntro(now);
     stepParts(now);
@@ -6510,11 +6532,19 @@ diffuseColor.rgb *= mix(1.0, 0.4, 1.0 - smoothstep(-0.02, 0.07, vSp.y));`)
     const tex = (cv, rep) => { const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.anisotropy = maxAniso; return t; };
     const canvas = S => { const cv = document.createElement('canvas'); cv.width = cv.height = S; return [cv, cv.getContext('2d')]; };
     const rnd = (a, b) => a + Math.random()*(b - a);
+    /* el cuarto (hora dorada y noche) arranca oculto: sus texturas (tablas, revoque, listones, enchapados, fresno) se
+       pintan recién cuando hace falta, así no frenan la apertura (eran un quinto de segundo en una compu, casi un segundo
+       en un teléfono). later() guarda cada pintura; paintRoom() las hace todas antes del primer cuadro en que el cuarto se
+       ve, y mientras tanto se van haciendo de a una en los ratos libres después de la apertura. Hasta entonces ninguna
+       textura se subió a la placa (el cuarto no se dibujó), así que se suben ya pintadas */
+    const paintQ = [], later = f => { paintQ.push(f); };
+    const paintRoom = () => { while (paintQ.length) paintQ.shift()(); };
 
     /* ---------- materiales del cuarto ---------- */
     // tablas de roble: corren hacia la cámara, cada una con su tono, veta, uniones y una junta oscura
     const planks = (() => {
       const S = 1024, N = 8, w = S/N, [cv, c] = canvas(S), [bv, b] = canvas(S);
+      later(() => {
       b.fillStyle = '#808080'; b.fillRect(0, 0, S, S);
       for (let i = 0; i < N; i++){
         let y = -rnd(0, S);
@@ -6538,11 +6568,13 @@ diffuseColor.rgb *= mix(1.0, 0.4, 1.0 - smoothstep(-0.02, 0.07, vSp.y));`)
       const g = c.getImageData(0, 0, S, S), d = g.data;   // poro fino
       for (let i = 0; i < d.length; i += 4){ const n = (Math.random() - .5)*14; d[i] += n; d[i+1] += n; d[i+2] += n; }
       c.putImageData(g, 0, 0);
+      });
       const map = tex(cv, 900/96), bump = tex(bv, 900/96); map.colorSpace = THREE.SRGBColorSpace; return {map, bump};
     })();
     // revoque a la cal: manchas amplias y muy suaves, poro fino
     const plaster = (() => {
       const S = 1024, [cv, c] = canvas(S), [bv, b] = canvas(S);
+      later(() => {
       c.fillStyle = '#ffffff'; c.fillRect(0, 0, S, S); b.fillStyle = '#808080'; b.fillRect(0, 0, S, S);
       for (let i = 0; i < 260; i++){
         const x = rnd(0, S), y = rnd(0, S), r = rnd(30, 220), dk = Math.random() < .5;
@@ -6560,11 +6592,13 @@ diffuseColor.rgb *= mix(1.0, 0.4, 1.0 - smoothstep(-0.02, 0.07, vSp.y));`)
         for (let i = 0; i < d.length; i += 4){ const n = (Math.random() - .5)*k; d[i] += n; d[i+1] += n; d[i+2] += n; }
         ctx.putImageData(g, 0, 0);
       }
+      });
       const map = tex(cv, 900/220), bump = tex(bv, 900/220); map.colorSpace = THREE.SRGBColorSpace; return {map, bump};
     })();
     // listones acústicos de nogal (estudio de grabación de los 70)
     const slats = (() => {
       const S = 1024, N = 14, w = S/N, [cv, c] = canvas(S), [bv, b] = canvas(S);
+      later(() => {
       c.fillStyle = '#0b0705'; c.fillRect(0, 0, S, S); b.fillStyle = '#000'; b.fillRect(0, 0, S, S);
       for (let i = 0; i < N; i++){
         const x = i*w + w*.14, ww = w*.72;
@@ -6579,14 +6613,17 @@ diffuseColor.rgb *= mix(1.0, 0.4, 1.0 - smoothstep(-0.02, 0.07, vSp.y));`)
         const g = b.createLinearGradient(x, 0, x + ww, 0); g.addColorStop(0, '#9a9a9a'); g.addColorStop(.5, '#ffffff'); g.addColorStop(1, '#9a9a9a');
         b.fillStyle = g; b.fillRect(x, 0, ww, S);
       }
+      });
       const map = tex(cv, 1), bump = tex(bv, 1); map.repeat.set(900/80, 450/80); bump.repeat.copy(map.repeat); map.colorSpace = THREE.SRGBColorSpace; return {map, bump};
     })();
     // alfombra de lana oscura para la noche
     const carpet = (() => {
       const S = 512, [cv, c] = canvas(S);
+      later(() => {
       const g = c.createImageData(S, S), d = g.data;
       for (let i = 0; i < d.length; i += 4){ const n = 90 + (Math.random() - .5)*70; d[i] = n; d[i+1] = n; d[i+2] = n; d[i+3] = 255; }
       c.putImageData(g, 0, 0);
+      });
       const t = tex(cv, 900/30); return t;
     })();
     const fade = m => {   // el borde del cuarto se funde con la página, igual que el ciclorama
@@ -6604,6 +6641,15 @@ diffuseColor.rgb *= mix(1.0, 0.4, 1.0 - smoothstep(-0.02, 0.07, vSp.y));`)
       carpet:  fade(new THREE.MeshStandardMaterial({color:"#2f241e", bumpMap:carpet, bumpScale:2, roughness:1, envMapIntensity:.1, transparent:true, polygonOffset:true, polygonOffsetFactor:2, polygonOffsetUnits:2}))
     };
     const room = new THREE.Group(); room.visible = false; stage.add(room);
+    { const obr = scene.onBeforeRender; scene.onBeforeRender = (r, s, cam) => { if (room.visible && paintQ.length) paintRoom(); obr(r, s, cam); }; }
+    const paintIdle = () => {
+      if (!paintQ.length) return;
+      const now = performance.now();
+      if (intro || tween || down || grab || now - movedAt < 1500 || now < INTRO.at + 5000){ setTimeout(paintIdle, 700); return; }
+      paintQ.shift()();
+      if (window.requestIdleCallback) requestIdleCallback(paintIdle, {timeout: 3000}); else setTimeout(paintIdle, 250);
+    };
+    setTimeout(paintIdle, 3000);
     let holdRoom = false;   // de noche el cuarto no sigue a la cámara: el soporte y el sinte no se desalinean al girar
     { const obr = scene.onBeforeRender; scene.onBeforeRender = (r, s, cam) => { obr(r, s, cam); if (holdRoom && stage.rotation.y){ stage.rotation.y = 0; stage.updateMatrixWorld(true); } }; }
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), RM.oak); floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; floor.renderOrder = -3;
@@ -6616,6 +6662,7 @@ diffuseColor.rgb *= mix(1.0, 0.4, 1.0 - smoothstep(-0.02, 0.07, vSp.y));`)
        corte tangencial corriendo a lo largo; las puertas, con la veta vertical y una junta fina entre cada una */
     const veneer = (W, H, nCath, P = {}) => { P = Object.assign({base:"hsl(27 48% 43%)", dark:"80,36,10", light:"240,180,110", ink:"58,24,6", pore:"40,16,4"}, P);
       const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+      later(() => {
       c.fillStyle = P.base; c.fillRect(0, 0, W, H);
       for (let i = 0; i < 70; i++){   // franjas largas de tono, a favor de la veta
         const y = rnd(0, H), h = rnd(3, H*.22), g = c.createLinearGradient(0, y - h, 0, y + h);
@@ -6644,6 +6691,7 @@ diffuseColor.rgb *= mix(1.0, 0.4, 1.0 - smoothstep(-0.02, 0.07, vSp.y));`)
       c.putImageData(g, 0, 0);
       c.fillStyle = `rgba(${P.pore},.28)`;
       for (let i = 0; i < W*H/220; i++) c.fillRect(rnd(0, W), rnd(0, H), rnd(2, 7), .8);
+      });
       return cv;
     };
     const table = (() => {
@@ -6658,10 +6706,12 @@ diffuseColor.rgb *= mix(1.0, 0.4, 1.0 - smoothstep(-0.02, 0.07, vSp.y));`)
       const h = -TABLE.floorY - TABLE.thick, inset = 3;
       const door = (() => {
         const src = veneer(1024, 768, 2), cv = document.createElement('canvas'); cv.width = 768; cv.height = 1024; const c = cv.getContext('2d');
+        later(() => {
         c.translate(384, 512); c.rotate(Math.PI/2); c.drawImage(src, -512, -384); c.setTransform(1, 0, 0, 1, 0, 0);
         c.fillStyle = 'rgba(20,8,2,.92)'; c.fillRect(0, 0, 5, 1024);   // junta entre puertas
         const g = c.createLinearGradient(0, 0, 0, 1024); g.addColorStop(0, 'rgba(0,0,0,.18)'); g.addColorStop(.06, 'rgba(0,0,0,0)');
         c.fillStyle = g; c.fillRect(0, 0, 768, 1024);   // la sombra de la tapa sobre el frente
+        });
         return cv;
       })();
       const body = fade(new THREE.MeshPhysicalMaterial({map:mk(door, 4, 1, true), bumpMap:mk(door, 4, 1), bumpScale:.12, color:'#cfb59c', roughness:.6, specularIntensity:.45, specularColor:new THREE.Color('#ffe0bc'), envMapIntensity:.22, transparent:true}));
@@ -6693,6 +6743,7 @@ diffuseColor.rgb *= mix(1.0, 0.4, 1.0 - smoothstep(-0.02, 0.07, vSp.y));`)
          apenas grisáceo, sin naranja */
       const ash = (W, H, cmW, cmH, vertical, seed) => {
         const [cv, c] = cnv(W, H), [bv, b] = cnv(W, H);
+        later(() => {
         const img = c.createImageData(W, H), bimg = b.createImageData(W, H), d = img.data, e = bimg.data;
         const hsh = (i, j) => { let h = (i*374761393 + j*668265263 + seed*1442695041) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
         const vn = (x, y) => { const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, u = fx*fx*(3 - 2*fx), v = fy*fy*(3 - 2*fy);
@@ -6720,6 +6771,7 @@ diffuseColor.rgb *= mix(1.0, 0.4, 1.0 - smoothstep(-0.02, 0.07, vSp.y));`)
         }
         c.putImageData(img, 0, 0); b.putImageData(bimg, 0, 0);
         if (vertical){ c.fillStyle = 'rgba(70,52,32,.8)'; c.fillRect(0, 0, 3, H); b.fillStyle = '#000'; b.fillRect(0, 0, 3, H); topShade(c, W, H); }   // junta entre puertas
+        });
         return [cv, bv];
       };
       const [aT, aTb] = ash(2048, 448, TABLE.width, depth, false, 11), [aD, aDb] = ash(768, 1024, (TABLE.width - 6)/4, -TABLE.floorY - TABLE.thick, true, 23);
@@ -7305,6 +7357,12 @@ for (const foot of tips){
   setTexture(cfg.texture);
   setName('');   // the name board's badge carries no lettering
   els.loading.hidden = true; els.viewTools.hidden = false;
+  // the shaders are compiled in parallel (KHR_parallel_shader_compile) before the first frame, instead of all at once
+  // inside it: that first frame used to hold the page a quarter of a second (more on a phone) while the title came in.
+  // The title card covers the view meanwhile. Without compileAsync, or if it fails or hangs, the first frame compiles
+  // them as before
+  Promise.race([renderer.compileAsync ? renderer.compileAsync(scene, camera).catch(() => {}) : null, new Promise(r => setTimeout(r, 4000))])
+    .then(() => { warm = true; dirty = true; renderer.shadowMap.needsUpdate = true; });
   startIntro();
   // if the title is skipped before its time, start the flight right away
   INTRO.onEnd = () => { if (intro && intro.st > performance.now()) intro.st = performance.now(); };
