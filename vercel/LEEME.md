@@ -47,6 +47,17 @@ Como el dominio está en la misma cuenta de Vercel, el certificado (https) y el 
 
 Cada subida publica lo que haya en `sitio/` en ese momento: arma el sitio solo cuando el configurador esté listo para publicarse.
 
+## Carga rápida (lo hace el armado solo)
+
+`taller-model-d.html` sigue siendo un solo archivo, que funciona también como artifact. Al final del armado, `vercel/optimizar-sitio.rb` cambia solo lo que se publica en `sitio/`:
+
+- **Modelo:** `model-d.json` pasa a `model-d.<hash>.glb`, comprimido con meshopt **sin pérdida** (`vercel/modelo-glb.mjs`, con Node; el codificador de meshoptimizer, MIT, está copiado en `vercel/lib/`). Los vértices, normales e índices quedan idénticos: el script lo comprueba al terminar y corta si algo no coincide.
+- **JS del visor:** es igual en las 11 páginas, así que sale a `assets/app.<hash>.js`. Se baja una sola vez para todos los idiomas, y el navegador guarda el código compilado para la próxima visita.
+- **Ciudades del campo «Ciudad»:** salen a `assets/cities.<hash>.json` (180 KB que antes iban en cada página). Se piden unos segundos después de cargar, o al usar el campo si eso pasa antes.
+- **Caché:** `vercel.json` les da caché de un año. El hash cambia con el contenido, así que nunca se sirve una versión vieja.
+
+Si un cambio en el configurador hace que algún reemplazo no encuentre su texto, el armado avisa y corta, igual que `armar-seo.rb`. Necesita Node además de Ruby.
+
 ## Buscadores y asistentes de IA
 
 `vercel/armar-sitio.sh` llama a `vercel/seo/armar-seo.rb`, que arma desde `taller-model-d.html`:
