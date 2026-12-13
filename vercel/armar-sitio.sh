@@ -27,6 +27,10 @@ cp vercel/seo/img/apple-touch-icon.png "$out/"
 # las páginas y los archivos para buscadores (si el configurador cambió de forma que no los puede armar, avisa y corta)
 ruby vercel/seo/armar-seo.rb "$SITIO_URL"
 
+# para producción: el modelo en .glb comprimido sin pérdida y el JS del visor y las ciudades en assets/ con hash,
+# con caché de un año (la fuente sigue siendo un solo archivo; ver vercel/optimizar-sitio.rb)
+ruby vercel/optimizar-sitio.rb
+
 if grep -qF "const SUPABASE = {url: ''" "$src"; then
   echo "Ojo: const SUPABASE está vacío. Publicado así, la galería no guarda versiones (ver supabase/LEEME.md)."
 fi

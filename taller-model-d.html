@@ -658,6 +658,12 @@ html[data-tipo="d"] .intro-sub{font-family:"Space Grotesk",var(--sans);font-styl
 .tipo-lab button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
 .tipo-lab .cap{font-size:12px;color:var(--faint)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.intro-inner,.intro-sub .w{opacity:1;transform:none;filter:none}}
+/* touch screens: a lighter frost, since the 3D under it redraws on every frame and the blur is redone with it */
+@media (pointer:coarse){
+.glass{backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4)}
+.pop.glass,.save-pop{backdrop-filter:blur(20px) saturate(1.7);-webkit-backdrop-filter:blur(20px) saturate(1.7)}
+.v-close{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+}
 </style>
 
 
@@ -5964,10 +5970,15 @@ function wakeOrbs(){
 }
 function trickleOrbs(){
   if (orbsLive) return;
-  const idle = window.requestIdleCallback ? f => requestIdleCallback(f, {timeout: 1500}) : f => setTimeout(() => f({timeRemaining: () => 0}), 80);
+  // one thumbnail costs 40-300 ms (several times that on a phone): never while the 3D is moving (the opening flight, an
+  // orbit, a drag on the keys), so it can't eat its frames. Opening the panel still paints them all at once (wakeOrbs)
+  const busy = () => view3d && view3d.busy && view3d.busy();
+  if (busy()){ setTimeout(trickleOrbs, 600); return; }
+  const idle = window.requestIdleCallback ? f => requestIdleCallback(f, {timeout: 4000}) : f => setTimeout(() => f({timeRemaining: () => 0}), 120);
   idle(d => {
     do {
       if (orbsLive) return;
+      if (busy()) break;
       const s = [...els.textures.querySelectorAll('[data-m]')].find(b => !b.querySelector('canvas').dataset.ok);
       const p = s ? null : els.finish.querySelector('[data-pat]:not([data-drawn])');
       if (!s && !p){ orbsLive = true; return; }
@@ -5996,9 +6007,13 @@ function drawTextureUI(){
   els.inks.hidden = isOwn(T.k);   // the ink only recolors the one-color prints; the others (stickers, graffiti, Delft…) keep theirs
   drawBarFinish();
 }
+// the prints' lettering fonts (graffiti, posters, stickers): asked for once the page has loaded and the browser is idle,
+// so they don't compete with three.js and the model for the network during the opening, nor redraw the print mid-flight
 if (document.fonts && document.fonts.load){
-  Promise.all(['48px "Sedgwick Ave Display"', '48px "Permanent Marker"', '700 48px "Archivo"', '600 48px "Inter Tight"', 'italic 48px "Instrument Serif"'].map(f => document.fonts.load(f)))
+  const loadPrintFonts = () => Promise.all(['48px "Sedgwick Ave Display"', '48px "Permanent Marker"', '700 48px "Archivo"', '600 48px "Inter Tight"', 'italic 48px "Instrument Serif"'].map(f => document.fonts.load(f)))
     .then(() => { patCache.clear(); textureChanged(); }).catch(() => {});
+  const whenIdle = f => window.requestIdleCallback ? requestIdleCallback(f, {timeout: 4000}) : setTimeout(f, 1500);
+  if (document.readyState === 'complete') whenIdle(loadPrintFonts); else addEventListener('load', () => whenIdle(loadPrintFonts), {once: true});
 }
 let texRaf = 0;
 // draft: a quick tile while a slider that redraws the print (density, weight) is being dragged; the full one on release
@@ -6607,14 +6622,25 @@ async function init3D(){
   }
 
   const vp = els.viewport;
-  let dirty = true, tween = null;
-  const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  // dirty: the scene changed (shadow maps are drawn again). fxDirty: a frame is needed, but nothing that casts a
+  // shadow moved (the camera, grass in the wind, confetti, the sunlit dust), so the shadow maps are kept
+  let dirty = true, fxDirty = false, tween = null;
+  // no preserveDrawingBuffer: the gallery's picture is copied right after its own render (compose), and keeping the
+  // buffer costs on every frame on phones
+  const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  // full resolution at rest; while the view moves it drops to ~70% and comes back a moment after it stops (the loop)
+  const DPR_FULL = Math.min(devicePixelRatio || 1, 2), DPR_MOVE = Math.max(1, Math.round(DPR_FULL*70)/100);
+  let dprNow = DPR_FULL, movedAt = -1e9;
+  const sizeV = new THREE.Vector2();
+  renderer.setPixelRatio(DPR_FULL);
   renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = .95;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  // the shadow maps are drawn again only when something in the scene changes, never because the camera alone moved
+  // (the loop and scene.onBeforeRender ask for them)
+  renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
   vp.prepend(renderer.domElement);
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
 
@@ -6715,8 +6741,10 @@ async function init3D(){
   })();
   // floor reflection: a real mirror render of the synth (so it follows finishes, the folding panel and played keys),
   // softened and faded with distance from the instrument's footprint
+  // half the size on touch screens: it is blurred anyway, and the blur keeps its width (uTexel stays 1/1024)
+  const MIRROR_RES = matchMedia('(pointer: coarse)').matches ? 512 : 1024;
   const mirror = new Reflector(new THREE.PlaneGeometry(900, 900), {
-    textureWidth: 1024, textureHeight: 1024, clipBias: .003,
+    textureWidth: MIRROR_RES, textureHeight: MIRROR_RES, clipBias: .003,
     shader: {
       name: 'FloorReflection',
       uniforms: {color:{value:null}, tDiffuse:{value:null}, textureMatrix:{value:null}, uStrength:{value:.13}, uBox:{value:new THREE.Vector4(0, 0, 45, 25)}, uFade:{value:12}, uTexel:{value:new THREE.Vector2(1/1024, 1/1024)}},
@@ -6753,10 +6781,23 @@ async function init3D(){
   // keep the backdrop facing the camera, whatever the orbit; in golden hour the room holds still instead, since the
   // sun comes in through a fixed window
   let moodK = 0;
+  let stageYWas = NaN;
   scene.onBeforeRender = (r, s, cam) => {
-    if (!stage.visible) return;
+    if (!stage.visible) return;   // (the mirror's pass: its shadow maps are the main pass's)
+    // runs before the shadow maps are drawn: a light that is off keeps its old map instead of drawing a new one, and
+    // one that comes on draws it
+    s.traverseVisible(o => {
+      if (!o.isLight || !o.castShadow) return;
+      const on = o.intensity > 0; if (on && !o.shadow.autoUpdate) r.shadowMap.needsUpdate = true; o.shadow.autoUpdate = on;
+    });
     stage.rotation.y = Math.atan2(cam.position.x - controls.target.x, cam.position.z - controls.target.z) * (1 - moodK);
     stage.updateMatrixWorld(true);
+    // the backdrop turned with the camera: if it carries anything that casts a shadow (a room's props), draw them again
+    if (!(Math.abs(stage.rotation.y - stageYWas) < 1e-6)){
+      stageYWas = stage.rotation.y;
+      let casts = false; stage.traverseVisible(o => { if (o.castShadow) casts = true; });
+      if (casts) r.shadowMap.needsUpdate = true;
+    }
   };
   // the backdrop follows the page's light or dark theme; pictures for the gallery always use the light one
   const darkQ = matchMedia('(prefers-color-scheme: dark)');
@@ -6891,7 +6932,7 @@ async function init3D(){
     if (moodK > 0){   // the dust keeps drifting
       dust.material.uniforms.uTime.value = now/1000;
       dust.material.uniforms.uScale.value = renderer.domElement.height / (2*Math.tan(camera.fov*Math.PI/360));
-      dirty = true;
+      fxDirty = true;
     }
   }
 
@@ -8589,7 +8630,7 @@ diffuseColor.rgb *= mix(1.0, 0.4, 1.0 - smoothstep(-0.02, 0.07, vSp.y));`)
     const e = k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3)/2;   // ease in-out
     const R = I.R0 + (I.R1 - I.R0)*e, az = I.az0 + (I.az1 - I.az0)*e, el = I.el0 + (I.el1 - I.el0)*e;
     camera.position.set(I.t1.x + R*Math.cos(el)*Math.sin(az), I.t1.y + R*Math.sin(el), I.t1.z + R*Math.cos(el)*Math.cos(az));
-    controls.target.copy(I.t1); dirty = true;
+    controls.target.copy(I.t1); fxDirty = true;
     if (k >= 1){ intro = null; landedAt = now; }
   }
   // touching the view during the flight hands control over right away
@@ -8671,6 +8712,7 @@ diffuseColor.rgb *= mix(1.0, 0.4, 1.0 - smoothstep(-0.02, 0.07, vSp.y));`)
       mats.lamp.emissiveIntensity = lampLvl * lampGain * (warming ? .7 + .3*Math.random() : 1);
       dirty = true;
     }
+    const shadowsStale = dirty;   // what follows moves only the camera or things that cast no shadow
     if (tween){
       const k = Math.min(1, (now - tween.st)/650), e = 1 - Math.pow(1-k, 3);
       camera.position.lerpVectors(tween.p0, tween.p1, e); controls.target.lerpVectors(tween.t0, tween.t1, e);
@@ -8678,10 +8720,18 @@ diffuseColor.rgb *= mix(1.0, 0.4, 1.0 - smoothstep(-0.02, 0.07, vSp.y));`)
     }
     stepZoom();
     // the confetti burst, until the last bit has landed
-    if (confettiOn && confetti && confetti.live){ confetti.step(now); dirty = true; }
+    if (confettiOn && confetti && confetti.live){ confetti.step(now); fxDirty = true; }
     // the grass keeps moving in the wind (about 30 frames a second, and not at all with reduced motion)
-    if (((grassOn && bladesBuilt) || (furOn && furBuilt)) && !reduced && now - windAt > 32){ windAt = now; windT.value = now/1000; if (grassOn) stepBugs(now); dirty = true; }
-    if (controls.update() || dirty){ renderer.render(scene, camera); dirty = false; }
+    if (((grassOn && bladesBuilt) || (furOn && furBuilt)) && !reduced && now - windAt > 32){ windAt = now; windT.value = now/1000; if (grassOn) stepBugs(now); fxDirty = true; }
+    const moved = controls.update();
+    // a lower resolution while the view moves (orbit, its easing out, a flight, a zoom); full again 250 ms after it stops
+    if (moved || tween || zoomPend || intro) movedAt = now;
+    const dpr = now - movedAt < 250 ? DPR_MOVE : DPR_FULL;
+    if (dpr !== dprNow){ dprNow = dpr; renderer.getSize(sizeV); renderer.setPixelRatio(dpr); renderer.setSize(sizeV.x, sizeV.y, false); fxDirty = true; }
+    if (moved || dirty || fxDirty){
+      if (shadowsStale) renderer.shadowMap.needsUpdate = true;
+      renderer.render(scene, camera); dirty = fxDirty = false;
+    }
   }
   requestAnimationFrame(loop);
   function goView(k){
@@ -8858,7 +8908,7 @@ diffuseColor.rgb *= mix(1.0, 0.4, 1.0 - smoothstep(-0.02, 0.07, vSp.y));`)
     renderer.setPixelRatio(1); renderer.setSize(w, h, false); camera.aspect = w/h; fitFov(); setStage(false);
     if (view){ camera.position.set(...VIEWS[view].p); camera.lookAt(new THREE.Vector3(...VIEWS[view].t)); } else camera.lookAt(ct);
     camera.updateProjectionMatrix();
-    renderer.render(scene, camera);
+    renderer.shadowMap.needsUpdate = true; renderer.render(scene, camera);
     const out = document.createElement('canvas'); out.width = w; out.height = h;
     const x = out.getContext('2d'), g = x.createLinearGradient(0,0,0,h);
     g.addColorStop(0,'#f7f7f8'); g.addColorStop(1,'#ececef'); x.fillStyle = g; x.fillRect(0,0,w,h);
@@ -8870,7 +8920,7 @@ diffuseColor.rgb *= mix(1.0, 0.4, 1.0 - smoothstep(-0.02, 0.07, vSp.y));`)
     if (angWas !== angShot) setAngle(angWas);
     ESCENAS.reapply();
     camera.position.copy(cp); controls.target.copy(ct); camera.updateProjectionMatrix(); controls.update();
-    renderer.render(scene, camera);
+    renderer.shadowMap.needsUpdate = true; renderer.render(scene, camera);
     return out;
   }
 
@@ -9661,7 +9711,7 @@ for (const foot of tips){
     // el polvo de la lámpara sigue flotando de noche
     let windAt = 0;
     (function tick(now){ requestAnimationFrame(tick);
-      if (state.scene === "dorada" && state.prop && !reduced && now - windAt > 33){ windAt = now; breeze.draw(now/1000); dirty = true; }
+      if (state.scene === "dorada" && state.prop && !reduced && now - windAt > 33){ windAt = now; breeze.draw(now/1000); fxDirty = true; }
     })(0);
 
     function ui(){}
@@ -9689,6 +9739,8 @@ for (const foot of tips){
   // if the title is skipped before its time, start the flight right away
   INTRO.onEnd = () => { if (intro && intro.st > performance.now()) intro.st = performance.now(); };
   return {
+    // the view is animating or in someone's hands (or was a moment ago): heavy side work should wait
+    busy: () => !!intro || !!tween || !!down || !!grab || performance.now() - movedAt < 1500,
     apply(list){ list.forEach(z => applyZone(z)); dirty = true; },
     setAngle, setName, goView, compose, setMood,
     setTexture(T){ setTexture(T); patU.ink.value.set(inkFor(T, cfg.colors.cheeks)); },
