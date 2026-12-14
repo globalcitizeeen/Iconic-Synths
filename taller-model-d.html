@@ -2866,7 +2866,15 @@ function worleyXY(gx, gy, seed, wx, wy, amp = 0){
   }
   return {F1, F2};
 }
-const TRIALF = {};
+const TRIALF = {}, trialAsk = {}, trialSettled = new Set();
+// the same fields from a worker (see traceInWorker); a sphere in the Material panel waits for its own
+function trialFieldsAsync(type){
+  return trialAsk[type] || (trialAsk[type] = (TRIALF[type] ? Promise.resolve(null)
+    : traceInWorker(`const TS = ${TS};\nconst sstep = ${sstep};\nconst TRIALF = {};\n${[rng, vnoise, fbm, worley, worleyXY, trialFields].join('\n')}\nconst out = trialFields(${JSON.stringify(type)});`,
+        f => f && f.H instanceof Float32Array && f.H.length === TS*TS && f.a.length === TS*TS))
+    .then(f => { if (f && !TRIALF[type]) TRIALF[type] = f; trialSettled.add(type); }));
+}
+const trialWaits = m => TRIAL_MAPPED.has(m) && !TRIALF[m] && !trialSettled.has(m);
 function trialFields(type){
   if (TRIALF[type]) return TRIALF[type];
   const N = TS*TS, f = {H:new Float32Array(N), R:new Float32Array(N), M:new Float32Array(N), a:new Float32Array(N), b:new Float32Array(N), c:new Float32Array(N), d:new Float32Array(N)};
@@ -3432,16 +3440,17 @@ function patDefaults(k){
 function patternTile(t, lo = false){
   const P = PAT_NEW[t.k];
   if (!P) return legacyTile({...t, separacion: 100 - (t.densidad ?? 50)});
-  // the ones drawn pixel by pixel (putImageData ignores the scale) are always drawn whole; they are quick
-  const S = P.size, px = lo && !P.pixels ? Math.min(512, S) : S, key = `${t.k}|${t.densidad}|${t.grosor}|${px}`;
+  // the ones drawn pixel by pixel (putImageData ignores the scale) are drawn straight at the size asked: those marked
+  // lores draw the same picture at any size, so their draft is 512 too (16 times fewer pixels); the rest always whole
+  const S = P.size, px = lo && (!P.pixels || P.lores) ? Math.min(512, S) : S, key = `${t.k}|${t.densidad}|${t.grosor}|${px}`;
   if (patCache.has(key)) return patCache.get(key);
   if (lo){ const full = patCache.get(`${t.k}|${t.densidad}|${t.grosor}|${S}`); if (full) return full; }
   const cv = document.createElement('canvas'), hv = document.createElement('canvas'); cv.width = cv.height = hv.width = hv.height = px;
   const c = cv.getContext('2d'), h = hv.getContext('2d');
   h.fillStyle = '#000'; h.fillRect(0, 0, px, px);
-  c.scale(px/S, px/S); h.scale(px/S, px/S);
+  if (!P.pixels){ c.scale(px/S, px/S); h.scale(px/S, px/S); }
   c.lineCap = h.lineCap = 'round'; c.lineJoin = h.lineJoin = 'round';
-  try { P.draw(c, h, S, t); } catch (e){ console.error('pattern ' + t.k, e); }
+  try { P.draw(c, h, P.pixels ? px : S, t); } catch (e){ console.error('pattern ' + t.k, e); }
   cv.hmap = hv;
   if (patCache.size > 60) patCache.clear();
   patCache.set(key, cv);
@@ -4072,8 +4081,39 @@ PAT_NEW.delft = {
     }
   }
 };
-// drawn pixel by pixel
+// drawn pixel by pixel, the same picture at any size (lores: their drafts are drawn at 512)
 PAT_NEW.opart.pixels = PAT_NEW.suminagashi.pixels = true;
+PAT_NEW.opart.lores = PAT_NEW.suminagashi.lores = true;
+// Some fields depend on nothing the visitor picks and take up to a second on a phone: the Suminagashi water and the
+// cells of the mapped materials (char, concrete, copper). Workers trace them once the page is idle (their thumbnails
+// ask for them), one at a time, so they never hold up the page. Each worker is built from the functions' own source,
+// like detailReady. If a field is needed before its worker is done (the print or the material chosen on the 3D, a
+// shared design), the page traces it itself, as before.
+let workQ = Promise.resolve();
+function traceInWorker(src, ok){
+  const run = () => new Promise(done => {
+    let w = null, url = null, end = false;
+    const finish = v => { if (end) return; end = true; if (w) w.terminate(); if (url) URL.revokeObjectURL(url); done(v); };
+    try {
+      url = URL.createObjectURL(new Blob([src + '\npostMessage(out, Object.values(out).filter(v => ArrayBuffer.isView(v)).map(v => v.buffer));'], {type: 'text/javascript'}));
+      w = new Worker(url);
+      w.onmessage = ev => finish(ok(ev.data) ? ev.data : null);
+      w.onerror = () => finish(null);
+      setTimeout(() => finish(null), 20000);
+    } catch { finish(null); }
+  });
+  const job = workQ.then(run);
+  workQ = job;
+  return job;
+}
+let sumiAsk = null, sumiSettled = false;
+function sumiFieldAsync(){
+  const E = PAT_NEW.suminagashi;
+  return sumiAsk || (sumiAsk = (E._f ? Promise.resolve(null)
+    : traceInWorker(`${[rng, pb_sumiField].join('\n')}\nconst out = pb_sumiField();`, f => f && f.ID instanceof Int8Array && f.ID.length === f.n*f.n && f.SV.length === f.n*f.n))
+    .then(f => { if (f && !E._f) E._f = f; sumiSettled = true; }));
+}
+const sumiWaits = () => !PAT_NEW.suminagashi._f && !sumiSettled;
 /* ---- printed interventions A ---- */
 /* ---- printed interventions A (Pintura gestual, Wildstyle, Sticker bomb, Décollage, Puntillismo) ---- */
 /* ================= new printed patterns, part A: pollock, grafiti, stickers, decollage, puntillismo =================
@@ -5141,9 +5181,10 @@ function pc_seriShapes(layer, dens){
   return T;
 }
 PAT_NEW.serigrafia = {
-  size: 2048, own: true, medium: 'tinta', escala: [25, 80, 50], densidad: 50, grosor: 45, angulo: true, pixels: true,
+  size: 2048, own: true, medium: 'tinta', escala: [25, 80, 50], densidad: 50, grosor: 45, angulo: true, pixels: true, lores: true,
   draw(c, h, S, t){
-    const Q = 512, q = Q/S, cell = lerp(11, 28, t.grosor/100);
+    // sizes are in pixels of the full 2048 tile; u2 scales them for the 512 draft
+    const u2 = S/2048, Q = 512, q = Q/S, cell = lerp(11, 28, t.grosor/100)*u2;
     // uneven ink: the squeegee leaves some passes thinner
     const nz = (() => { const r = pc_rng(733), G = 16, g = new Float32Array(G*G); for (let i = 0; i < g.length; i++) g[i] = r();
       return (x, y) => { const fx = x/S*G, fy = y/S*G, x0 = Math.floor(fx), y0 = Math.floor(fy), tx = fx - x0, ty = fy - y0, sx = tx*tx*(3 - 2*tx), sy = ty*ty*(3 - 2*ty);
@@ -5151,7 +5192,7 @@ PAT_NEW.serigrafia = {
         return (a + (b - a)*sx) + ((cc + (d - cc)*sx) - (a + (b - a)*sx))*sy; }; })();
     const L = pc_INKS.map((ink, li) => {
       const [a, b] = ink.a, LL = a*a + b*b, K = Math.max(1, Math.round(S/(cell*Math.sqrt(LL)))), u = S/(K*LL);
-      return {ink: rgb(ink.c).map(v => v/255), a, b, K, u, T: pc_seriShapes(li, t.densidad), ox: ink.off[0], oy: ink.off[1], rmax: S/(K*Math.sqrt(LL))*.5*1.08};
+      return {ink: rgb(ink.c).map(v => v/255), a, b, K, u, T: pc_seriShapes(li, t.densidad), ox: ink.off[0]*u2, oy: ink.off[1]*u2, rmax: S/(K*Math.sqrt(LL))*.5*1.08};
     });
     // each screen stamps its dots into its own coverage layer: every lattice point whose centre falls in the tile, once,
     // a disc sized by how much ink its spot asks for (antialiased, wrapped at the edges)
@@ -5190,10 +5231,11 @@ PAT_NEW.serigrafia = {
       D[j] = 255*Math.min(1, Math.max(0, (mr - keep)/A)); D[j + 1] = 255*Math.min(1, Math.max(0, (mg - keep)/A)); D[j + 2] = 255*Math.min(1, Math.max(0, (mb - keep)/A)); D[j + 3] = 255*A;
     }
     // specks of stray ink and a few hairs of dust in the screen
-    const r = pc_rng(5501);
+    // (as faint in the 512 draft as a speck of the full tile looks once shrunk to it)
+    const r = pc_rng(5501), sa = Math.round(200*Math.min(1, u2*u2));
     for (let k = 0; k < 900; k++){
       const l = L[Math.floor(r()*L.length)], x = Math.floor(r()*S), y = Math.floor(r()*S), s2 = r() < .9 ? 1 : 2;
-      for (let dy = 0; dy < s2; dy++) for (let dx = 0; dx < s2; dx++){ const j = 4*(((y + dy) % S)*S + ((x + dx) % S)); D[j] = 255*l.ink[0]; D[j + 1] = 255*l.ink[1]; D[j + 2] = 255*l.ink[2]; D[j + 3] = 200; }
+      for (let dy = 0; dy < s2; dy++) for (let dx = 0; dx < s2; dx++){ const j = 4*(((y + dy) % S)*S + ((x + dx) % S)); D[j] = 255*l.ink[0]; D[j + 1] = 255*l.ink[1]; D[j + 2] = 255*l.ink[2]; D[j + 3] = sa; }
     }
     c.putImageData(img, 0, 0);
   }
@@ -5328,7 +5370,7 @@ function pd_event(c, ev, X, Y, lw, sp, SERIF){
    curved sweeps, or a flat field. About half the surface is marked, at full contrast, so the volume breaks up.
    densidad = how many wedges, grosor = how wide the stripes. Drawn pixel by pixel (edges antialiased). */
 PAT_NEW.dazzle = {
-  size: 2048, own: false, medium: 'pintura', escala: [30, 110, 62], densidad: 35, grosor: 50, angulo: true, pixels: true,
+  size: 2048, own: false, medium: 'pintura', escala: [30, 110, 62], densidad: 35, grosor: 50, angulo: true, pixels: true, lores: true,
   draw(c, h, S, t){
     const r = pd_rng(1917), MAXC = 16, seeds = [];
     for (let i = 0; i < MAXC; i++){
@@ -5337,7 +5379,7 @@ PAT_NEW.dazzle = {
       seeds.push({x: r()*S, y: r()*S, ang, type, per: .6 + 1.1*r(), duty: .42 + .18*r(), ph: r(), zA: .15 + .35*r(), zP: 1.5 + 3*r(),
         va: r()*6.283, vr: .55 + .4*r(), k: 7 + Math.floor(r()*10), solid: r() < .5 ? 1 : 0, cr: 1.2 + 2*r()});
     }
-    const n = Math.round(lerp(5, MAXC, t.densidad/100)), P0 = lerp(34, 150, t.grosor/100);
+    const n = Math.round(lerp(5, MAXC, t.densidad/100)), P0 = lerp(34, 150, t.grosor/100)*S/2048;   // px of the 2048 tile
     // per wedge, worked out once: its direction, stripe period and vanishing point
     for (const sd of seeds){ sd.ca = Math.cos(sd.ang); sd.sa = Math.sin(sd.ang); sd.P = P0*sd.per; sd.fx = Math.cos(sd.va)*sd.vr*S; sd.fy = Math.sin(sd.va)*sd.vr*S; sd.zw = sd.P*sd.zP; sd.k4 = sd.k*4/6.283; sd.cp = sd.P*sd.cr; }
     const img = c.createImageData(S, S), D = img.data, half = S/2;
@@ -5963,7 +6005,7 @@ function renderEditor(){
   paintCustom(cur, !hit);
   // material: one sphere per material, tinted with the case color and lit with the current texture
   els.textures.innerHTML = MATERIALS.map(m => `<button type="button" class="tex" data-m="${m.k}" aria-pressed="${cfg.material===m.k}"><canvas width="144" height="144"></canvas><span>${m.n}</span></button>`).join('');
-  if (orbsLive) els.textures.querySelectorAll('[data-m]').forEach(paintSphere);
+  if (liveM) els.textures.querySelectorAll('[data-m]').forEach(paintSphere);
   $('#matOriginal').setAttribute('aria-pressed', String(cfg.material === 'madera'));
   // texture: one circle per pattern, drawn dark on light so the pattern itself is what reads ("ninguna" is the title's button)
   els.finish.innerHTML = PATTERNS.filter(p => p.k !== 'ninguna').map(p => `<button type="button" class="tex" data-pat="${p.k}" aria-pressed="${cfg.texture.k===p.k}"><canvas width="144" height="144"></canvas><span>${p.n}</span></button>`).join('');
@@ -5976,37 +6018,57 @@ function renderEditor(){
 // The material spheres and print circles of the Material and Textura panels take over a second to draw (several on
 // a phone), so they do not hold up the start: the 3D loads first, then they are drawn one by one while the page is
 // idle, or all at once if one of those panels opens before that
-let orbsLive = false;
-function paintSphere(b){ const cv = b.querySelector('canvas'); drawSphere(cv, b.dataset.m, caseColor()); cv.dataset.ok = '1'; }
+// liveM, liveP: the spheres (Material) and the prints (Textura) are all painted and follow every change from now on
+let liveM = false, liveP = false;
+function paintSphere(b){
+  if (trialWaits(b.dataset.m)){ trialFieldsAsync(b.dataset.m).then(() => paintSphere(b)); return; }
+  const cv = b.querySelector('canvas'); drawSphere(cv, b.dataset.m, caseColor()); cv.dataset.ok = '1';
+}
 // each circle shows its print at its own curated settings; the chosen one follows the sliders
 function paintPrint(b){
+  if (b.dataset.pat === 'suminagashi' && sumiWaits()){ sumiFieldAsync().then(() => paintPrint(b)); return; }
   const T = cfg.texture, ink = T.tinta === 'auto' ? '#151515' : T.tinta, k = b.dataset.pat, on = T.k === k;
   const t0 = on ? {...T, intensidad:100} : {...TEX_DEF, ...patDefaults(k), tinta:T.tinta};
   if (!on && b.dataset.drawn === t0.tinta) return;
   b.dataset.drawn = on ? '' : t0.tinta;
   drawPatternOrb(b.querySelector('canvas'), t0, '#e4e4e7', ink);
 }
-function wakeOrbs(){
-  if (orbsLive) return;
-  orbsLive = true;
-  els.textures.querySelectorAll('[data-m]').forEach(b => { if (!b.querySelector('canvas').dataset.ok) paintSphere(b); });
-  els.finish.querySelectorAll('[data-pat]').forEach(paintPrint);
+// opening a panel paints its own thumbnails right away (the other panel's keep trickling in), a few per frame so
+// the page never freezes while they come in
+function paintSoon(list, paint){
+  const step = () => { const t0 = performance.now(); while (list.length && performance.now() - t0 < 30) paint(list.shift()); if (list.length) setTimeout(step, 0); };
+  step();
+}
+function wakeOrbs(pop){
+  if (!liveM && pop.contains(els.textures)){
+    liveM = true;
+    paintSoon([...els.textures.querySelectorAll('[data-m]')].filter(b => !b.querySelector('canvas').dataset.ok), paintSphere);
+  }
+  if (!liveP && pop.contains(els.finish)){ liveP = true; paintSoon([...els.finish.querySelectorAll('[data-pat]')], paintPrint); }
 }
 function trickleOrbs(){
-  if (orbsLive) return;
+  if (liveM && liveP) return;
   // one thumbnail costs 40-300 ms (several times that on a phone): never while the 3D is moving (the opening flight, an
   // orbit, a drag on the keys), so it can't eat its frames. Opening the panel still paints them all at once (wakeOrbs)
   const busy = () => view3d && view3d.busy && view3d.busy();
   if (busy()){ setTimeout(trickleOrbs, 600); return; }
+  // the heavy fields go to their workers now; their thumbnails are painted once they are back
+  els.textures.querySelectorAll('[data-m]').forEach(b => { if (TRIAL_MAPPED.has(b.dataset.m)) trialFieldsAsync(b.dataset.m); });
+  sumiFieldAsync();
+  const waits = b => b.dataset.m ? trialWaits(b.dataset.m) : b.dataset.pat === 'suminagashi' && sumiWaits();
   const idle = window.requestIdleCallback ? f => requestIdleCallback(f, {timeout: 4000}) : f => setTimeout(() => f({timeRemaining: () => 0}), 120);
   idle(d => {
     do {
-      if (orbsLive) return;
+      if (liveM && liveP) return;
       if (busy()) break;
-      const s = [...els.textures.querySelectorAll('[data-m]')].find(b => !b.querySelector('canvas').dataset.ok);
-      const p = s ? null : els.finish.querySelector('[data-pat]:not([data-drawn])');
-      if (!s && !p){ orbsLive = true; return; }
-      if (s) paintSphere(s); else paintPrint(p);
+      const left = [...els.textures.querySelectorAll('[data-m]')].filter(b => !b.querySelector('canvas').dataset.ok)
+        .concat([...els.finish.querySelectorAll('[data-pat]:not([data-drawn])')]);
+      const next = left.find(b => !waits(b));
+      if (!next){
+        if (left.length){ Promise.race(left.map(b => b.dataset.m ? trialFieldsAsync(b.dataset.m) : sumiFieldAsync())).then(trickleOrbs); return; }
+        liveM = liveP = true; return;
+      }
+      if (next.dataset.m) paintSphere(next); else paintPrint(next);
     } while (d.timeRemaining() > 12);
     trickleOrbs();
   });
@@ -6015,7 +6077,7 @@ function drawTextureUI(){
   const T = cfg.texture, P = PAT_NEW[T.k];
   els.finish.querySelectorAll('[data-pat]').forEach(b => {
     b.setAttribute('aria-pressed', String(T.k === b.dataset.pat));
-    if (orbsLive) paintPrint(b);
+    if (liveP) paintPrint(b);
   });
   $('#texNone').setAttribute('aria-pressed', String(T.k === 'ninguna'));
   els.texSliders.classList.toggle('off', T.k === 'ninguna');
@@ -6232,7 +6294,7 @@ function openPop(name){
   $('.pop-color').classList.remove('picking');   // the Color panel always opens on its palette
   if (name === 'part'){ els.zones.dataset.tab = tabOf(zone); renderZones(); }
   const pop = name && dock.querySelector(`.pop[data-pop="${name}"]`);
-  if (pop && (pop.contains(els.textures) || pop.contains(els.finish))) wakeOrbs();
+  if (pop) wakeOrbs(pop);
   dock.querySelectorAll('.pop').forEach(p => { p.hidden = p.dataset.pop !== name; });
   dock.querySelectorAll('[data-open]').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.open === name)));
 }
